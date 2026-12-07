@@ -1,0 +1,9 @@
+--- a/src/LMCE_Launch_Manager/DB.cpp
++++ b/src/LMCE_Launch_Manager/DB.cpp
+@@ -75,5 +75,5 @@
+ }
+ string DBResult::value(int i)
+ {
+-	return m_mysqlRow[i];
++	return m_mysqlRow[i] ? m_mysqlRow[i] : "";
+ }

@@ -1,0 +1,193 @@
+--- a/src/MythTV_Player/MythTV_Player.cpp
++++ b/src/MythTV_Player/MythTV_Player.cpp
+@@ -118,6 +118,8 @@
+     m_EndTime=0;
+ 	m_iStreamID=0;
+     m_sMediaURL="";
++    m_tMythNextConnect=0;
++    m_iMythConnectBackoff=0;
+ }
+ 
+ //<-dceag-getconfig-b->
+@@ -465,6 +467,10 @@
+ 		    if( sResult!="OK" )
+ 			{
+ 			    LoggerWrapper::GetInstance()->Write(LV_WARNING, "MythTV_Player::pollMythStatus no jump livetv %s", sResult.c_str());
++				// sys3.2: was a 100 ms tight loop holding m_MythMutex, which starved CMD_Stop_Media
++				mm.Release();
++				Sleep(1000);
++				mm.Relock();
+ 				continue;
+ 			}
+ 			else
+@@ -521,8 +527,21 @@
+ 		else
+ 			m_mythStatus_set(MYTHSTATUS_LIVETV);
+ 
++		int iCaptureCards = -1;
+ 		if( bPlaybackStarted==false && m_pDevice_MythTV_Plugin )
+ 		{
++			// sys3.2: LiveTV can't start without a capture card; that is not a backend failure, so don't
++			// offer to kill/reset a healthy mythbackend (and don't leave a cannot-go-back popup behind).
++			mm.Release();
++			iCaptureCards = MythCaptureCardCount();
++			mm.Relock();
++			if( iCaptureCards==0 )
++				LoggerWrapper::GetInstance()->Write(LV_WARNING, "MythTV_Player::pollMythStatus LiveTV didn't start: mythconverg has no capture cards defined; not prompting to reset the backend");
++		}
++		// sys3.2: media may have been stopped while we were waiting; never prompt for a stream that's gone
++		if( bPlaybackStarted==false && m_pDevice_MythTV_Plugin && iCaptureCards!=0
++			&& m_mythStatus_get()!=MYTHSTATUS_DISCONNECTED )
++		{
+ 			string sMessage;
+ 			DeviceData_Base *pDevice_App_Server_Local = m_pData->FindFirstRelatedDeviceOfCategory(DEVICECATEGORY_App_Server_CONST);
+ 			if( pDevice_App_Server_Local )
+@@ -660,6 +679,41 @@
+ #endif
+ }
+ 
++// sys3.2: drop the network-control socket and schedule the next connect with exponential backoff (1,2,4..30 s)
++void MythTV_Player::ResetMythSocket(const char *sWhy)
++{
++	delete m_pMythSocket;
++	m_pMythSocket = NULL;
++	m_iMythConnectBackoff = m_iMythConnectBackoff ? m_iMythConnectBackoff*2 : 1;
++	if( m_iMythConnectBackoff > 30 )
++		m_iMythConnectBackoff = 30;
++	m_tMythNextConnect = time(NULL) + m_iMythConnectBackoff;
++	LoggerWrapper::GetInstance()->Write(LV_WARNING,"MythTV_Player::ResetMythSocket %s; next connect attempt in %d s", sWhy, m_iMythConnectBackoff);
++}
++
++// sys3.2: number of capture cards in mythconverg (same DB settings GetConfig uses), -1 on error
++int MythTV_Player::MythCaptureCardCount()
++{
++	int iCount = -1;
++	DCEConfig *pConfig = new DCEConfig(PLUTO_CONFIG);
++	DBHelper *pDBHelper_Myth = new DBHelper(
++		pConfig->m_mapParameters_Find("MySqlHost"),
++		pConfig->m_mapParameters_Find("MySqlUser"),
++		pConfig->m_mapParameters_Find("MySqlPassword"),
++		"mythconverg");
++	{
++		PlutoSqlResult result;
++		DB_ROW row;
++		if( (result.r = pDBHelper_Myth->db_wrapper_query_result("SELECT COUNT(*) FROM capturecard"))!=NULL
++			&& (row = db_wrapper_fetch_row(result.r))!=NULL && row[0] )
++			iCount = atoi(row[0]);
++	}
++	delete pDBHelper_Myth;
++	delete pConfig;
++	LoggerWrapper::GetInstance()->Write(LV_STATUS,"MythTV_Player::MythCaptureCardCount %d", iCount);
++	return iCount;
++}
++
+ string MythTV_Player::sendMythCommand(const char *Cmd)
+ {
+ 	string sResponse;
+@@ -667,13 +721,22 @@
+ 
+ 	LoggerWrapper::GetInstance()->Write(LV_WARNING,"Going to send command %s",Cmd);
+ 	
++	// sys3.2: the socket object survives a peer close with m_Socket==INVALID_SOCKET; drop it so we reconnect
++	if (m_pMythSocket != NULL && m_pMythSocket->m_Socket == INVALID_SOCKET)
++		ResetMythSocket("socket was closed");
++
+ 	if (m_pMythSocket == NULL)
+ 	{
++		time_t tNow = time(NULL);
++		if( tNow < m_tMythNextConnect )
++		{
++			LoggerWrapper::GetInstance()->Write(LV_STATUS,"Not reconnecting to MythTV client for %d more s (backoff %d s)", (int)(m_tMythNextConnect-tNow), m_iMythConnectBackoff);
++			return "";
++		}
+ 		m_pMythSocket = new PlainClientSocket("localhost:10001");
+ 		if( !m_pMythSocket->Connect() )
+ 		{
+-			delete m_pMythSocket;
+-			m_pMythSocket = NULL;
++			ResetMythSocket("unable to connect");
+ 			LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"Unable to connect to MythTV client");
+ 			return "";
+ 		}
+@@ -687,17 +750,15 @@
+ 	{
+ 		if ( !m_pMythSocket->ReceiveData( 1, &ch, MYTH_SOCKET_TIMEOUT ) ) 
+ 		{
+-/*			delete m_pMythSocket;
+-			m_pMythSocket = NULL;*/
+ 			LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"Timeout waiting for Myth prompt: socket %d, buffer %c", m_pMythSocket->m_Socket, ch);
++			ResetMythSocket("no prompt");  // sys3.2: was left dangling with socket -1
+ 			return "";
+ 		}
+ 	} while(ch!='#');
+ 	LoggerWrapper::GetInstance()->Write(LV_WARNING,"========== After mythtv promt");
+ 	if( !m_pMythSocket->SendString(Cmd) )
+ 	{
+-		delete m_pMythSocket;
+-		m_pMythSocket = NULL;
++		ResetMythSocket("send failed");
+ 		LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"Could not send string");
+ 		return "";
+ 	}
+@@ -707,9 +768,8 @@
+ 	{
+ 		if( !m_pMythSocket->ReceiveString(sResponse,MYTH_SOCKET_TIMEOUT) )
+ 		{
+-/*			delete m_pMythSocket;
+-			m_pMythSocket = NULL;*/
+ 			LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"Didn't get reply.");
++			ResetMythSocket("no reply");  // sys3.2
+ 			return "";
+ 		}
+ 	// FIXIT: In Myth's networkcontrol.cpp, it's possible that Myth replies to a previous command with a "lost" query location.  If we get "OK" when asking for status,
+@@ -727,6 +787,8 @@
+ 		}
+ 	}
+ 		
++	m_iMythConnectBackoff=0;  // sys3.2: a full exchange worked, so reset the backoff
++	m_tMythNextConnect=0;
+ 	LoggerWrapper::GetInstance()->Write(LV_WARNING,"========== Got the answer: %s", sResponse.c_str());
+ 		
+ 	sResponse = StringUtils::TrimSpaces(sResponse);
+@@ -1209,6 +1271,10 @@
+ void MythTV_Player::CMD_Stop_Media(int iStreamID,string *sMediaPosition,string &sCMD_Result,Message *pMessage)
+ //<-dceag-c38-e->
+ {
++	// sys3.2: set the state *before* taking m_MythMutex. pollMythStatus' startup loop holds the
++	// mutex and checks this flag every pass, so the stop no longer waits up to 60 s for it
++	// (which used to end with the "Reset the backend?" popup over a stopped stream).
++	m_mythStatus_set(MYTHSTATUS_DISCONNECTED);
+ 	PLUTO_SAFETY_LOCK(mm,m_MythMutex);
+ 
+ 	*sMediaPosition = m_sChannel;
+@@ -1223,6 +1289,8 @@
+ 
+ 	delete m_pMythSocket;
+ 	m_pMythSocket = NULL;
++	m_iMythConnectBackoff=0;  // sys3.2: next Play Media starts with a fresh connect
++	m_tMythNextConnect=0;
+ }
+ 
+ //<-dceag-c39-b->
+--- a/src/MythTV_Player/MythTV_Player.h
++++ b/src/MythTV_Player/MythTV_Player.h
+@@ -36,6 +36,7 @@
+ #include <X11/extensions/XTest.h>
+ 
+ #include "DCE/PlainClientSocket.h"
++#include <time.h>
+ class RatPoisonWrapper;
+ class DBHelper;
+ typedef enum  { MYTHSTATUS_DISCONNECTED=0, MYTHSTATUS_STARTUP, MYTHSTATUS_LIVETV, MYTHSTATUS_MENU, MYTHSTATUS_PLAYBACK, MYTHSTATUS_GUIDEGRID } eMythState;
+@@ -70,6 +71,11 @@
+         /** Private member variables */
+ 	DeviceData_Base *m_pDevice_MythTV_Plugin;
+ 	PlainClientSocket *m_pMythSocket; 
++	// sys3.2: reconnect with backoff after mythfrontend drops the network-control socket
++	time_t m_tMythNextConnect;   // don't try to reconnect before this time
++	int m_iMythConnectBackoff;   // current backoff in seconds (0 = connected / no failures)
++	void ResetMythSocket(const char *sWhy);
++	int MythCaptureCardCount();  // -1 if the mythconverg query fails
+ 	string m_sChannel,m_sInitialChannel; // The current channel and an initial channel to start on
+ 
+ 	pthread_t		     m_threadMonitorMyth;

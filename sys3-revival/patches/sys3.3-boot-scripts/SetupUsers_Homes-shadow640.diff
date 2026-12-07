@@ -1,0 +1,11 @@
+--- a/usr/pluto/bin/SetupUsers_Homes.sh
++++ b/usr/pluto/bin/SetupUsers_Homes.sh
+@@ -189,6 +189,8 @@
+ 	for file in $files; do
+ 		if ! BlacklistConfFiles "/etc/$file" ;then
+ 			mv -f /etc/$file.$$ /etc/$file
++			# SYS-3 2026-12-07: mv leaves shadow 0644 (umask); restore Ubuntu default
++			if [[ "$file" == shadow ]]; then chown root:shadow /etc/shadow; chmod 0640 /etc/shadow; fi
+ 		fi
+ 	done
+ 

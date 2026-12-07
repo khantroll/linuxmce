@@ -1,0 +1,25 @@
+--- installationSettings.php.orig	2026-12-07 07:45:01.162538587 -0600
++++ installationSettings.php.fixed	2026-12-07 07:45:01.162538587 -0600
+@@ -268,9 +268,19 @@
+ 
+ 		
+ 		if ($installationID!=0 && $description!='') {
+-			$queryUpdate = 'UPDATE Installation Set Description=?,Name=?,Address=?,City=?,State=?,Zip=?,FK_Country=? 
+-							WHERE PK_Installation = ?';
+-			$dbADO->Execute($queryUpdate,array($description,$name,$address,$city,$state,$zip,$country,$installationID));
++			// Also persist Installation.FK_City, using the same city_coords
++			// value already written to the DCE router's Device_DeviceData
++			// above. If no city was resolved, leave FK_City untouched rather
++			// than zeroing it out.
++			if ($city_coords>0) {
++				$queryUpdate = 'UPDATE Installation Set Description=?,Name=?,Address=?,City=?,State=?,Zip=?,FK_Country=?,FK_City=?
++								WHERE PK_Installation = ?';
++				$dbADO->Execute($queryUpdate,array($description,$name,$address,$city,$state,$zip,$country,$city_coords,$installationID));
++			} else {
++				$queryUpdate = 'UPDATE Installation Set Description=?,Name=?,Address=?,City=?,State=?,Zip=?,FK_Country=?
++								WHERE PK_Installation = ?';
++				$dbADO->Execute($queryUpdate,array($description,$name,$address,$city,$state,$zip,$country,$installationID));
++			}
+ 			
+ 			$newTimeZone=@$_POST['newTimeZone'];
+ 			$oldTimeZone=@$_POST['oldTimeZone'];

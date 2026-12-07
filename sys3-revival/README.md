@@ -1,0 +1,76 @@
+# SYS-3: LinuxMCE 10.04 (Lucid, i386) revival fixes
+
+These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working again in 2026 (core `dcerouter` plus one PXE diskless Media Director). The full change history, with what, when, why, results, snapshots and the docs cited, is in the private **LinuxMCE Revival Log** (Google Doc, Drive folder "LinuxMCE Revival"). This folder holds the reusable parts: source patches, package build scripts, the fix checker and the database reconstruction.
+
+- Base source: `linuxmce/linuxmce` commit `cfbaf7bb` (2013-03-01). This matches the installed 1004 packages; see the Revival Log, session 1, sec. A.
+- Package suffixes: `+sys3`, `+sys3.2`, `+sys3.3` and `+sys3.4` sort above the original 2012/2013 versions, so apt prefers them while they are in `/usr/pluto/deb-cache`.
+- Binary `.deb`s are **not** in git. They are kept in the Drive folder `LinuxMCE Revival/SYS-3 fixes/debs` with `SHA256SUMS`.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `checker/lmce-sysfixes-check.sh` | Read-only PASS/FAIL check of every fix on the core and in the MD image. Install it at `/usr/local/sbin/`. Exit code = number of FAILs. |
+| `patches/sys3.2-mythtv-player/` | `MythTV_Player.cpp/.h` changes: reconnect with backoff, a clean Stop, no "Reset the backend?" loop. |
+| `patches/sys3.3-boot-scripts/` | `Restart_MythBackend.sh` (falls back from Upstart `restart` to `start`) and `SetupUsers_Homes.sh` (resets `/etc/shadow` to 640 root:shadow after the rewrite). |
+| `patches/sys3.3-launch-manager/` | `DB.cpp`: `DBResult::value()` returns "" on a NULL column instead of crashing. |
+| `patches/sys3.4-location/` | `Timezone_Detect.sh` keeps the stored location and fixes the `PK_Country = "1"` bug. `installationSettings.php` now writes `Installation.FK_City`. |
+| `build/mkdebs*.sh` | Package builders. `mkdebs.sh` and `mkdebs-sys3.2.sh` rebuild from source. `mkdebs-sys3.3.sh` and `mkdebs-sys3.4.sh` repack the original debs with the patched files, keeping file modes and regenerating md5sums. |
+| `db/pluto_myth-reconstructed.sql` | Re-creates the `pluto_myth.Picture` table, which no surviving source or dump contains. |
+
+## Fix register
+
+**Check** is the tag the checker prints. **Regular install** is what it takes to make the fix part of a normal install or upgrade.
+
+| # | Fix | Lives in | Check | Survives upgrade? | Regular install |
+|---|---|---|---|---|---|
+| F1 | apt sources point to `old-releases.ubuntu.com` for lucid; keep `deb file:/usr/pluto/deb-cache ./` | `/etc/apt/sources.list` | S1-apt | Installer scripts can rewrite it | Patch the installer's sources step, or add a post-install step |
+| F2 | SSH/HTTP allow rule for the NAT subnet (test VM only) | `pluto_main.Firewall` | S1-fw | Yes | On real installs use web admin > Advanced > Network > Firewall Rules |
+| F3 | Passwordless sudo for `linuxmce` (**test VM only**) | `/etc/sudoers` | S1-sudo | n/a | **Never** in production |
+| F4 | MythTV stack rebuilt from `cfbaf7bb` (`pluto-mythtv-plugin`, `lmce-mythtv-scripts`, `lmce-windowutils` +sys3) | deb-cache | MythTV | Yes, while the debs stay in deb-cache | Publish in a LinuxMCE apt repo (deb.linuxmce.org is dead) or ship in deb-cache on the install media |
+| F5 | `pluto_myth.Picture` table | MySQL `pluto_myth` | MythTV | Yes (DB) | Add the CREATE to `mkr_postinst_pluto_myth.sh`. **Open.** |
+| F6 | MythTV_Player reconnect/backoff and Stop fix | `pluto-mythtv-player` +sys3.2 (core and MD) | MythTV, MD-pkg | Yes (dpkg) | Commit `patches/sys3.2-mythtv-player`; generate `DEBIAN/md5sums` on the next build |
+| F7 | MD `mythtv` UID 114 → 118, to match the core over NFS | MD image `/etc/passwd` | MD-UID | **No**: a rebuilt MD image can pick another UID | Create `mythtv` with a fixed UID/GID before the MythTV packages in the core installer and in `Diskless_CreateTBZ.sh`. **Open.** |
+| F8 | `Restart_MythBackend.sh` falls back from `restart` to `start` under Upstart | `pluto-boot-scripts` +sys3.4 | Item2 | Yes (dpkg) | Commit `patches/sys3.3-boot-scripts` to `src/BootScripts` |
+| F9 | `/etc/shadow` stays 640 root:shadow after `SetupUsers_Homes.sh` (core and MD) | `pluto-boot-scripts` +sys3.4 | Item11, Item2 | Yes (dpkg) | Commit to `src/BootScripts/SetupUsers_Homes.sh` |
+| F10 | Core clock synced with ntpd | runtime | Item3 | n/a | Not an install change. Re-check after live snapshots, which pause the VM. |
+| F11 | `NEED_IDMAPD=yes`, so NFSv4 IDs map correctly on MDs | `/etc/default/nfs-common` (conffile) | Item4 | Keep the local file when an upgrade asks | Set it in the core installer. **Open.** |
+| F12 | Launch Manager NULL-column crash | `lmce-launch-manager` +sys3.3 | Item5, Item14 | Yes (dpkg) | Commit `patches/sys3.3-launch-manager` |
+| F13 | `/bin/sh` is bash (debconf `dash/sh=false`; LinuxMCE scripts are bash) | debconf | Item15 | Yes | Preseed `dash dash/sh boolean false` in the installer and the MD image build. **Open.** |
+| F14 | Location was reset to "Chicago" at every boot | `pluto-boot-scripts` and `pluto-website-admin` +sys3.4, plus `Installation.FK_City` | Item16, Item18 | Yes (dpkg) | Commit `patches/sys3.4-location`. Both bugs are still on upstream master; the Timezone_Detect bug dates from commit `dcf2141`, 2010. |
+| F15 | Core (hybrid) MythTV Player device enabled and its package installed | `pluto_main.Device` | Item17 | Yes | Hybrid installs need `pluto-mythtv-player` reachable (F4/F6) so the device is never left disabled |
+| F16 | deb-cache index lists every +sys package | `/usr/pluto/deb-cache/Packages{,.gz}` | Repo | Rebuilt by `Diskless_Setup.sh` | `cd /usr/pluto/deb-cache && dpkg-scanpackages -m . /dev/null \| tee Packages \| gzip -c > Packages.gz` |
+
+## Applying to a fresh 1004 install
+
+1. Snapshot or back up first.
+2. Fix apt sources (F1).
+3. Copy the debs into `/usr/pluto/deb-cache` and reindex (F16).
+4. On the core:
+   ```
+   apt-get install pluto-mythtv-plugin lmce-mythtv-scripts lmce-windowutils pluto-mythtv-player lmce-launch-manager pluto-boot-scripts pluto-website-admin
+   ```
+5. In each MD image (`chroot /usr/pluto/diskless/<N>`): `apt-get install pluto-mythtv-player pluto-boot-scripts lmce-launch-manager`.
+6. Import `db/pluto_myth-reconstructed.sql` into `pluto_myth` (F5).
+7. Apply F7, F11 and F13 by hand. Commands are in the checker's FAIL hints.
+8. Set the location once in the web admin (F14).
+9. Reboot the core and the MDs.
+10. After about 5 minutes of uptime, run `sudo lmce-sysfixes-check.sh`. Any earlier and the ntp check fails until ntpd has picked a peer.
+
+## Upgrade / rebuild procedure
+
+1. Snapshot the core and the MD.
+2. Save a baseline: `sudo lmce-sysfixes-check.sh > /root/sysfixes-bak/check-pre-<date>.txt`.
+3. Upgrade with apt. Keep local conffiles (`nfs-common`, `sudoers`). Keep deb-cache in `sources.list`.
+   - If upstream ever ships a newer version of a patched package, it will replace the +sys version. Re-apply the matching diff to it and rebuild as `+sysN`.
+4. Reboot the core and the MDs, run the checker again, and diff it against the baseline. Every FAIL line prints its re-apply step.
+5. For a new or rebuilt MD image, F7 (UID) and F9 (shadow) are the likeliest regressions. Set `MD_ROOT` in the checker for MDs other than #33.
+6. Record the run in the Revival Log.
+
+## Still open
+
+- Web admin location-save test (needs the owner's login).
+- Tuner-dependent MythTV features (no capture card in the VM).
+- Orbiter on-screen keyboard does not accept digits.
+- F5, F7, F11 and F13 are not yet in the installer or the MD image build.
+- `pluto-mythtv-player` rebuild should generate `DEBIAN/md5sums`.

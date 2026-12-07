@@ -1,0 +1,52 @@
+--- Timezone_Detect.sh.orig	2026-12-07 07:45:01.162538587 -0600
++++ Timezone_Detect.sh.fixed	2026-12-07 07:45:01.162538587 -0600
+@@ -71,11 +71,46 @@
+ 	GetTimezoneFromSystem
+ fi
+ if [[ "$PK_Country" = "" ]]; then
+-	PK_Country = "1"
++	PK_Country="1"
+ fi
+-Query="UPDATE Installation SET FK_City='$PK_City', City=\"$City\", State=\"$Region\", FK_Country='$PK_Country'"
+ 
+-RunSQL "$Query"
++# Never overwrite existing, valid location data with the geoip/system
++# fallback, and never blank a field: re-read the current row and let it
++# take priority over whatever was just detected.
++Q="SELECT FK_City, FK_Country, City, State FROM Installation"
++R=$(RunSQL "$Q")
++CurFK_City=$(Field 1 "$R")
++CurFK_Country=$(Field 2 "$R")
++CurCity=$(Field 3 "$R")
++CurState=$(Field 4 "$R")
++
++if [[ -n "$CurFK_City" ]] && [[ "$CurFK_City" != "NULL" ]] && [[ "$CurFK_City" != "0" ]]; then
++	PK_City="$CurFK_City"
++elif [[ -n "$CurCity" ]] && [[ "$CurCity" != "NULL" ]] && [[ "$CurCity" != "$City" ]]; then
++	# SYS-3.4: the detected city differs from the stored one; do not attach a
++	# foreign city ID (e.g. Chicago's) to it. Leave FK_City for the web admin.
++	PK_City=""
++fi
++if [[ -n "$CurFK_Country" ]] && [[ "$CurFK_Country" != "NULL" ]] && [[ "$CurFK_Country" != "0" ]]; then
++	PK_Country="$CurFK_Country"
++fi
++if [[ -n "$CurCity" ]] && [[ "$CurCity" != "NULL" ]]; then
++	City="$CurCity"
++fi
++if [[ -n "$CurState" ]] && [[ "$CurState" != "NULL" ]]; then
++	Region="$CurState"
++fi
++
++UpdateFields=()
++if [[ -n "$PK_City" ]]; then UpdateFields+=("FK_City='$PK_City'"); fi
++if [[ -n "$City" ]]; then UpdateFields+=("City=\"$City\""); fi
++if [[ -n "$Region" ]]; then UpdateFields+=("State=\"$Region\""); fi
++if [[ -n "$PK_Country" ]]; then UpdateFields+=("FK_Country='$PK_Country'"); fi
++
++if [[ ${#UpdateFields[@]} -gt 0 ]]; then
++	Query="UPDATE Installation SET $(IFS=,; echo "${UpdateFields[*]}")"
++	RunSQL "$Query"
++fi
+ 
+ /usr/pluto/bin/SetTimeZone.sh "$TimeZone"
+ ConfSet TimeZoneSet 1
