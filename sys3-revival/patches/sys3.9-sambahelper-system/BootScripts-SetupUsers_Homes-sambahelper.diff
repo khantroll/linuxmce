@@ -1,0 +1,38 @@
+--- SetupUsers_Homes.sh
++++ SetupUsers_Homes.sh
+@@ -232,6 +232,25 @@
+ 
+ echo "$(date -R) chgrp -R public $BaseDir/public" >> /var/log/pluto/SetupUsers_Homes.log
+ 
++## SYS-3.9 F18 (2026-12-07): sambahelper must be a Unix *system* account (UID < 1000).
++## pluto-storage-devices' postinst creates it with a plain useradd, so it takes the first normal UID
++## (1000). On an MD that hides the core's first user (NIS UID 1000), so /home/<user> shows as owned
++## by sambahelper. On the core the account can go missing, and Samba then rejects the smbpasswd entry
++## written below ("smbpasswd database is corrupt! username sambahelper ... not in unix passwd database").
++SmbHelperUID=$(getent passwd sambahelper | cut -d: -f3)
++if [[ -z "$SmbHelperUID" || "$SmbHelperUID" -ge 1000 ]] && ! BlacklistConfFiles '/etc/passwd' ;then
++	if [[ -n "$SmbHelperUID" ]] ;then
++		userdel sambahelper >/dev/null 2>&1 || :
++	fi
++	SmbHelperGroup=""
++	if getent group sambahelper >/dev/null ;then
++		SmbHelperGroup="-g sambahelper"
++	fi
++	useradd -r $SmbHelperGroup -c "Pluto Samba Share Helper" -d /tmp -s /bin/false sambahelper || :
++	echo "$(date -R) F18: sambahelper was UID '${SmbHelperUID}', now: $(getent passwd sambahelper)" >> /var/log/pluto/SetupUsers_Homes.log
++fi
++
++
+ /usr/pluto/bin/BootMessage.sh "Adding sambahelper to smbpasswd"
+ ## ReAdd the sambahelper user to smbpasswd
+ if [[ -r /usr/pluto/var/sambaCredentials.secret ]] ;then
+@@ -246,7 +265,8 @@
+ 	fi
+ 
+ 	if ! BlacklistConfFiles '/etc/samba/smbpasswd' ;then
+-		echo "$smbuser:$LinuxUserID:$smbpass:[U          ]:LCT-00000001:,,," >> /etc/samba/smbpasswd 
++		# SYS-3.9 F18: use sambahelper's real UID (smbuserid above) so pdbedit/getsampwsid can map it
++		echo "$smbuser:${smbuserid:-$LinuxUserID}:$smbpass:[U          ]:LCT-00000001:,,," >> /etc/samba/smbpasswd 
+ 	fi
+ 
+ 	if [[ "$NeedToRestart" == "true" &&  "$(pidof smbd)" != "" ]] ;then
