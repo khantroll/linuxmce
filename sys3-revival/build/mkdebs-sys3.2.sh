@@ -51,6 +51,10 @@ embed postinst '^ *configure\)' $SRC/MythTV_Player/mkr_postinst.sh $OUT/$P/DEBIA
 cd $OUT
 for P in pluto-mythtv-player; do
   [ -f $P/DEBIAN/postinst ] || true
+  # SYS-3 2026-12-07: write DEBIAN/md5sums like dh_md5sums does, so debsums can verify the install.
+  (cd $P && find . -path ./DEBIAN -prune -o -type f -print | sed 's|^\./||' | sort | xargs -d '\n' md5sum) > $P/DEBIAN/md5sums
+  chmod 0644 $P/DEBIAN/md5sums
   fakeroot dpkg-deb --build $P ${P}_${VER}_i386.deb >/dev/null
 done
 ls -la *.deb; md5sum *.deb
+for d in *.deb; do dpkg-deb -I "$d" md5sums >/dev/null || { echo "no md5sums in $d"; exit 1; }; done
