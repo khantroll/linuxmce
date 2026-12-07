@@ -11,6 +11,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | Path | What |
 |---|---|
 | `checker/lmce-sysfixes-check.sh` | Read-only PASS/FAIL check of every fix on the core and in the MD image. Install it at `/usr/local/sbin/`. Exit code = number of FAILs. |
+| `test-aids/iptv/` | A software IPTV tuner (MythTV 0.23 Network Recorder fed by a looped UDP stream on the core) for testing recording and Live TV without a capture card. Not part of a normal install. |
 | `patches/sys3.2-mythtv-player/` | `MythTV_Player.cpp/.h` changes: reconnect with backoff, a clean Stop, no "Reset the backend?" loop. |
 | `patches/sys3.3-boot-scripts/` | `Restart_MythBackend.sh` (falls back from Upstart `restart` to `start`) and `SetupUsers_Homes.sh` (resets `/etc/shadow` to 640 root:shadow after the rewrite). |
 | `patches/sys3.3-launch-manager/` | `DB.cpp`: `DBResult::value()` returns "" on a NULL column instead of crashing. |
@@ -85,7 +86,8 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 
 ## Still open
 
-- Tuner-dependent MythTV features (no capture card in the VM).
+- Tuner-dependent MythTV features: backend recording through the IPTV test tuner (`test-aids/iptv/`) passed on 2026-12-07, including the save-to-LinuxMCE job and a plugin sync. Live TV from an Orbiter, the guide, and real-hardware tuners are untested.
+- MD #33's unused 2013 `/var/lib/samba/passdb.tdb` (the backend is `smbpasswd`, F19) was archived to `/root/sysfixes-bak/md33-passdb-20261207/` on 2026-12-07. The core keeps an identical unused copy.
 - (F5, F7, F13, F17, F18, F19, F20, F21 and F22 are now in packages; F11 closed as not needed.)
 - Closed 2026-12-07 by owner tests: the web admin location save (F14) and Orbiter digit entry (the 12-06 zip-code failure did not recur; digits entered through the on-screen keyboard).
 - Video-DVD playback works both from an MD's own drive and from another room over `Optical_<dev>$` (verified 2026-12-07 with F21 and F20 installed). **Every machine that runs Xine_Player needs a sound device**, the hybrid core included: with no ALSA card Xine_Player logs `I'm unable to initialize m_pXine's 'auto' audio driver` / `Stream audio/video initialization failed` and drops the stream before it mounts a remote disc. Real hardware always has one; on VirtualBox add one while the VM is off: `VBoxManage modifyvm <vm> --audio-enabled on --audio-driver null --audio-controller ac97 --audio-codec ad1980 --audio-out on`. Check: `cat /proc/asound/cards` must list a card. Passing the host's virtual drive (H:) to the VM is unreliable: an eject in the VM ejected the image on the host. Attach the ISO file instead.
