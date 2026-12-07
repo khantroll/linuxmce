@@ -1,0 +1,20 @@
+--- SetupUsers_Homes.sh
++++ SetupUsers_Homes.sh
+@@ -266,6 +266,17 @@
+ 		NeedToRestart="true"
+ 	fi
+ 
++	## SYS-3.10 F19 (2026-12-07): Samba must read the /etc/samba/smbpasswd written below. The core gets
++	## "passdb backend = smbpasswd" from Network_Setup.sh, but MDs keep smb.conf.template, which has no
++	## passdb backend line, so Samba 3.4 uses its default, tdbsam (smb.conf(5)), and ignores smbpasswd.
++	## The core's sambahelper then cannot log in to an MD's shares (Optical_*$ in StorageDevices_DVD.sh).
++	if [[ -f /etc/samba/smb.conf ]] && ! grep -q '^[[:space:]]*passdb backend' /etc/samba/smb.conf && ! BlacklistConfFiles '/etc/samba/smb.conf' ;then
++		sed -i '/^\[global\]/a\	passdb backend = smbpasswd' /etc/samba/smb.conf
++		NeedToRestart="true"
++		echo "$(date -R) F19: added 'passdb backend = smbpasswd' to /etc/samba/smb.conf" >> /var/log/pluto/SetupUsers_Homes.log
++	fi
++
++
+ 	if ! BlacklistConfFiles '/etc/samba/smbpasswd' ;then
+ 		# SYS-3.9 F18: use sambahelper's real UID (smbuserid above) so pdbedit/getsampwsid can map it
+ 		echo "$smbuser:${smbuserid:-$LinuxUserID}:$smbpass:[U          ]:LCT-00000001:,,," >> /etc/samba/smbpasswd 

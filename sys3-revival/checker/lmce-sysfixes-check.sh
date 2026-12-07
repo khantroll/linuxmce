@@ -4,7 +4,7 @@
 # Run after any apt-get upgrade, package reinstall, MD image rebuild or LinuxMCE upgrade.
 # Each line: PASS/FAIL, the Revival Log item, what was checked, and (on FAIL) how to re-apply.
 # It changes nothing. Exit code = number of FAILs.
-# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v4 2026-12-07 (sys3.9).
+# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v5 2026-12-07 (sys3.10).
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
@@ -48,7 +48,7 @@ chk Item17 "MythTV_Player -d 32 process running" "check /var/log/pluto/32_MythTV
 	pgrep -f 'MythTV_Player -d 32'
 
 # --- Boot scripts / launch manager packaged as +sys3.3 (Items 11, 2, 5, 14) ---
-chk Item18 "pluto-boot-scripts is +sys3.9 = sys3.4 fixes + F13 postinst + F18 sambahelper ($(pkgver pluto-boot-scripts))" "apt-get install pluto-boot-scripts (deb-cache)" haspkg pluto-boot-scripts '+sys3.9'
+chk Item18 "pluto-boot-scripts is +sys3.10 = sys3.4 fixes + F13 postinst + F18 sambahelper + F19 passdb ($(pkgver pluto-boot-scripts))" "apt-get install pluto-boot-scripts (deb-cache)" haspkg pluto-boot-scripts '+sys3.10'
 chk Item18 "pluto-website-admin is +sys3.4 ($(pkgver pluto-website-admin))" "apt-get install pluto-website-admin (deb-cache)" haspkg pluto-website-admin '+sys3.4'
 chk Item18 "Timezone_Detect.sh keeps stored location (SYS-3.4 fix)" "reinstall pluto-boot-scripts +sys3.4" \
 	grep -q 'SYS-3.4: the detected city differs' /usr/pluto/bin/Timezone_Detect.sh
@@ -82,6 +82,8 @@ chk F18   "sambahelper is a system account (UID < 1000): $(getent passwd sambahe
 	bash -c 'u=$(getent passwd sambahelper | cut -d: -f3); [[ -n "$u" && "$u" -lt 1000 ]]'
 chk F18   "smbpasswd sambahelper UID = its Unix UID (Samba can map it; no 'smbpasswd database is corrupt')" "/usr/pluto/bin/SetupUsers_Homes.sh (pluto-boot-scripts +sys3.9)" \
 	bash -c 'test "$(awk -F: '"'"'$1=="sambahelper"{print $2}'"'"' /etc/samba/smbpasswd)" = "$(id -u sambahelper)"'
+chk F19   "Samba reads /etc/samba/smbpasswd (passdb backend = smbpasswd)" "Network_Setup.sh sets it on the core; SetupUsers_Homes.sh (pluto-boot-scripts +sys3.10) adds it when missing" \
+	bash -c "testparm -sv 2>/dev/null | grep -q '^[[:space:]]*passdb backend = smbpasswd'"
 
 # --- NFS / clock (Items 3, 4) ---
 chk Item4 "NEED_IDMAPD is yes or empty (empty = Lucid autodetect; /etc/exports present -> idmapd starts)" "set NEED_IDMAPD=yes or leave it empty, never 'no' (F11)" \
@@ -114,7 +116,7 @@ if [[ -d $MD_ROOT/etc ]]; then
 		test "$(stat -c '%a %U:%G' $MD_ROOT/etc/shadow)" = "640 root:shadow"
 	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager; do
 		mv_=$(chroot $MD_ROOT dpkg-query -W -f='${Version}' $p 2>/dev/null)
-		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.9';; *) want='+sys3.3';; esac
+		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.10';; *) want='+sys3.3';; esac
 		chk MD-pkg "MD image $p ${mv_:-not installed} has $want" "on MD: apt-get install $p" bash -c "[[ '$mv_' == *'$want'* ]]"
 	done
 	chk Item15 "MD image /bin/sh -> bash" "on MD: debconf dash/sh=false + dpkg-reconfigure dash" test "$(readlink $MD_ROOT/bin/sh)" = bash
@@ -124,6 +126,8 @@ if [[ -d $MD_ROOT/etc ]]; then
 		bash -c "! grep -q '^NEED_IDMAPD=no' $MD_ROOT/etc/default/nfs-common && grep -q '[[:space:]]nfs4[[:space:]]' $MD_ROOT/etc/fstab"
 	chk F18    "MD image sambahelper is a system account (UID < 1000; 1000+ belong to core users via NIS): $(awk -F: '$1=="sambahelper"{print $1":"$3}' $MD_ROOT/etc/passwd)" "on MD: apt-get install pluto-boot-scripts (+sys3.9) and reboot (SetupUsers_Homes.sh fixes it at boot)" \
 		bash -c "u=\$(awk -F: '\$1==\"sambahelper\"{print \$3}' $MD_ROOT/etc/passwd); [[ -n \"\$u\" && \"\$u\" -lt 1000 ]]"
+	chk F19    "MD image smb.conf sets passdb backend = smbpasswd (else Samba 3.4 defaults to tdbsam and ignores smbpasswd; the core cannot mount the MD's Optical_*\$ share)" "on MD: apt-get install pluto-boot-scripts (+sys3.10) and reboot (SetupUsers_Homes.sh adds it at boot)" \
+		grep -q '^[[:space:]]*passdb backend = smbpasswd' $MD_ROOT/etc/samba/smb.conf
 fi
 
 echo "== $FAILS failure(s) =="
