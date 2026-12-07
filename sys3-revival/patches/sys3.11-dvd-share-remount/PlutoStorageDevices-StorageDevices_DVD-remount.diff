@@ -1,0 +1,17 @@
+--- a/src/PlutoStorageDevices/StorageDevices_DVD.sh
++++ b/src/PlutoStorageDevices/StorageDevices_DVD.sh
+@@ -51,9 +51,12 @@
+ 		
+ 		## Mount it where it should be
+ 		DvdChecksum_cur=$(/usr/pluto/bin/dvd_unique_id /dev/$BlockDevice)
+-		DvdChecksum_old=$(cat $WorkDir/$BlockDevice.checksum)
++		DvdChecksum_old=$(cat $WorkDir/$BlockDevice.checksum 2>/dev/null)
+ 		mkdir -p "${WorkDir}/${Computer}_${BlockDevice}"
+-		if [[ "$DvdChecksum_cur" != "$DvdChecksum_old" ]] ;then
++		## SYS-3.11 F20 (2026-12-07): also remount when the disc ID is empty (dvd_unique_id fails on
++		## non-video discs; "" == "" from a missing .checksum file used to skip the mount and share an
++		## empty directory) or when the directory is not actually mounted.
++		if [[ -z "$DvdChecksum_cur" || "$DvdChecksum_cur" != "$DvdChecksum_old" ]] || ! mountpoint -q "${WorkDir}/${Computer}_${BlockDevice}" ;then
+ 			Log "Checksums are different new=$DvdChecksum_cur old=$DvdChecksum_old. Re mounting"
+ 			MountDVD
+ 			echo "$DvdChecksum_cur" > "$WorkDir/$BlockDevice.checksum"

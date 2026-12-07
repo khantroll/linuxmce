@@ -4,7 +4,7 @@
 # Run after any apt-get upgrade, package reinstall, MD image rebuild or LinuxMCE upgrade.
 # Each line: PASS/FAIL, the Revival Log item, what was checked, and (on FAIL) how to re-apply.
 # It changes nothing. Exit code = number of FAILs.
-# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v5 2026-12-07 (sys3.10).
+# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v6 2026-12-07 (sys3.11).
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
@@ -84,6 +84,8 @@ chk F18   "smbpasswd sambahelper UID = its Unix UID (Samba can map it; no 'smbpa
 	bash -c 'test "$(awk -F: '"'"'$1=="sambahelper"{print $2}'"'"' /etc/samba/smbpasswd)" = "$(id -u sambahelper)"'
 chk F19   "Samba reads /etc/samba/smbpasswd (passdb backend = smbpasswd)" "Network_Setup.sh sets it on the core; SetupUsers_Homes.sh (pluto-boot-scripts +sys3.10) adds it when missing" \
 	bash -c "testparm -sv 2>/dev/null | grep -q '^[[:space:]]*passdb backend = smbpasswd'"
+chk F20   "pluto-storage-devices is +sys3.11: StorageDevices_DVD.sh remounts a shared disc when its ID is empty or the dir is unmounted ($(pkgver pluto-storage-devices))" "apt-get install pluto-storage-devices (deb-cache)" \
+	bash -c "[[ '$(pkgver pluto-storage-devices)' == *'+sys3.11'* ]] && grep -q 'SYS-3.11 F20' /usr/pluto/bin/StorageDevices_DVD.sh"
 
 # --- NFS / clock (Items 3, 4) ---
 chk Item4 "NEED_IDMAPD is yes or empty (empty = Lucid autodetect; /etc/exports present -> idmapd starts)" "set NEED_IDMAPD=yes or leave it empty, never 'no' (F11)" \
@@ -99,7 +101,7 @@ chk Item16 "Timezone_Detect.sh last boot found location set (no reset)" "set FK_
 	bash -c "tail -n 1 /var/log/pluto/timezone.log | grep -q '^( [1-9][0-9]* ) ( [1-9][0-9]* ) ( [^)]*[^ )][^)]* ) ( [^ )]'"
 
 # --- Local repository ---
-for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin; do
+for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices; do
 	v=$(pkgver $p)
 	chk Repo "deb-cache index carries $p $v" "cd /usr/pluto/deb-cache && dpkg-scanpackages -m . /dev/null | tee Packages | gzip -c > Packages.gz" \
 		bash -c "zcat /usr/pluto/deb-cache/Packages.gz | grep -A1 -x 'Package: $p' | grep -qx 'Version: $v'"
@@ -114,9 +116,9 @@ if [[ -d $MD_ROOT/etc ]]; then
 		bash -c "for f in passwd shadow group; do awk '/^[+]:*\$/{p=1;next} p && !/^pluto_/{b=1} END{exit b}' $MD_ROOT/etc/\$f || exit 1; done"
 	chk Item2  "MD image /etc/shadow is 640 root:shadow" "chgrp shadow + chmod 640 $MD_ROOT/etc/shadow" \
 		test "$(stat -c '%a %U:%G' $MD_ROOT/etc/shadow)" = "640 root:shadow"
-	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager; do
+	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-storage-devices; do
 		mv_=$(chroot $MD_ROOT dpkg-query -W -f='${Version}' $p 2>/dev/null)
-		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.10';; *) want='+sys3.3';; esac
+		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.10';; pluto-storage-devices) want='+sys3.11';; *) want='+sys3.3';; esac
 		chk MD-pkg "MD image $p ${mv_:-not installed} has $want" "on MD: apt-get install $p" bash -c "[[ '$mv_' == *'$want'* ]]"
 	done
 	chk Item15 "MD image /bin/sh -> bash" "on MD: debconf dash/sh=false + dpkg-reconfigure dash" test "$(readlink $MD_ROOT/bin/sh)" = bash
