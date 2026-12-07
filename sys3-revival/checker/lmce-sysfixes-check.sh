@@ -4,7 +4,7 @@
 # Run after any apt-get upgrade, package reinstall, MD image rebuild or LinuxMCE upgrade.
 # Each line: PASS/FAIL, the Revival Log item, what was checked, and (on FAIL) how to re-apply.
 # It changes nothing. Exit code = number of FAILs.
-# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v6 2026-12-07 (sys3.11).
+# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v7 2026-12-07 (sys3.12).
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
@@ -86,6 +86,7 @@ chk F19   "Samba reads /etc/samba/smbpasswd (passdb backend = smbpasswd)" "Netwo
 	bash -c "testparm -sv 2>/dev/null | grep -q '^[[:space:]]*passdb backend = smbpasswd'"
 chk F20   "pluto-storage-devices is +sys3.11: StorageDevices_DVD.sh remounts a shared disc when its ID is empty or the dir is unmounted ($(pkgver pluto-storage-devices))" "apt-get install pluto-storage-devices (deb-cache)" \
 	bash -c "[[ '$(pkgver pluto-storage-devices)' == *'+sys3.11'* ]] && grep -q 'SYS-3.11 F20' /usr/pluto/bin/StorageDevices_DVD.sh"
+chk F21   "pluto-std-plugins is +sys3.12: Media_Plugin ignores Media Inserted from a device the router does not know instead of crashing DCERouter ($(pkgver pluto-std-plugins))" "apt-get install pluto-std-plugins (deb-cache); reload the router" 	bash -c "[[ '$(pkgver pluto-std-plugins)' == *'+sys3.12'* ]] && grep -aq 'SYS-3.12 F21' /usr/pluto/bin/Media_Plugin.so"
 
 # --- NFS / clock (Items 3, 4) ---
 chk Item4 "NEED_IDMAPD is yes or empty (empty = Lucid autodetect; /etc/exports present -> idmapd starts)" "set NEED_IDMAPD=yes or leave it empty, never 'no' (F11)" \
@@ -101,7 +102,7 @@ chk Item16 "Timezone_Detect.sh last boot found location set (no reset)" "set FK_
 	bash -c "tail -n 1 /var/log/pluto/timezone.log | grep -q '^( [1-9][0-9]* ) ( [1-9][0-9]* ) ( [^)]*[^ )][^)]* ) ( [^ )]'"
 
 # --- Local repository ---
-for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices; do
+for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices pluto-std-plugins; do
 	v=$(pkgver $p)
 	chk Repo "deb-cache index carries $p $v" "cd /usr/pluto/deb-cache && dpkg-scanpackages -m . /dev/null | tee Packages | gzip -c > Packages.gz" \
 		bash -c "zcat /usr/pluto/deb-cache/Packages.gz | grep -A1 -x 'Package: $p' | grep -qx 'Version: $v'"

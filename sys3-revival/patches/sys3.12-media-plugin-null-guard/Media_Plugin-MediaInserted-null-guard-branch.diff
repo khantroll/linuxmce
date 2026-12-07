@@ -1,0 +1,19 @@
+--- a/src/Media_Plugin/Media_Plugin.cpp
++++ b/src/Media_Plugin/Media_Plugin.cpp
+@@ -1459,6 +1459,16 @@
+ bool Media_Plugin::MediaInserted( class Socket *pSocket, class Message *pMessage, class DeviceData_Base *pDeviceFrom, class DeviceData_Base *pDeviceTo )
+ {
+     PLUTO_SAFETY_LOCK( mm, m_MediaMutex );
++
++    // SYS-3.12 F21 (2026-12-07): pDeviceFrom is NULL when the router does not know the
++    // device that sent this event yet (e.g. a device created after the router started).
++    // Guard instead of crashing DCERouter; a router reload picks up the device.
++    if( !pDeviceFrom )
++    {
++        LoggerWrapper::GetInstance()->Write( LV_CRITICAL, "SYS-3.12 F21: Media Inserted event from unknown device %d -- reload the router so it picks up this device", (int) pMessage->m_dwPK_Device_From );
++        return false; // Let someone else handle it
++    }
++
+     int PK_MediaType = atoi( pMessage->m_mapParameters[EVENTPARAMETER_FK_MediaType_CONST].c_str( ) );
+ 	int discid = atoi( pMessage->m_mapParameters[EVENTPARAMETER_ID_CONST].c_str( ) );
+ 	// We will embed into the MRL \t(disk drive)\t so that in the plugin the system can know if we're playing a drive other than our local one
