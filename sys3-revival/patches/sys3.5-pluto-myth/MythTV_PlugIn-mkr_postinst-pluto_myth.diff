@@ -1,0 +1,20 @@
+--- a/src/MythTV_PlugIn/mkr_postinst.sh
++++ b/src/MythTV_PlugIn/mkr_postinst.sh
+@@ -40,5 +40,17 @@
+ # make sure that mythweb hasn't taken over web admin
+ a2dissite default-mythbuntu || /bin/true
+ 
++
++#SYS-3 F5: MythTV_PlugIn reads/writes pluto_myth.Picture (channel/series artwork links).
++#Upstream created it via src/database/mkr_postinst_pluto_myth.sh (sqlCVS import of myth.sqlcvs),
++#but that dump is no longer distributed. Create the reconstructed table only if it is missing;
++#an existing table (or a later real sqlCVS import) is left untouched.
++if ! mysql $MYSQL_DB_CRED -N -e "SELECT 1 FROM pluto_myth.Picture LIMIT 0" >/dev/null 2>&1; then
++	mysql $MYSQL_DB_CRED < /usr/pluto/database/pluto_myth-Picture.sql
++	if [[ -n "$MySqlUser" && "$MySqlUser" != "root" ]]; then
++		mysql $MYSQL_DB_CRED -e "GRANT ALL PRIVILEGES ON pluto_myth.* TO '$MySqlUser'@'localhost'; GRANT ALL PRIVILEGES ON pluto_myth.* TO '$MySqlUser'@'127.0.0.1'; FLUSH PRIVILEGES;"
++	fi
++fi
++
+ #Run mythtv-setup.sh to make sure storage groups get added. -tschak
+ /usr/pluto/bin/mythtv_setup.pl

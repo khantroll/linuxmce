@@ -40,7 +40,7 @@ for p in pluto-mythtv-plugin lmce-mythtv-scripts lmce-windowutils; do
 done
 chk MythTV "pluto-mythtv-player is +sys3.2 ($(pkgver pluto-mythtv-player))" "apt-get install pluto-mythtv-player  (Item 17; +sys3.2 = reconnect/backoff/stop fix)" \
 	haspkg pluto-mythtv-player '+sys3.2'
-chk MythTV "pluto_myth.Picture table exists (reconstructed)" "import pluto_myth-reconstructed.sql (see session 1 sec. C.2)" \
+chk MythTV "pluto_myth.Picture table exists (reconstructed)" "apt-get install --reinstall pluto-mythtv-plugin (+sys3.cfbaf7bb.5 postinst creates it), or import pluto_myth-reconstructed.sql (F5)" \
 	test -n "$(mysql -N -e 'SHOW TABLES IN pluto_myth LIKE "Picture"' 2>/dev/null)"
 chk Item17 "core MythTV Player device 32 enabled" "UPDATE Device SET Disabled=0 WHERE PK_Device=32; quick reload router" \
 	test "$(sql 'SELECT Disabled FROM Device WHERE PK_Device=32')" = 0

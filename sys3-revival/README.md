@@ -14,8 +14,9 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | `patches/sys3.2-mythtv-player/` | `MythTV_Player.cpp/.h` changes: reconnect with backoff, a clean Stop, no "Reset the backend?" loop. |
 | `patches/sys3.3-boot-scripts/` | `Restart_MythBackend.sh` (falls back from Upstart `restart` to `start`) and `SetupUsers_Homes.sh` (resets `/etc/shadow` to 640 root:shadow after the rewrite). |
 | `patches/sys3.3-launch-manager/` | `DB.cpp`: `DBResult::value()` returns "" on a NULL column instead of crashing. |
+| `patches/sys3.5-pluto-myth/` | `src/MythTV_PlugIn/mkr_postinst.sh`: the plugin's install script creates `pluto_myth.Picture` when it is missing (F5). |
 | `patches/sys3.4-location/` | `Timezone_Detect.sh` keeps the stored location and fixes the `PK_Country = "1"` bug. `installationSettings.php` now writes `Installation.FK_City`. |
-| `build/mkdebs*.sh` | Package builders. `mkdebs.sh` and `mkdebs-sys3.2.sh` rebuild from source. `mkdebs-sys3.3.sh` and `mkdebs-sys3.4.sh` repack the original debs with the patched files, keeping file modes and regenerating md5sums. |
+| `build/mkdebs*.sh` | Package builders. `mkdebs.sh` and `mkdebs-sys3.2.sh` rebuild from source. `mkdebs-sys3.3.sh`, `mkdebs-sys3.4.sh` and `mkdebs-sys3.5.sh` repack the original debs with the patched files, keeping file modes and regenerating md5sums. |
 | `db/pluto_myth-reconstructed.sql` | Re-creates the `pluto_myth.Picture` table, which no surviving source or dump contains. |
 
 ## Fix register
@@ -28,7 +29,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | F2 | SSH/HTTP allow rule for the NAT subnet (test VM only) | `pluto_main.Firewall` | S1-fw | Yes | On real installs use web admin > Advanced > Network > Firewall Rules |
 | F3 | Passwordless sudo for `linuxmce` (**test VM only**) | `/etc/sudoers` | S1-sudo | n/a | **Never** in production |
 | F4 | MythTV stack rebuilt from `cfbaf7bb` (`pluto-mythtv-plugin`, `lmce-mythtv-scripts`, `lmce-windowutils` +sys3) | deb-cache | MythTV | Yes, while the debs stay in deb-cache | Publish in a LinuxMCE apt repo (deb.linuxmce.org is dead) or ship in deb-cache on the install media |
-| F5 | `pluto_myth.Picture` table | MySQL `pluto_myth` | MythTV | Yes (DB) | Add the CREATE to `mkr_postinst_pluto_myth.sh`. **Open.** |
+| F5 | `pluto_myth.Picture` table | MySQL `pluto_myth`; created by `pluto-mythtv-plugin` +sys3.cfbaf7bb.5 (ships `/usr/pluto/database/pluto_myth-Picture.sql`) | MythTV | Yes (DB, and the install script re-creates it if missing) | **Done in the package.** Commit `patches/sys3.5-pluto-myth`. It only creates the table when missing, so a real `myth.sqlcvs` import (if one is ever found) still wins. |
 | F6 | MythTV_Player reconnect/backoff and Stop fix | `pluto-mythtv-player` +sys3.2 (core and MD) | MythTV, MD-pkg | Yes (dpkg) | Commit `patches/sys3.2-mythtv-player`; generate `DEBIAN/md5sums` on the next build |
 | F7 | MD `mythtv` UID 114 → 118, to match the core over NFS | MD image `/etc/passwd` | MD-UID | **No**: a rebuilt MD image can pick another UID | Create `mythtv` with a fixed UID/GID before the MythTV packages in the core installer and in `Diskless_CreateTBZ.sh`. **Open.** |
 | F8 | `Restart_MythBackend.sh` falls back from `restart` to `start` under Upstart | `pluto-boot-scripts` +sys3.4 | Item2 | Yes (dpkg) | Commit `patches/sys3.3-boot-scripts` to `src/BootScripts` |
@@ -51,7 +52,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
    apt-get install pluto-mythtv-plugin lmce-mythtv-scripts lmce-windowutils pluto-mythtv-player lmce-launch-manager pluto-boot-scripts pluto-website-admin
    ```
 5. In each MD image (`chroot /usr/pluto/diskless/<N>`): `apt-get install pluto-mythtv-player pluto-boot-scripts lmce-launch-manager`.
-6. Import `db/pluto_myth-reconstructed.sql` into `pluto_myth` (F5).
+6. F5 is automatic: `pluto-mythtv-plugin` +sys3.cfbaf7bb.5 creates `pluto_myth.Picture` if it is missing. Importing `db/pluto_myth-reconstructed.sql` by hand gives the same result.
 7. Apply F7, F11 and F13 by hand. Commands are in the checker's FAIL hints.
 8. Set the location once in the web admin (F14).
 9. Reboot the core and the MDs.
@@ -72,5 +73,5 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 - Web admin location-save test (needs the owner's login).
 - Tuner-dependent MythTV features (no capture card in the VM).
 - Orbiter on-screen keyboard does not accept digits.
-- F5, F7, F11 and F13 are not yet in the installer or the MD image build.
+- F7, F11 and F13 are not yet in the installer or the MD image build. (F5 is now in the `pluto-mythtv-plugin` package.)
 - `pluto-mythtv-player` rebuild should generate `DEBIAN/md5sums`.
