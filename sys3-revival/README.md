@@ -15,8 +15,10 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | `patches/sys3.3-boot-scripts/` | `Restart_MythBackend.sh` (falls back from Upstart `restart` to `start`) and `SetupUsers_Homes.sh` (resets `/etc/shadow` to 640 root:shadow after the rewrite). |
 | `patches/sys3.3-launch-manager/` | `DB.cpp`: `DBResult::value()` returns "" on a NULL column instead of crashing. |
 | `patches/sys3.5-pluto-myth/` | `src/MythTV_PlugIn/mkr_postinst.sh`: the plugin's install script creates `pluto_myth.Picture` when it is missing (F5). |
+| `patches/sys3.6-md-mythtv-ids/` | `src/UbuntuDiskless/files.d/mythtv-fix`: aligns the MD image's `mythtv` UID/GID with the core's and re-owns its files (F7). |
+| `patches/sys3.7-nis-include-last/` | `src/UbuntuDiskless/files.d/nis-client`: keeps the bare NIS include lines (`+::::::`, `+:::`) below the local accounts in the MD's passwd/shadow/group (F17). |
 | `patches/sys3.4-location/` | `Timezone_Detect.sh` keeps the stored location and fixes the `PK_Country = "1"` bug. `installationSettings.php` now writes `Installation.FK_City`. |
-| `build/mkdebs*.sh` | Package builders. `mkdebs.sh` and `mkdebs-sys3.2.sh` rebuild from source. `mkdebs-sys3.3.sh`, `mkdebs-sys3.4.sh` and `mkdebs-sys3.5.sh` repack the original debs with the patched files, keeping file modes and regenerating md5sums. |
+| `build/mkdebs*.sh` | Package builders. `mkdebs.sh` and `mkdebs-sys3.2.sh` rebuild from source. `mkdebs-sys3.3.sh`, `mkdebs-sys3.4.sh`, `mkdebs-sys3.5.sh`, `mkdebs-sys3.6.sh` and `mkdebs-sys3.7.sh` repack the original debs with the patched files, keeping file modes and regenerating md5sums. |
 | `db/pluto_myth-reconstructed.sql` | Re-creates the `pluto_myth.Picture` table, which no surviving source or dump contains. |
 
 ## Fix register
@@ -31,7 +33,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | F4 | MythTV stack rebuilt from `cfbaf7bb` (`pluto-mythtv-plugin`, `lmce-mythtv-scripts`, `lmce-windowutils` +sys3) | deb-cache | MythTV | Yes, while the debs stay in deb-cache | Publish in a LinuxMCE apt repo (deb.linuxmce.org is dead) or ship in deb-cache on the install media |
 | F5 | `pluto_myth.Picture` table | MySQL `pluto_myth`; created by `pluto-mythtv-plugin` +sys3.cfbaf7bb.5 (ships `/usr/pluto/database/pluto_myth-Picture.sql`) | MythTV | Yes (DB, and the install script re-creates it if missing) | **Done in the package.** Commit `patches/sys3.5-pluto-myth`. It only creates the table when missing, so a real `myth.sqlcvs` import (if one is ever found) still wins. |
 | F6 | MythTV_Player reconnect/backoff and Stop fix | `pluto-mythtv-player` +sys3.2 (core and MD) | MythTV, MD-pkg | Yes (dpkg) | Commit `patches/sys3.2-mythtv-player`; generate `DEBIAN/md5sums` on the next build |
-| F7 | MD `mythtv` UID 114 → 118, to match the core over NFS | MD image `/etc/passwd` | MD-UID | **No**: a rebuilt MD image can pick another UID | Create `mythtv` with a fixed UID/GID before the MythTV packages in the core installer and in `Diskless_CreateTBZ.sh`. **Open.** |
+| F7 | MD `mythtv` UID/GID matches the core's over NFS (was 114 vs 118) | `mce-diskless-tools` +sys3.7 (`files.d/mythtv-fix`; +sys3.6 had F7 only) | MD-UID | Yes (dpkg). The hook re-aligns the IDs whenever `Diskless_Setup.sh` runs: new MD (`New_PnP_MD.sh`), internal IP change, MD rename, restore point, clean-DB install. It does **not** run at every boot. | **Done in the package.** Commit `patches/sys3.6-md-mythtv-ids`. No-op when the IDs match; warns and skips if the target ID is taken in the image. |
 | F8 | `Restart_MythBackend.sh` falls back from `restart` to `start` under Upstart | `pluto-boot-scripts` +sys3.4 | Item2 | Yes (dpkg) | Commit `patches/sys3.3-boot-scripts` to `src/BootScripts` |
 | F9 | `/etc/shadow` stays 640 root:shadow after `SetupUsers_Homes.sh` (core and MD) | `pluto-boot-scripts` +sys3.4 | Item11, Item2 | Yes (dpkg) | Commit to `src/BootScripts/SetupUsers_Homes.sh` |
 | F10 | Core clock synced with ntpd | runtime | Item3 | n/a | Not an install change. Re-check after live snapshots, which pause the VM. |
@@ -40,6 +42,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | F13 | `/bin/sh` is bash (debconf `dash/sh=false`; LinuxMCE scripts are bash) | debconf | Item15 | Yes | Preseed `dash dash/sh boolean false` in the installer and the MD image build. **Open.** |
 | F14 | Location was reset to "Chicago" at every boot | `pluto-boot-scripts` and `pluto-website-admin` +sys3.4, plus `Installation.FK_City` | Item16, Item18 | Yes (dpkg) | Commit `patches/sys3.4-location`. Both bugs are still on upstream master; the Timezone_Detect bug dates from commit `dcf2141`, 2010. |
 | F15 | Core (hybrid) MythTV Player device enabled and its package installed | `pluto_main.Device` | Item17 | Yes | Hybrid installs need `pluto-mythtv-player` reachable (F4/F6) so the device is never left disabled |
+| F17 | Local accounts below the NIS `+` include line were invisible on the MD (glibc `compat` stops at a bare `+`), so the `mythtv` group was unknown and `/home/mythtv` showed GID 65534 over NFSv4 | `mce-diskless-tools` +sys3.7 (`files.d/nis-client`) | F17 | Yes (dpkg); runs with `Diskless_Setup.sh` like F7 | **Done in the package.** Commit `patches/sys3.7-nis-include-last`. At every MD boot `SetupUsers_Homes.sh` re-appends `pluto_*` accounts below the `+` line. That is harmless (NIS serves the same entries), and the check allows it. |
 | F16 | deb-cache index lists every +sys package | `/usr/pluto/deb-cache/Packages{,.gz}` | Repo | Rebuilt by `Diskless_Setup.sh` | `cd /usr/pluto/deb-cache && dpkg-scanpackages -m . /dev/null \| tee Packages \| gzip -c > Packages.gz` |
 
 ## Applying to a fresh 1004 install
@@ -53,10 +56,11 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
    ```
 5. In each MD image (`chroot /usr/pluto/diskless/<N>`): `apt-get install pluto-mythtv-player pluto-boot-scripts lmce-launch-manager`.
 6. F5 is automatic: `pluto-mythtv-plugin` +sys3.cfbaf7bb.5 creates `pluto_myth.Picture` if it is missing. Importing `db/pluto_myth-reconstructed.sql` by hand gives the same result.
-7. Apply F7, F11 and F13 by hand. Commands are in the checker's FAIL hints.
-8. Set the location once in the web admin (F14).
-9. Reboot the core and the MDs.
-10. After about 5 minutes of uptime, run `sudo lmce-sysfixes-check.sh`. Any earlier and the ntp check fails until ntpd has picked a peer.
+7. F7 and F17 are automatic for new MDs (`mce-diskless-tools` +sys3.7). For an existing MD image run `sudo /usr/pluto/bin/Diskless_Setup.sh`, or just the two hooks: `cd /usr/pluto/bin/files.d && ./mythtv-fix --root /usr/pluto/diskless/<N> --device <N> && ./nis-client --root /usr/pluto/diskless/<N> --device <N> --template <tpl>`. Then reboot that MD.
+8. Apply F11 and F13 by hand. Commands are in the checker's FAIL hints.
+9. Set the location once in the web admin (F14).
+10. Reboot the core and the MDs.
+11. After about 5 minutes of uptime, run `sudo lmce-sysfixes-check.sh` (for an MD other than #33: `sudo MD_ROOT=/usr/pluto/diskless/<N> lmce-sysfixes-check.sh`). Any earlier and the ntp check fails until ntpd has picked a peer.
 
 ## Upgrade / rebuild procedure
 
@@ -65,7 +69,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 3. Upgrade with apt. Keep local conffiles (`nfs-common`, `sudoers`). Keep deb-cache in `sources.list`.
    - If upstream ever ships a newer version of a patched package, it will replace the +sys version. Re-apply the matching diff to it and rebuild as `+sysN`.
 4. Reboot the core and the MDs, run the checker again, and diff it against the baseline. Every FAIL line prints its re-apply step.
-5. For a new or rebuilt MD image, F7 (UID) and F9 (shadow) are the likeliest regressions. Set `MD_ROOT` in the checker for MDs other than #33.
+5. For a new or rebuilt MD image, F7 (UID), F17 (NIS line order) and F9 (shadow) are the likeliest regressions. Run the checker with `MD_ROOT=/usr/pluto/diskless/<N>` for each MD other than #33.
 6. Record the run in the Revival Log.
 
 ## Still open
@@ -73,5 +77,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 - Web admin location-save test (needs the owner's login).
 - Tuner-dependent MythTV features (no capture card in the VM).
 - Orbiter on-screen keyboard does not accept digits.
-- F7, F11 and F13 are not yet in the installer or the MD image build. (F5 is now in the `pluto-mythtv-plugin` package.)
+- F11 and F13 are not yet in the installer or the MD image build. (F5, F7 and F17 are now in packages.)
+- MD #33 `/etc/default/nfs-common` has `NEED_IDMAPD=` empty, although rpc.idmapd runs (F11 follow-up).
+- Upstream `nis-client` uses `sed -ir`, which leaves stray `/etc/passwd.<n>r` files in MD images (seen: `passwd.8326r`). Harmless; not changed.
 - `pluto-mythtv-player` rebuild should generate `DEBIAN/md5sums`.

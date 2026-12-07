@@ -1,0 +1,50 @@
+--- a/src/UbuntuDiskless/files.d/mythtv-fix
++++ b/src/UbuntuDiskless/files.d/mythtv-fix
+@@ -35,3 +35,47 @@
+ mkdir -p ${Parm_RootLocation}/root/.mythtv/ || :
+ touch ${Parm_RootLocation}/root/.mythtv/ignoregroup || :
+ 
++
++#SYS-3 F7: the mythtv user must have the same UID/GID on the MD as on the core, because
++#recordings, /home/mythtv and the storage groups are shared over NFS. Package installs in a
++#new MD image can pick different IDs (seen: MD UID 114 vs core 118). Align the image's mythtv
++#UID/GID to the core's and re-own its files. No-op when they already match; skipped (with a
++#warning) if the core has no mythtv user or the target ID is taken by another account in the image.
++AlignMythtvIDs() {
++	local R="$1" CoreUID CoreGID MdUID MdGID f
++	CoreUID=$(getent passwd mythtv | cut -d: -f3)
++	CoreGID=$(getent group mythtv | cut -d: -f3)
++	[[ -n "$CoreUID" && -n "$CoreGID" && -f "$R/etc/passwd" && -f "$R/etc/group" ]] || return 0
++	MdUID=$(awk -F: '$1=="mythtv"{print $3}' "$R/etc/passwd")
++	MdGID=$(awk -F: '$1=="mythtv"{print $3}' "$R/etc/group")
++	[[ -n "$MdUID" && -n "$MdGID" ]] || return 0
++	if [[ "$MdGID" != "$CoreGID" ]]; then
++		if awk -F: -v g="$CoreGID" '$1!="mythtv" && $3==g{f=1} END{exit !f}' "$R/etc/group"; then
++			echo "WARNING: mythtv-fix: GID $CoreGID is used by another group in $R; mythtv GID left at $MdGID"
++		else
++			echo "mythtv-fix: $R mythtv GID $MdGID -> $CoreGID"
++			for f in group group-; do
++				[[ -f "$R/etc/$f" ]] || continue
++				awk -F: -v OFS=: -v g="$CoreGID" '$1=="mythtv"{$3=g} {print}' "$R/etc/$f" > "$R/etc/$f.sys3tmp" && cat "$R/etc/$f.sys3tmp" > "$R/etc/$f" && rm -f "$R/etc/$f.sys3tmp"
++			done
++			for f in passwd passwd-; do
++				[[ -f "$R/etc/$f" ]] || continue
++				awk -F: -v OFS=: -v o="$MdGID" -v g="$CoreGID" '$4==o{$4=g} {print}' "$R/etc/$f" > "$R/etc/$f.sys3tmp" && cat "$R/etc/$f.sys3tmp" > "$R/etc/$f" && rm -f "$R/etc/$f.sys3tmp"
++			done
++			find "$R" -xdev -gid "$MdGID" -exec chgrp -h "$CoreGID" {} + || :
++		fi
++	fi
++	if [[ "$MdUID" != "$CoreUID" ]]; then
++		if awk -F: -v u="$CoreUID" '$1!="mythtv" && $3==u{f=1} END{exit !f}' "$R/etc/passwd"; then
++			echo "WARNING: mythtv-fix: UID $CoreUID is used by another user in $R; mythtv UID left at $MdUID"
++		else
++			echo "mythtv-fix: $R mythtv UID $MdUID -> $CoreUID"
++			for f in passwd passwd-; do
++				[[ -f "$R/etc/$f" ]] || continue
++				awk -F: -v OFS=: -v u="$CoreUID" '$1=="mythtv"{$3=u} {print}' "$R/etc/$f" > "$R/etc/$f.sys3tmp" && cat "$R/etc/$f.sys3tmp" > "$R/etc/$f" && rm -f "$R/etc/$f.sys3tmp"
++			done
++			find "$R" -xdev -uid "$MdUID" -exec chown -h "$CoreUID" {} + || :
++		fi
++	fi
++}
++AlignMythtvIDs "${Parm_RootLocation}" || echo "WARNING: mythtv-fix: could not align mythtv IDs in ${Parm_RootLocation}"

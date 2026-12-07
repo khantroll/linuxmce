@@ -8,7 +8,7 @@
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
-MD_ROOT=/usr/pluto/diskless/33
+MD_ROOT=${MD_ROOT:-/usr/pluto/diskless/33}   # override: sudo MD_ROOT=/usr/pluto/diskless/<N> lmce-sysfixes-check.sh
 pass() { printf 'PASS  %-9s %s\n' "$1" "$2"; }
 fail() { printf 'FAIL  %-9s %s\n      -> %s\n' "$1" "$2" "$3"; FAILS=$((FAILS+1)); }
 chk()  { # chk ITEM "description" "fix hint" command...
@@ -97,8 +97,11 @@ done
 
 # --- Media Director image (moon33) ---
 if [[ -d $MD_ROOT/etc ]]; then
-	chk MD-UID "MD image mythtv UID is 118 (matches core)" "edit $MD_ROOT/etc/passwd{,-}; chown -h 118 MD mythtv files (session 1 Item 1)" \
-		bash -c "grep -q '^mythtv:x:118:' $MD_ROOT/etc/passwd"
+	CORE_MYTH="$(getent passwd mythtv | cut -d: -f3):$(getent group mythtv | cut -d: -f3)"
+	chk MD-UID "MD image mythtv UID:GID matches core ($CORE_MYTH)" "cd /usr/pluto/bin/files.d && ./mythtv-fix --root $MD_ROOT --device <MD device> (mce-diskless-tools +sys3.6/+sys3.7, F7; also runs from Diskless_Setup.sh: new MD, internal IP change, MD rename, restore)" \
+		bash -c "test \"\$(awk -F: '\$1==\"mythtv\"{print \$3\":\"\$4}' $MD_ROOT/etc/passwd)\" = '$CORE_MYTH' && grep -q '^mythtv:x:${CORE_MYTH#*:}:' $MD_ROOT/etc/group"
+	chk F17    "MD image: no local account below the NIS include line (+...) except pluto_* (SetupUsers_Homes.sh re-adds those; NIS serves them too)" "cd /usr/pluto/bin/files.d && ./nis-client --root $MD_ROOT --device <MD device> --template <tpl> (mce-diskless-tools +sys3.7, F17)" \
+		bash -c "for f in passwd shadow group; do awk '/^[+]:*\$/{p=1;next} p && !/^pluto_/{b=1} END{exit b}' $MD_ROOT/etc/\$f || exit 1; done"
 	chk Item2  "MD image /etc/shadow is 640 root:shadow" "chgrp shadow + chmod 640 $MD_ROOT/etc/shadow" \
 		test "$(stat -c '%a %U:%G' $MD_ROOT/etc/shadow)" = "640 root:shadow"
 	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager; do

@@ -1,0 +1,24 @@
+--- a/src/UbuntuDiskless/files.d/nis-client
++++ b/src/UbuntuDiskless/files.d/nis-client
+@@ -86,6 +86,21 @@
+ 	fi
+ fi
+ 
++
++#SYS-3 F17: with "compat" lookups, glibc stops at a bare NIS include line ("+::::::" / "+:::"),
++#so local accounts added below it later (package installs: mythtv group, pluto_linuxmce) are not
++#found on the MD; NFSv4 then maps their IDs to nobody/nogroup. Keep the bare include line last,
++#which is the usual layout (passwd(5)/group(5) compat, nsswitch.conf(5)).
++for Spec in "passwd|+::::::" "shadow|+::::::::" "group|+:::"; do
++	File="${Parm_RootLocation}/etc/${Spec%%|*}"; Line="${Spec#*|}"
++	[[ -f "$File" ]] || continue
++	BlacklistConfFiles "$File" && continue
++	if grep -qxF "$Line" "$File" && [[ "$(tail -n 1 "$File")" != "$Line" ]]; then
++		{ grep -vxF "$Line" "$File"; echo "$Line"; } > "$File.sys3tmp" && cat "$File.sys3tmp" > "$File" && rm -f "$File.sys3tmp"
++		echo "nis-client: moved NIS include line to the end of $File"
++	fi
++done
++
+ ## Add to /etc/hosts the 'dcerouter' hostname just in case nis fails to start on diskless mds
+ DisklessBoot=$(RunSQL "SELECT IK_DeviceData FROM Device_DeviceData WHERE FK_Device = '$Parm_Device' AND FK_DeviceData = '9'")
+ if [[ "$DisklessBoot" == "1" ]] ;then
