@@ -1,0 +1,27 @@
+--- a/src/BootScripts/mkr_postinst.sh
++++ b/src/BootScripts/mkr_postinst.sh
+@@ -92,10 +92,20 @@
+ 	echo "LogLevels = 1,5,7,8" >> /etc/pluto.conf
+ fi
+ 
+-## Remove dash divertion of /bin/sh
+-if [[ -f /bin/sh.distrib ]] ;then
+-	mv /bin/sh.distrib /bin/sh || :
+-	dpkg-divert --remove /bin/sh || :
++## /bin/sh must be bash (LinuxMCE scripts use bash features).
++## SYS-3.8 F13 (2026-12-07): use dash's supported switch instead of deleting dash's diversion.
++## The old code ran "dpkg-divert --remove /bin/sh" and left debconf dash/sh=true, so dash and bash both
++## owned /bin/sh and the next bash update failed ("trying to overwrite '/bin/sh', which is also in
++## package dash"); a later dash update would also have put /bin/sh back to dash.
++## End state = what dash.postinst does for dash/sh=false: /bin/sh diverted to /bin/sh.distrib by bash.
++echo 'dash dash/sh boolean false' | debconf-set-selections >/dev/null 2>&1 || :
++if [[ "$(dpkg-divert --listpackage /bin/sh)" != "bash" ]] ;then
++	dpkg-divert --remove /bin/sh >/dev/null 2>&1 || :
++	dpkg-divert --package bash --divert /bin/sh.distrib --add /bin/sh >/dev/null || :
++	if [[ ! -e /bin/sh.distrib && ! -L /bin/sh.distrib ]] ;then
++		ln -s dash /bin/sh.distrib || :
++	fi
++	ln -sf bash /bin/sh
+ fi
+ 
+ ## Add shortcut to the desktop to get back to LinuxMCE orbiter

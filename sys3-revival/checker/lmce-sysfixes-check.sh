@@ -4,7 +4,7 @@
 # Run after any apt-get upgrade, package reinstall, MD image rebuild or LinuxMCE upgrade.
 # Each line: PASS/FAIL, the Revival Log item, what was checked, and (on FAIL) how to re-apply.
 # It changes nothing. Exit code = number of FAILs.
-# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v2 2026-12-07 (sys3.4).
+# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v3 2026-12-07 (sys3.8).
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
@@ -48,7 +48,7 @@ chk Item17 "MythTV_Player -d 32 process running" "check /var/log/pluto/32_MythTV
 	pgrep -f 'MythTV_Player -d 32'
 
 # --- Boot scripts / launch manager packaged as +sys3.3 (Items 11, 2, 5, 14) ---
-chk Item18 "pluto-boot-scripts is +sys3.4 ($(pkgver pluto-boot-scripts))" "apt-get install pluto-boot-scripts (deb-cache)" haspkg pluto-boot-scripts '+sys3.4'
+chk Item18 "pluto-boot-scripts is +sys3.8 = sys3.4 fixes + F13 postinst ($(pkgver pluto-boot-scripts))" "apt-get install pluto-boot-scripts (deb-cache)" haspkg pluto-boot-scripts '+sys3.8'
 chk Item18 "pluto-website-admin is +sys3.4 ($(pkgver pluto-website-admin))" "apt-get install pluto-website-admin (deb-cache)" haspkg pluto-website-admin '+sys3.4'
 chk Item18 "Timezone_Detect.sh keeps stored location (SYS-3.4 fix)" "reinstall pluto-boot-scripts +sys3.4" \
 	grep -q 'SYS-3.4: the detected city differs' /usr/pluto/bin/Timezone_Detect.sh
@@ -74,10 +74,12 @@ chk Item15 "/bin/sh -> bash" "echo 'dash dash/sh boolean false' | debconf-set-se
 	test "$(readlink /bin/sh)" = bash
 chk Item15 "debconf dash/sh = false" "echo 'dash dash/sh boolean false' | debconf-set-selections" \
 	bash -c "debconf-show dash | grep -q 'dash/sh: false'"
+chk F13    "/bin/sh diverted by bash (bash/dash updates do not collide on /bin/sh)" "apt-get install --reinstall pluto-boot-scripts (+sys3.8, F13)" \
+	test "$(dpkg-divert --listpackage /bin/sh)" = bash
 
 # --- NFS / clock (Items 3, 4) ---
-chk Item4 "NEED_IDMAPD=yes in /etc/default/nfs-common" "set NEED_IDMAPD=yes (watch for conffile prompt on nfs-common upgrade)" \
-	grep -q '^NEED_IDMAPD=yes' /etc/default/nfs-common
+chk Item4 "NEED_IDMAPD is yes or empty (empty = Lucid autodetect; /etc/exports present -> idmapd starts)" "set NEED_IDMAPD=yes or leave it empty, never 'no' (F11)" \
+	bash -c "grep -qE '^NEED_IDMAPD=(yes)?\$' /etc/default/nfs-common && grep -q '^[[:space:]]*/' /etc/exports"
 chk Item4 "idmapd running" "start idmapd" bash -c "status idmapd | grep -q start/running"
 chk Item3 "ntpd has a selected peer" "service ntp restart; check ntpq -pn" bash -c "ntpq -pn | grep -q '^\*'"
 
@@ -106,10 +108,14 @@ if [[ -d $MD_ROOT/etc ]]; then
 		test "$(stat -c '%a %U:%G' $MD_ROOT/etc/shadow)" = "640 root:shadow"
 	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager; do
 		mv_=$(chroot $MD_ROOT dpkg-query -W -f='${Version}' $p 2>/dev/null)
-		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.4';; *) want='+sys3.3';; esac
+		case $p in pluto-mythtv-player) want='+sys3.2';; pluto-boot-scripts) want='+sys3.8';; *) want='+sys3.3';; esac
 		chk MD-pkg "MD image $p ${mv_:-not installed} has $want" "on MD: apt-get install $p" bash -c "[[ '$mv_' == *'$want'* ]]"
 	done
 	chk Item15 "MD image /bin/sh -> bash" "on MD: debconf dash/sh=false + dpkg-reconfigure dash" test "$(readlink $MD_ROOT/bin/sh)" = bash
+	chk F13    "MD image /bin/sh diverted by bash, debconf dash/sh = false" "on MD: apt-get install --reinstall pluto-boot-scripts (+sys3.8, F13)" \
+		bash -c "test \"\$(chroot $MD_ROOT dpkg-divert --listpackage /bin/sh)\" = bash && LC_ALL=C chroot $MD_ROOT debconf-show dash 2>/dev/null | grep -q 'dash/sh: false'"
+	chk F11    "MD image will start idmapd (NEED_IDMAPD not 'no' and nfs4 mounts in fstab -> Lucid autodetect)" "on MD: set NEED_IDMAPD=yes or empty in /etc/default/nfs-common" \
+		bash -c "! grep -q '^NEED_IDMAPD=no' $MD_ROOT/etc/default/nfs-common && grep -q '[[:space:]]nfs4[[:space:]]' $MD_ROOT/etc/fstab"
 fi
 
 echo "== $FAILS failure(s) =="
