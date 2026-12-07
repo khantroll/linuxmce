@@ -101,8 +101,12 @@ chk Item16 "Installation City/State/FK_Country/FK_City all set ($(sql "SELECT CO
 chk Item16 "Timezone_Detect.sh last boot found location set (no reset)" "set FK_City (see Item 16); check /var/log/pluto/timezone.log" \
 	bash -c "tail -n 1 /var/log/pluto/timezone.log | grep -q '^( [1-9][0-9]* ) ( [1-9][0-9]* ) ( [^)]*[^ )][^)]* ) ( [^ )]'"
 
+# --- MD image hooks (mce-diskless-tools) ---
+chk F22 "files.d/nis-client uses 'sed -r -i' (upstream 'sed -ir' never deleted 4-digit-UID accounts and left passwd.<pid>r files)" "apt-get install mce-diskless-tools (+sys3.13, F22)" \
+	bash -c "! grep -qE '^[[:space:]]*sed -ir' /usr/pluto/bin/files.d/nis-client && grep -qE '^[[:space:]]*sed -r -i' /usr/pluto/bin/files.d/nis-client"
+
 # --- Local repository ---
-for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices pluto-std-plugins; do
+for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices pluto-std-plugins mce-diskless-tools; do
 	v=$(pkgver $p)
 	chk Repo "deb-cache index carries $p $v" "cd /usr/pluto/deb-cache && dpkg-scanpackages -m . /dev/null | tee Packages | gzip -c > Packages.gz" \
 		bash -c "zcat /usr/pluto/deb-cache/Packages.gz | grep -A1 -x 'Package: $p' | grep -qx 'Version: $v'"
@@ -115,6 +119,8 @@ if [[ -d $MD_ROOT/etc ]]; then
 		bash -c "test \"\$(awk -F: '\$1==\"mythtv\"{print \$3\":\"\$4}' $MD_ROOT/etc/passwd)\" = '$CORE_MYTH' && grep -q '^mythtv:x:${CORE_MYTH#*:}:' $MD_ROOT/etc/group"
 	chk F17    "MD image: no local account below the NIS include line (+...) except pluto_* (SetupUsers_Homes.sh re-adds those; NIS serves them too)" "cd /usr/pluto/bin/files.d && ./nis-client --root $MD_ROOT --device <MD device> --template <tpl> (mce-diskless-tools +sys3.7, F17)" \
 		bash -c "for f in passwd shadow group; do awk '/^[+]:*\$/{p=1;next} p && !/^pluto_/{b=1} END{exit b}' $MD_ROOT/etc/\$f || exit 1; done"
+	chk F22    "MD image /etc has no stray passwd.<pid>r files from the old nis-client" "move $MD_ROOT/etc/*.<digits>r to a backup folder (harmless leftovers)" \
+		bash -c "! ls $MD_ROOT/etc | grep -qE '^(passwd|shadow|group)\.[0-9]+r\$'"
 	chk Item2  "MD image /etc/shadow is 640 root:shadow" "chgrp shadow + chmod 640 $MD_ROOT/etc/shadow" \
 		test "$(stat -c '%a %U:%G' $MD_ROOT/etc/shadow)" = "640 root:shadow"
 	for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-storage-devices; do

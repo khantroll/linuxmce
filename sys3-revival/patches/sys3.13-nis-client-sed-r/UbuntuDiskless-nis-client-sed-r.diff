@@ -1,0 +1,14 @@
+--- a/src/UbuntuDiskless/files.d/nis-client
++++ b/src/UbuntuDiskless/files.d/nis-client
+@@ -64,7 +64,10 @@
+ 		rm -f ${Parm_RootLocation}/etc/passwd.$$
+ 		cat ${Parm_RootLocation}/etc/passwd >> ${Parm_RootLocation}/etc/passwd.$$
+ 		echo "+::::::"   >> ${Parm_RootLocation}/etc/passwd.$$
+-		sed -ir '/.*:.*:[0-9]{4}:.*/d' ${Parm_RootLocation}/etc/passwd.$$
++		#SYS-3: was "sed -ir": GNU sed reads that as -i with backup suffix "r", so -r (ERE) was never
++		#applied, {4} was literal, nothing was deleted, and a stray passwd.<pid>r was left behind.
++		#Intent: drop local 4-digit-UID accounts so NIS serves those users (cf. F18, sambahelper at 1000).
++		sed -r -i '/.*:.*:[0-9]{4}:.*/d' ${Parm_RootLocation}/etc/passwd.$$
+ 		mv ${Parm_RootLocation}/etc/passwd.$$  ${Parm_RootLocation}/etc/passwd
+ 	fi
+ fi
