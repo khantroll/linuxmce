@@ -17,6 +17,12 @@ Set up on the core 2026-12-07 (Revival Log item 36). Not part of a normal instal
 - `test.m3u` is served from `/var/www/lmce-iptv-test/test.m3u`.
 - `iptv-test-tuner.sql` adds the video source, card, input and one channel,
   and has the removal statements.
+- `tv_grab_lmce_test` is an XMLTV grabber that makes up guide listings for the
+  test channel (XMLTV id `lmce-test-1.iptv.local`): 30-minute programs from
+  midnight, cycling "LMCE Test News", "Weather", "Movie" and "Sports", each with
+  a unique subtitle (its date and time) so recording rules see new episodes.
+  No network access. It answers `--capabilities` with `baseline`, so
+  mythfilldatabase calls it once per day with `--days 1 --offset N`.
 
 ## Install (core)
 
@@ -26,8 +32,15 @@ Set up on the core 2026-12-07 (Revival Log item 36). Not part of a normal instal
     install -m755 lmce-iptv-teststream.sh /usr/local/sbin/
     cp test.m3u /var/www/lmce-iptv-test/
     setsid /usr/local/sbin/lmce-iptv-teststream.sh </dev/null >/dev/null 2>&1 &
+    install -m755 tv_grab_lmce_test /usr/local/bin/
     mysql mythconverg < iptv-test-tuner.sql
     restart mythtv-backend
+    mythfilldatabase --sourceid <IPTV-Test sourceid> --max-days 7
+
+After that, LinuxMCE's nightly guide update (`MythTvDailyFillDB.sh`, started by
+the backend between 02:00 and 05:00) refreshes the test guide. It needs F23
+(`pluto-mythtv-plugin` +sys3.cfbaf7bb.14); before that fix the nightly update
+never ran on a core whose setup wizard never did an initial guide download.
 
 The streamer is not started at boot. Start it again after a reboot with the
 `setsid` line. Stop it: `pkill -f lmce-iptv-teststream; pkill -f 'ffmpeg -re'`.
@@ -41,6 +54,10 @@ The streamer is not started at boot. Start it again after a reboot with the
   "Successfully Completed" for `SaveMythRecording.sh`, and a `pluto_media.File` row.
 - ffprobe reports a very long duration for the recording because the
   looped clip's timestamps restart on each loop. Expected with this test source.
+- Guide: `tv_validate_file` on the grabber output says `Validated ok.`; after a fill,
+  `SELECT COUNT(*),MAX(endtime) FROM program WHERE chanid=<chanid>` shows 48 rows
+  per day. Set up 2026-12-07 (Revival Log item 38): a full nightly run filled
+  through 2026-12-28.
 - Live TV: choose the TV/Live TV menu on an Orbiter and tune channel 1
   "LMCE Test 1"; the test clip plays in a loop. Owner-verified 2026-12-07 on the
   core and on MD33.

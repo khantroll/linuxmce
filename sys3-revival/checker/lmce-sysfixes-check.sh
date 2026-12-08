@@ -4,7 +4,7 @@
 # Run after any apt-get upgrade, package reinstall, MD image rebuild or LinuxMCE upgrade.
 # Each line: PASS/FAIL, the Revival Log item, what was checked, and (on FAIL) how to re-apply.
 # It changes nothing. Exit code = number of FAILs.
-# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v7 2026-12-07 (sys3.12).
+# Maintained by Systems Admin (OMB). Revival Log: Google Doc "LinuxMCE Revival Log". v8 2026-12-07 (sys3.14).
 # Note: pluto-website-admin md5sums list var/www/lmce-admin/grabcoverart.sh, which its own postinst moves to /usr/pluto/bin; ignored.
 
 FAILS=0
@@ -104,6 +104,9 @@ chk Item16 "Timezone_Detect.sh last boot found location set (no reset)" "set FK_
 # --- MD image hooks (mce-diskless-tools) ---
 chk F22 "files.d/nis-client uses 'sed -r -i' (upstream 'sed -ir' never deleted 4-digit-UID accounts and left passwd.<pid>r files)" "apt-get install mce-diskless-tools (+sys3.13, F22)" \
 	bash -c "! grep -qE '^[[:space:]]*sed -ir' /usr/pluto/bin/files.d/nis-client && grep -qE '^[[:space:]]*sed -r -i' /usr/pluto/bin/files.d/nis-client"
+
+# --- MythTV nightly guide update (F23) ---
+chk F23 "MythTvCommon.sh: nightly guide update does not wait forever when the initial guide download never ran ($(pkgver pluto-mythtv-plugin))" "apt-get install pluto-mythtv-plugin (+sys3.cfbaf7bb.14, F23)" 	bash -c "grep -q 'SYS-3.14, F23' /usr/pluto/bin/MythTvCommon.sh && ! grep -A1 '^function WaitUntilMythTvInitialRunXMinutesOld' /usr/pluto/bin/MythTvCommon.sh | grep -q 'STARTTIME=.date'"
 
 # --- Local repository ---
 for p in pluto-mythtv-player pluto-boot-scripts lmce-launch-manager pluto-mythtv-plugin pluto-website-admin pluto-storage-devices pluto-std-plugins mce-diskless-tools; do

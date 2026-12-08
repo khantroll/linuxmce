@@ -1,0 +1,70 @@
+#!/bin/bash
+# tv_grab_lmce_test - XMLTV "grabber" that makes up listings for the
+# LinuxMCE IPTV test channel (test-aids/iptv). No network access.
+# Follows the XMLTV grabber conventions MythTV 0.23 mythfilldatabase uses:
+#   --capabilities, --description, --version, --days N, --offset N,
+#   --config-file F (ignored), --output F, --quiet, --configure (no-op).
+# Grid: 30-minute programs from local midnight, cycling four titles.
+# Each program gets a unique subtitle so recording rules see new episodes.
+
+CHANNEL_ID="lmce-test-1.iptv.local"
+DAYS=7
+OFFSET=0
+OUTPUT=""
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--capabilities) echo baseline; exit 0 ;;
+		--description) echo "LinuxMCE IPTV test channel listings (generated)"; exit 0 ;;
+		--version) echo "tv_grab_lmce_test 1.0"; exit 0 ;;
+		--configure) exit 0 ;;
+		--days) DAYS="$2"; shift ;;
+		--offset) OFFSET="$2"; shift ;;
+		--output) OUTPUT="$2"; shift ;;
+		--config-file) shift ;;
+		--quiet) ;;
+		*) echo "tv_grab_lmce_test: ignoring option $1" >&2 ;;
+	esac
+	shift
+done
+
+case "$DAYS" in ''|*[!0-9]*) DAYS=7 ;; esac
+case "$OFFSET" in ''|*[!0-9-]*) OFFSET=0 ;; esac
+[ "$DAYS" -gt 14 ] && DAYS=14
+
+TITLES=("LMCE Test News" "LMCE Test Weather" "LMCE Test Movie" "LMCE Test Sports")
+CATS=("News" "Weather" "Movie" "Sports")
+
+emit() {
+	echo '<?xml version="1.0" encoding="UTF-8"?>'
+	echo '<!DOCTYPE tv SYSTEM "xmltv.dtd">'
+	echo '<tv generator-info-name="tv_grab_lmce_test">'
+	echo "  <channel id=\"$CHANNEL_ID\">"
+	echo '    <display-name>1 LMCETEST1</display-name>'
+	echo '    <display-name>LMCE Test 1</display-name>'
+	echo '  </channel>'
+	# Local midnight today, in epoch seconds, then add the offset in days.
+	local midnight start i slots t title cat sub
+	midnight=$(date -d "$(date +%Y-%m-%d) 00:00" +%s)
+	start=$(( midnight + OFFSET * 86400 ))
+	slots=$(( DAYS * 48 ))
+	for (( i = 0; i < slots; i++ )); do
+		t=$(( start + i * 1800 ))
+		title=${TITLES[$(( i % 4 ))]}
+		cat=${CATS[$(( i % 4 ))]}
+		sub=$(date -d "@$t" +"%a %b %-d %H:%M")
+		echo "  <programme start=\"$(date -d "@$t" +'%Y%m%d%H%M%S %z')\" stop=\"$(date -d "@$(( t + 1800 ))" +'%Y%m%d%H%M%S %z')\" channel=\"$CHANNEL_ID\">"
+		echo "    <title lang=\"en\">$title</title>"
+		echo "    <sub-title lang=\"en\">$sub</sub-title>"
+		echo "    <desc lang=\"en\">Test listing for the LinuxMCE IPTV test channel. The picture is the looped test clip.</desc>"
+		echo "    <category lang=\"en\">$cat</category>"
+		echo '  </programme>'
+	done
+	echo '</tv>'
+}
+
+if [ -n "$OUTPUT" ]; then
+	emit > "$OUTPUT"
+else
+	emit
+fi

@@ -1,0 +1,18 @@
+--- a/src/MythTV_PlugIn/MythTvCommon.sh
++++ b/src/MythTV_PlugIn/MythTvCommon.sh
+@@ -147,10 +147,14 @@
+ }
+ 
+ function WaitUntilMythTvInitialRunXMinutesOld {
+-	STARTTIME=`date +%s`
++	# No marker means MythTvInitialFillDB.sh has never run (it writes the
++	# marker first thing), so there is nothing to wait for. Defaulting to
++	# "now" here made the wait restart forever (SYS-3.14, F23).
++	STARTTIME=0
+ 	if [ -r $FILLDBINITRUN -a -s $FILLDBINITRUN ] ; then
+ 		STARTTIME=$(cat $FILLDBINITRUN)
+ 	fi
++	case "$STARTTIME" in ''|*[!0-9]*) STARTTIME=0 ;; esac
+ 
+ 	MINS="$1"
+ 	if [ x"$MINS" = x"" ] ; then
