@@ -1,7 +1,7 @@
 # sqlCVS gap report: 10.04 seed vs the 2016 (14.04 build) schema
 
-Status: measured 2026-12-08 on the build VM LMCE-build-1404. Step 1 (schema) is done: see
-"Applied" below. The rest of this file is the to-do list for the delta SQL in this folder.
+Status: measured 2026-12-08 on the build VM LMCE-build-1404. Steps 1 (schema) and 2 (release
+rows) are done: see "Applied" below. The rest of this file is the to-do list for the delta SQL in this folder.
 
 ## How it was measured
 
@@ -99,6 +99,22 @@ needs far fewer. In priority order:
 | Script | What | Applied | Result |
 |---|---|---|---|
 | `01-schema.sql` | `Package_Version`; the 13 columns; `Firewall.SourcePort`/`DestinationPort` to varchar; 22 widened columns (21 `Define`, `Version.VersionName`) | 2026-12-08, build VM, snapshots `pre-sqlcvs-delta-01-schema` / `sqlcvs-delta-01-schema` (Revival Log 54) | 0 errors; layout equals 2016 (2,517 columns, 0 diffs); build-style `mysqldump` OK |
+| `02-release-rows.sql` | OperatingSystem 4; Distro 20-23; RepositorySource 24-30; RepositorySource_URL for 24, 25, 27, 28, 29 | 2026-12-08, snapshots `pre-sqlcvs-delta-02-release-rows` / `sqlcvs-delta-02-release-rows` (Revival Log 56) | 0 errors; no Distro/OperatingSystem/RepositorySource ID from 2016 still missing; `mysqldump` OK |
+
+### What the 2016 build scripts showed (for step 3)
+
+From `src/Ubuntu_Helpers_NoHardcode/build-scripts/` at `ad6fca0e0c`:
+
+- `build-maindebs.sh` runs MakeRelease for trusty with **`-o 21 -r 25`** (Distro Trusty, RepositorySource
+  25 "Ubuntu LinuxMCE Addons"); precise used 20/25, lucid 18/21. It renames **Version row 1** to
+  `2.0.0.47.<yymmdd><rev>`, so no new Version row is needed (row 1 exists in the seed).
+- `import-databases.sh` runs `DELETE FROM Package_Version`, which needs the table from step 1.
+- `MakeRelease.cpp` resolves dependencies under sources 20, 21, 1, 5, 24, 29, 25, 27.
+
+So step 3 is: every LinuxMCE package built for trusty needs a `Package_Source` row under source 25
+(the seed has 314 rows under 21, the lucid equivalent) and `Package_Source_Compat` rows for distro 21
+(the seed has 634 for lucid, 18). Third-party dependencies need sources and compat rows for trusty
+package names, which come from the recovered 14.04 index and the 14.04 archive.
 
 ### Column types and order (second pass, 2026-12-08)
 
