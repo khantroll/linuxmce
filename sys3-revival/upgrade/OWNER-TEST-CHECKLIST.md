@@ -23,7 +23,7 @@ the date for each line in the Revival Log. A failure after an upgrade that passe
 6. [ ] Live TV plays on the core
 7. [ ] Live TV plays on the MD
 8. [ ] Stop and start Live TV twice in a row without the player hanging (F6)
-9. [ ] Schedule a recording from the guide; it records and shows under Recordings (F23 covers the nightly guide update)
+9. [ ] Schedule a recording from the guide; it records and shows under Recordings (F23 covers the nightly guide update). 10.04 reference: done, owner sign-off 2026-12-08
 10. [ ] Play the recording back on the core and on the MD
 
 ## Discs (owner)
