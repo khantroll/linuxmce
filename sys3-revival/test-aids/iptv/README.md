@@ -41,6 +41,9 @@ The streamer is not started at boot. Start it again after a reboot with the
   "Successfully Completed" for `SaveMythRecording.sh`, and a `pluto_media.File` row.
 - ffprobe reports a very long duration for the recording because the
   looped clip's timestamps restart on each loop. Expected with this test source.
+- Live TV: choose the TV/Live TV menu on an Orbiter and tune channel 1
+  "LMCE Test 1"; the test clip plays in a loop. Owner-verified 2026-12-07 on the
+  core and on MD33.
 
 ## LinuxMCE sync
 
