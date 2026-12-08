@@ -1,7 +1,8 @@
 # sqlCVS gap report: 10.04 seed vs the 2016 (14.04 build) schema
 
-Status: measured 2026-12-08 on the build VM LMCE-build-1404. Steps 1 (schema), 2 (release
-rows) and 3 (trusty package sources) are done: see "Applied" below. The rest of this file is the to-do list for the delta SQL in this folder.
+Status as of 2026-12-08 on LMCE-build-1404. Steps 1–3 and the step 4a dictionary migration
+are applied. The original 2016 device template and package records were recovered from the DVD
+and staged separately under step 4b.
 
 ## How it was measured
 
@@ -101,6 +102,7 @@ needs far fewer. In priority order:
 | `01-schema.sql` | `Package_Version`; the 13 columns; `Firewall.SourcePort`/`DestinationPort` to varchar; 22 widened columns (21 `Define`, `Version.VersionName`) | 2026-12-08, build VM, snapshots `pre-sqlcvs-delta-01-schema` / `sqlcvs-delta-01-schema` (Revival Log 54) | 0 errors; layout equals 2016 (2,517 columns, 0 diffs); build-style `mysqldump` OK |
 | `02-release-rows.sql` | OperatingSystem 4; Distro 20-23; RepositorySource 24-30; RepositorySource_URL for 24, 25, 27, 28, 29 | 2026-12-08, snapshots `pre-sqlcvs-delta-02-release-rows` / `sqlcvs-delta-02-release-rows` (Revival Log 56) | 0 errors; no Distro/OperatingSystem/RepositorySource ID from 2016 still missing; `mysqldump` OK |
 | `03-package-sources.sql` | 252 LinuxMCE `Package_Source` rows copied 21 to 25; 30 source-24 rows for third-party packages renamed in trusty; 565 `Package_Source_Compat` rows for OS 1 / distro 21; 6 `Package_Compat` rows for distro 21 | 2026-12-08, snapshots `pre-sqlcvs-delta-03-package-sources` / `sqlcvs-delta-03-package-sources` | Applied with exit 0; 0 orphan compat rows; 0 duplicate `psc_id`; 252 LinuxMCE packages pass MakeRelease's source + compat checks for trusty; every third-party trusty name is in the Ubuntu 14.04 archive, is provided by a package in it, or is in the 2016 LinuxMCE repo; dump exit 0 |
+| `04a-dictionary-rows.sql` | 89 dictionary rows across 10 tables, 69 command/event parameter links and the HDMI 1 rename | 2026-12-08, snapshots `pre-sqlcvs-delta-04a-dictionary` / `sqlcvs-delta-04a-dictionary` | Restored and tested on MySQL 5.5.62 in strict mode before live application. 90 affected constants matched their 2016 IDs, 69 parameter links validated, no orphaned references or duplicate sync IDs on the affected records. |
 
 ### What the 2016 build scripts showed (for step 3)
 
@@ -158,9 +160,104 @@ put compat on 12 names with no trusty package. It was caught by checking the sam
 `pluto-dcerouter`, backed out exactly (all new rows have IDs above the pre-step-3 maximums
 4071 / 5156 / 1133) and re-applied after switching to `apt-cache madison`.
 
-**Not covered here (later steps):** about 80 `lmce-*` packages in the 2016 index (qOrbiter, CEC
-adaptor, Hue, AirPlay, Weather, OMX/VLC players and others) have no `Package` row in the seed at
-all. They arrive with their DeviceTemplates in step 4.
+The step 4b inventory below measures the remaining package-source gap against the current
+database by binary name.
+
+### Step 4a: command, event and device dictionaries
+
+`04a-dictionary-rows.sql` has 89 new IDs from the 2016 definitions (34 commands, 6 command
+parameters, 13 events, 1 event parameter, 15 device data rows, 10 media types, 7 device categories,
+and one each for PnP protocol, data grid and directory). It adds 33 command parameter and 36 event
+parameter links and shifts the HDMI 1 constant to the 2016 spelling at the same command ID.
+The 2016 `src/Gen_Devices/*Base.h` files provided the parameter signatures. The extracted links
+reproduced 811 of 813 comparable seed command links and all 132 comparable seed event links.
+The two seed links absent from the reference headers were kept.
+
+The [2016 sql2cpp generator](https://github.com/linuxmce/linuxmce/blob/ad6fca0e0c6af2bb744ad32dca2798deb0a7db93/src/sql2cpp/TableInfo_Generator.cpp)
+prefers a populated `Define` and uses `Description` otherwise. Three required `Define` columns
+therefore use empty strings, as in the seed. New media types use the seed's empty subdirectory
+convention for streams and consoles. The review TSV marks inferred category assignments,
+media settings and data types. The SQL checks establish database integrity and name/ID
+compatibility. The inferred settings still need runtime testing.
+
+Reproduce the SQL from this directory after verifying that the seed matches steps 1–3:
+
+```sh
+python tools/gen_step4a.py inputs-04/gendevices-2016.tsv defines-2016.tsv \
+  inputs-04/seed-dictionary-ids.tsv 04a-dictionary-rows.sql 04a-dictionary-rows-review.tsv
+```
+
+All 12 touched tables use InnoDB. A full logical backup was made with a read lock, then restored
+into a separate schema for the trial run. The live seed matched the backup before application.
+The first apply check stopped at a dump-footer difference before running any SQL. Comparing
+both exports with the same footer treatment passed. The post-apply export also passed using
+the flags from the [2016 import script](https://github.com/linuxmce/linuxmce/blob/ad6fca0e0c6af2bb744ad32dca2798deb0a7db93/src/Ubuntu_Helpers_NoHardcode/build-scripts/import-databases.sh).
+See also the [Ubuntu 14.04 mysqldump manual](https://manpages.ubuntu.com/manpages/trusty/man1/mysqldump.1.html).
+
+### Step 4b: device templates and package relationships
+
+The evidence files cover all 100 missing template IDs. The 142 recovered 2016 generated headers
+cover 23 of those IDs, and 22 have a source component's `Package.Info` pointing
+to the template ID. The `Package.Info` files examined use placeholders for the destination package
+and dependencies. The separate package inventory finds 57 distinct `lmce-*` binary names in the
+recovered DVD index without a matching `Package_Source.Name` after step 3. A binary name can be
+absent even when its underlying package is represented under a different name in the seed.
+All 97 indexed package revisions for those names were matched to full APT stanzas by package,
+version, architecture, SHA-256 and filename. `04b-package-controls.tsv` records their declared
+dependencies and related control fields.
+
+The recovered wiki's *Developing a DCE Device* describes the template fields that the installer
+uses. These include the package, control relationships, configuration defaults and detection
+rules. The generated headers and APT stanzas establish different pieces of this information.
+
+The readable portion of the DVD also contained the InnoDB system tablespace and its two redo
+logs. `tools/recover_trusty_ibdata.py` verifies the placement and LSN of its 3,531 ordinary
+initialized pages and reconstructs the unallocated tail to the size recorded in the tablespace
+header. MySQL 5.5 `innochecksum` passed on the reconstructed file. From an isolated MySQL
+5.5.62 instance, we exported 50 definition tables into the local `lmce_2016_reference`
+schema on the build VM. Both original redo checkpoints match the tablespace LSN, and opening
+with the original redo logs reproduced the 50-table logical export byte for byte. Its SHA-256
+is `14704b96fb501c60b653ef086aa70132957368140bce70ba68d1d3036ae2c757`.
+The export contains 2,273 device templates, 846 packages, 4,083 package source rows and 1,322
+package dependency rows. The selected data omits installed devices and user accounts. We also
+restored the original 1,753 `Package_Directory_File` rows as the 51st table, because
+MakeRelease reads them for file lists and build commands. Some shared directory IDs changed
+paths or distro assignments between the two releases.
+
+Of the 100 missing template constants, 97 have original rows in the DVD database. The
+reference omits the older template IDs 1708, 1905 and 1906. Four additional positive template
+IDs have blank `Define` values and share names with other rows. The DVD also contains a
+negative-ID Weather template, which is held for review.
+
+The original package catalog has to be used as a coherent set because reused IDs have changed
+meaning. For example, package 450 is `nis` in the 10.04 seed and the LinuxMCE Media Director
+metapackage on the DVD. On the same source-25 compatibility check, the DVD catalog added 70
+indexed names and lost 19 compared to the step 3 reconstruction. Some lost names, including
+`pluto-dcegen` and `pluto-makerelease`, appear as Precise-only in the original Trusty-era
+database. The source and compatibility rows need to be evaluated together before promotion.
+
+`tools/stage_04b.py` applies 43 definition tables to the build clone
+`lmce_2016_step4_candidate`. The clone retains 27 virtual templates already present in the seed
+and holds only the new negative template `-112`. The template links to missing UI rows stay
+in the reference for the designer pass. Existing template maintainer assignments come from the
+build seed, with the schema default for newly introduced templates.
+
+The relationship checks in `tools/verify_04b.sql` found zero orphaned rows in the queried
+template and package relationships. The candidate contains 97 of the 100 targeted template IDs
+and has Trusty source rows for the Core, disked Media Director, hybrid installer, DCERouter and
+both MythTV packages checked. The build-style export passed. Those checks do not run MakeRelease
+or verify all inbound relationships with remaining 10.04 tables. The main build seed
+`main_sqlcvs_utf8` remains at step 4a while the catalog, UI links and first package build
+await that verification.
+
+To rebuild the evidence, run `tools/collect_step4b.py` against the source repository, the
+`missing-ids.tsv` comparison, the checked-in 2016 generated headers, the DVD index under
+`inputs-03` and the seed name list under `inputs-04`. For the control fields, use
+`../tools/sq_unblock.py` on the recovered ISO (SquashFS offset 423936, block size 1048576)
+and feed its decompressed blocks and the package evidence TSV to `tools/recover_step4b_controls.py`.
+Pass that same block stream to `tools/recover_trusty_ibdata.py` to recover the MySQL files.
+The recovery follows the [MySQL 5.5 InnoDB page format](https://raw.githubusercontent.com/mysql/mysql-server/mysql-5.5.47/storage/innobase/include/fil0fil.h)
+and the [redo checkpoint layout](https://raw.githubusercontent.com/mysql/mysql-server/mysql-5.5.47/storage/innobase/include/log0log.h).
 
 ### Column types and order (second pass, 2026-12-08)
 

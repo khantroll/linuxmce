@@ -1,0 +1,160 @@
+table	key	field	value	basis
+CommandParameter	286	Description/type	Hue/2	Base.h read type
+CommandParameter	287	Description/type	Saturation/2	Base.h read type
+CommandParameter	288	Description/type	From/1	Base.h read type
+CommandParameter	289	Description/type	SendOFF/3	Base.h read type
+CommandParameter	290	Description/type	VerifyStateDeviceID/2	Base.h read type
+CommandParameter	291	Description/type	Slot/1	Base.h read type
+Command	1115	Description/cat/AV	Hue/26/0	inferred cat (Lighting)
+Command	1116	Description/cat/AV	Get Weather Text/36/0	2016 header doc; cat inferred (Climate)
+Command	1117	Description/cat/AV	Get Weather Value/36/0	2016 header doc; cat inferred (Climate)
+Command	1118	Description/cat/AV	Phone to Baby Monitor/45/0	2016 header doc; cat inferred (Telecom>Phone)
+Command	1119	Description/cat/AV	Bind Keypad/1/0	2016 header doc; cat inferred (Orbiter)
+Command	1120	Description/cat/AV	Top Menu/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1121	Description/cat/AV	PopUp Menu/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1122	Description/cat/AV	Start/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1124	Description/cat/AV	PS Playstation/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1125	Description/cat/AV	L1/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1126	Description/cat/AV	L2/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1127	Description/cat/AV	L3/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1128	Description/cat/AV	R1/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1129	Description/cat/AV	R2/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1130	Description/cat/AV	R3/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1131	Description/cat/AV	Circle/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1132	Description/cat/AV	Triangle/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1133	Description/cat/AV	Square/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1134	Description/cat/AV	X/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1135	Description/cat/AV	PIP Toggle/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1136	Description/cat/AV	Search/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1137	Description/cat/AV	Function/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1138	Description/cat/AV	Submenu/43/1	inferred desc from define; cat AV>Misc AVCommand=1 like other IR buttons
+Command	1139	Description/cat/AV	HDMI 5/22/1	inferred desc from define; cat Inputs AVCommand=1 like HDMI 4 / Netflix
+Command	1140	Description/cat/AV	HDMI 6/22/1	inferred desc from define; cat Inputs AVCommand=1 like HDMI 4 / Netflix
+Command	1141	Description/cat/AV	Amazon/22/1	inferred desc from define; cat Inputs AVCommand=1 like HDMI 4 / Netflix
+Command	1142	Description/cat/AV	Smart Apps/22/1	inferred desc from define; cat Inputs AVCommand=1 like HDMI 4 / Netflix
+Command	1143	Description/cat/AV	Bluetooth Pair Device/40/0	2016 header doc; cat inferred (Bluetooth)
+Command	1144	Description/cat/AV	Bluetooth Connect Device/40/0	2016 header doc; cat inferred (Bluetooth)
+Command	1145	Description/cat/AV	Bluetooth Disconnect Device/40/0	2016 header doc; cat inferred (Bluetooth)
+Command	1156	Description/cat/AV	Start Egg Timer/7/0	2016 header doc; cat inferred (General)
+Command	1157	Description/cat/AV	Cancel Egg Timer/7/0	2016 header doc (doc says #1147, define says 1157); cat inferred (General)
+Command	1158	Description/cat/AV	Swap Media/9/0	2016 header doc; cat = same as 982 Set Game Options (DCE Players)
+Command	1159	Description/cat/AV	Assign Access Token/7/0	inferred desc+cat; no 2016 user found
+Command_CommandParameter	185/10	IsOut	1	Base.h
+Command_CommandParameter	248/2	IsOut	0	Base.h
+Command_CommandParameter	248/5	IsOut	1	Base.h
+Command_CommandParameter	550/202	IsOut	0	Base.h
+Command_CommandParameter	641/8	IsOut	0	Base.h
+Command_CommandParameter	975/9	IsOut	0	Base.h
+Command_CommandParameter	982/219	IsOut	0	Base.h
+Command_CommandParameter	1075/288	IsOut	0	Base.h
+Command_CommandParameter	1115/76	IsOut	0	Base.h
+Command_CommandParameter	1115/286	IsOut	0	Base.h
+Command_CommandParameter	1115/287	IsOut	0	Base.h
+Command_CommandParameter	1116/4	IsOut	0	Base.h
+Command_CommandParameter	1116/19	IsOut	1	Base.h
+Command_CommandParameter	1116/50	IsOut	0	Base.h
+Command_CommandParameter	1117/4	IsOut	0	Base.h
+Command_CommandParameter	1117/48	IsOut	1	Base.h
+Command_CommandParameter	1117/50	IsOut	0	Base.h
+Command_CommandParameter	1118/2	IsOut	0	Base.h
+Command_CommandParameter	1118/75	IsOut	0	Base.h
+Command_CommandParameter	1118/103	IsOut	0	Base.h
+Command_CommandParameter	1118/201	IsOut	0	Base.h
+Command_CommandParameter	1119/3	IsOut	0	Base.h
+Command_CommandParameter	1119/45	IsOut	0	Base.h
+Command_CommandParameter	1143/47	IsOut	0	Base.h
+Command_CommandParameter	1144/47	IsOut	0	Base.h
+Command_CommandParameter	1145/47	IsOut	0	Base.h
+Command_CommandParameter	1156/124	IsOut	0	Base.h
+Command_CommandParameter	1156/182	IsOut	0	Base.h
+Command_CommandParameter	1156/290	IsOut	0	Base.h
+Command_CommandParameter	1157/124	IsOut	0	Base.h
+Command_CommandParameter	1157/289	IsOut	0	Base.h
+Command_CommandParameter	1158/13	IsOut	0	Base.h
+Command_CommandParameter	1158/291	IsOut	0	Base.h
+Command	984	Description	HDMI 1	2016 define HDMI_1
+EventParameter	76	Description/type	Language/1	Base.h
+Event	91	Description/cat	Outside Temp Changed/10	desc from define (25-char limit); cat inferred
+Event	92	Description/cat	Outside Condition Changed/10	desc from define (25-char limit); cat inferred
+Event	93	Description/cat	Outside Humidity Changed/10	desc from define (25-char limit); cat inferred
+Event	94	Description/cat	Outside Pressure Changed/10	desc from define (25-char limit); cat inferred
+Event	95	Description/cat	Outside Wind Speed Change/10	desc from define (25-char limit); cat inferred
+Event	96	Description/cat	Outside Wind Direction Ch/10	desc from define (25-char limit); cat inferred
+Event	97	Description/cat	Outside Visibility Change/10	desc from define (25-char limit); cat inferred
+Event	98	Description/cat	Outside Feels Like Change/10	desc from define (25-char limit); cat inferred
+Event	99	Description/cat	Radar Images Changed/10	desc from define (25-char limit); cat inferred; not in any 2016 header
+Event	100	Description/cat	Battery Level Changed/8	desc from define (25-char limit); cat inferred; not in any 2016 header
+Event	101	Description/cat	Subtitle Track Changed/2	desc from define (25-char limit); cat inferred
+Event	102	Description/cat	Audio Track Changed/2	desc from define (25-char limit); cat inferred
+Event	103	Description/cat	Video Track Changed/2	desc from define (25-char limit); cat inferred
+Event_EventParameter	91/13	link		Base.h
+Event_EventParameter	91/30	link		Base.h
+Event_EventParameter	91/35	link		Base.h
+Event_EventParameter	92/13	link		Base.h
+Event_EventParameter	92/30	link		Base.h
+Event_EventParameter	92/35	link		Base.h
+Event_EventParameter	93/13	link		Base.h
+Event_EventParameter	93/30	link		Base.h
+Event_EventParameter	93/35	link		Base.h
+Event_EventParameter	95/13	link		Base.h
+Event_EventParameter	95/30	link		Base.h
+Event_EventParameter	95/35	link		Base.h
+Event_EventParameter	96/13	link		Base.h
+Event_EventParameter	96/30	link		Base.h
+Event_EventParameter	96/35	link		Base.h
+Event_EventParameter	97/13	link		Base.h
+Event_EventParameter	97/30	link		Base.h
+Event_EventParameter	97/35	link		Base.h
+Event_EventParameter	98/13	link		Base.h
+Event_EventParameter	98/30	link		Base.h
+Event_EventParameter	98/35	link		Base.h
+Event_EventParameter	101/7	link		Base.h
+Event_EventParameter	101/9	link		Base.h
+Event_EventParameter	101/35	link		Base.h
+Event_EventParameter	101/40	link		Base.h
+Event_EventParameter	101/76	link		Base.h
+Event_EventParameter	102/7	link		Base.h
+Event_EventParameter	102/9	link		Base.h
+Event_EventParameter	102/35	link		Base.h
+Event_EventParameter	102/40	link		Base.h
+Event_EventParameter	102/76	link		Base.h
+Event_EventParameter	103/7	link		Base.h
+Event_EventParameter	103/9	link		Base.h
+Event_EventParameter	103/35	link		Base.h
+Event_EventParameter	103/40	link		Base.h
+Event_EventParameter	103/76	link		Base.h
+DeviceData	310	Description/type	Sampling Rate/2	inferred type
+DeviceData	311	Description/type	Channel Left/1	inferred type
+DeviceData	312	Description/type	Channel Right/1	inferred type
+DeviceData	313	Description/type	Firmware/1	inferred type
+DeviceData	314	Description/type	Ignore Video Pipes/3	Base.h
+DeviceData	315	Description/type	PK_Device Phone Baby Monitor/2	Base.h
+DeviceData	316	Description/type	Polling Enabled/3	Base.h
+DeviceData	317	Description/type	Debug/3	inferred type
+DeviceData	318	Description/type	Token/1	Base.h
+DeviceData	319	Description/type	WIFIConfig/1	inferred type
+DeviceData	320	Description/type	DHCP6 data/1	inferred type
+DeviceData	321	Description/type	SSLProxyPort/2	inferred type
+DeviceData	322	Description/type	Use as mountpoint on Userspace/3	inferred type
+DeviceData	323	Description/type	Disks/1	Base.h
+DeviceData	324	Description/type	Number of jobs/2	RegenOrbiterOnTheFly.sh numeric use
+MediaType	61	Define/Description/DCEAware/IsExtTx	lmce_AirPlay_video/LinuxMCE AirPlay video/1/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	62	Define/Description/DCEAware/IsExtTx	lmce_AirPlay_photos/LinuxMCE AirPlay photos/1/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	63	Define/Description/DCEAware/IsExtTx	lmce_YouTube/LinuxMCE YouTube/1/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	64	Define/Description/DCEAware/IsExtTx	np_InternetMedia/Internet Media/0/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	65	Define/Description/DCEAware/IsExtTx	lmce_Game_amiga/LinuxMCE Amiga/1/0	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	66	Define/Description/DCEAware/IsExtTx	np_NetworkMedia/Network Media/0/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	67	Define/Description/DCEAware/IsExtTx	np_XBOX360/XBOX 360/0/0	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	68	Define/Description/DCEAware/IsExtTx	np_PVR/PVR/0/1	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	69	Define/Description/DCEAware/IsExtTx	np_Playstation/Playstation/0/0	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+MediaType	70	Define/Description/DCEAware/IsExtTx	lmce_Game_TI99/LinuxMCE TI-99/4A/1/0	Define from 2016; other values inferred; empty Subdirectory follows seed stream/console rows
+DeviceCategory	185	Description/parent/IsAV	Game Consoles/76/1	desc from define; parent+IsAV inferred
+DeviceCategory	186	Description/parent/IsAV	Weather PlugIns/9/0	desc from define; parent+IsAV inferred
+DeviceCategory	187	Description/parent/IsAV	Weather Stations/72/0	desc from define; parent+IsAV inferred
+DeviceCategory	188	Description/parent/IsAV	Energy Meter/72/0	desc from define; parent+IsAV inferred
+DeviceCategory	189	Description/parent/IsAV	CEC Remote Controls/117/0	desc from define; parent+IsAV inferred
+DeviceCategory	190	Description/parent/IsAV	printers/57/0	desc from define; parent+IsAV inferred
+DeviceCategory	191	Description/parent/IsAV	Network shared/190/0	desc from define; parent+IsAV inferred
+PnpProtocol	6	Description	Interactor	desc from define
+DataGrid	105	Description	Swap Disks	desc from define
+Directory	11	Description	xml	desc from define
