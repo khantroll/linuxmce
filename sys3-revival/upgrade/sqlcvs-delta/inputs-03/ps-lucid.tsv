@@ -1,0 +1,2605 @@
+1	1	BlueZ Linux Bluetooth Runtime	libbluetooth1	1	sarge	N/1	NULL
+2	2	BlueZ Linux Bluetooth Development	libbluetooth1-dev	1	sarge	N/1	NULL
+3	3	MySQL client libraries	libmysqlclient14	1	sarge	N/1	NULL
+4	4	MySQL 4.1 client libraries development	libmysqlclient14-dev	1	sarge	N/1	NULL
+5	5	MySQL 4.1 common	mysql-common-4.1	1	sarge	N/1	NULL
+6	6	SSL shared libraries development	libssl-dev	1	sarge	N/1	NULL
+7	7	zlib development	zlib1g-dev	1	sarge	N/1	NULL
+8	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian	1	sarge	N/1	NULL
+9	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	1	sarge	N/1	NULL
+10	10	AAlib	aalib1	1	sarge	N/1	NULL
+11	11	AAlib development	aalib1-dev	1	sarge	N/1	NULL
+12	12	ALSA libraries	libasound2	1	replacements_debian main	N/1	NULL
+13	13	ALSA libraries development	libasound2-dev	1	replacements_debian main	N/1	NULL
+14	14	nCurses development	libncurses5-dev	1	sarge	N/1	NULL
+15	15	SDL ALSA support	libsdl1.2debian-alsa	1	sarge	N/1	NULL
+16	16	console SVGA libraries	libsvga1	1	sarge	N/1	NULL
+17	17	console SVGA libraries development	libsvga1-dev	1	sarge	N/1	NULL
+18	18	X protocol client library	libx11-6	1	sarge	N/1	NULL
+19	19	X protocol client library development	libx11-dev	1	sarge	N/1	NULL
+20	20	X misc extensions library	libxext6	1	sarge	N/1	NULL
+21	21	X misc extensions library development	libxext-dev	1	sarge	N/1	NULL
+22	22	X input extension library	libxi6	1	sarge	N/1	NULL
+23	23	X input extension library development	libxi-dev	1	sarge	N/1	NULL
+24	24	X video extension library	libxv1	1	sarge	N/1	NULL
+25	25	X video extension library development	libxv-dev	1	sarge	N/1	NULL
+26	26	S-Lang programming library development	slang1-dev	1	sarge	N/1	NULL
+27	27	X protocol development	x-dev	1	sarge	N/1	NULL
+28	28	Pluto Shift Key State Source	shift_state	8	pluto/trunk	N/N	1
+29	29	Mesa 3D graphics library	xlibmesa-gl	1	sarge	N/1	NULL
+30	30	Mesa 3D graphics library development	xlibmesa-gl-dev	1	sarge	N/1	NULL
+31	31	Mesa OpenGL library	libglu1-xorg	1	sarge	N/1	NULL
+32	32	Mesa OpenGL library development	libglu1-xorg-dev	1	sarge	N/1	NULL
+33	33	X client data	xlibs-data	1	sarge	N/1	NULL
+34	34	X client library development	xlibs-static-dev	1	sarge	N/1	NULL
+35	35	FreeType 2 shared libraries	libfreetype6	1	sarge	N/1	NULL
+36	36	FreeType 2 development	libfreetype6-dev	1	sarge	N/1	NULL
+37	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	1	sarge	N/1	NULL
+38	38	SDL TTF development	libsdl-ttf2.0-dev	1	sarge	N/1	NULL
+39	39	JPEG runtime library	libjpeg62	1	sarge	N/1	NULL
+40	40	JPEG runtime library development	libjpeg62-dev	1	sarge	N/1	NULL
+41	41	PNG library	libpng12-0	1	sarge	N/1	NULL
+42	42	PNG library development	libpng12-dev	1	sarge	N/1	NULL
+43	43	SDL image library	libsdl-image1.2	1	sarge	N/1	NULL
+44	44	TIFF library	libtiff4	1	sarge	N/1	NULL
+45	45	TIFF library development	libtiff4-dev	1	sarge	N/1	NULL
+46	46	SDL image library development	libsdl-image1.2-dev	1	sarge	N/1	NULL
+47	47	SDL SGE library	libsdl-sge	1	sarge	N/1	NULL
+48	48	SDL SGE library development	libsdl-sge-dev	1	sarge	N/1	NULL
+49	49	Extended Attribute library development	libattr1-dev	1	sarge	N/1	NULL
+50	50	Xine player library	libxine1-pluto-dbg	1	sarge	N/1	NULL
+51	51	Xine player library development	libxine-pluto-dev	1	sarge	N/1	NULL
+52	52	ICE library	libice6	1	sarge	N/1	NULL
+53	53	ICE library development	libice-dev	1	sarge	N/1	NULL
+54	54	libogg0	libogg0	1	sarge	N/1	NULL
+55	55	X Session Management library	libsm6	1	sarge	N/1	NULL
+56	56	X Session Management library development	libsm-dev	1	sarge	N/1	NULL
+57	57	Speex Speach Codec	libspeex1	1	sarge	N/1	NULL
+58	58	libvorbis0a	libvorbis0a	1	sarge	N/1	NULL
+59	59	X misc utils library	libxmu6	1	sarge	N/1	NULL
+60	60	X misc utils library development	libxmu-dev	1	sarge	N/1	NULL
+61	61	X lightweight misc utils library	libxmuu1	1	sarge	N/1	NULL
+62	62	X lightweight misc utils lib development	libxmuu-dev	1	sarge	N/1	NULL
+63	63	X printing extension library	libxp6	1	sarge	N/1	NULL
+64	64	X printing extension library development	libxp-dev	1	sarge	N/1	NULL
+65	65	X pixmap library	libxpm4	1	sarge	N/1	NULL
+66	66	X pixmap library development	libxpm-dev	1	sarge	N/1	NULL
+67	67	X RR&R library	libxrandr2	1	sarge	N/1	NULL
+68	68	X RR&R library development	libxrandr-dev	1	sarge	N/1	NULL
+69	69	X Rendering client library	libxrender1	1	sarge	N/1	NULL
+70	70	X Rendering client library development	libxrender-dev	1	sarge	N/1	NULL
+71	71	X Toolkit Intrinsics	libxt6	1	sarge	N/1	NULL
+72	72	X Toolkit Intrinsics development	libxt-dev	1	sarge	N/1	NULL
+73	73	X protocol trapping	libxtrap6	1	sarge	N/1	NULL
+74	74	X protocol trapping development	libxtrap-dev	1	sarge	N/1	NULL
+75	75	X event record&test	libxtst6	1	sarge	N/1	NULL
+76	76	X event record&test development	libxtst-dev	1	sarge	N/1	NULL
+77	77	**DISABLED** proxy management protocol development	pm-dev	1	sarge	N/1	NULL
+78	78	X rendering headers&docs	render-dev	1	sarge	N/1	NULL
+79	79	**DISABLED** X client library development pseudopackage	xlibs-dev	1	sarge	N/1	NULL
+80	80	Qt  GUI Library MT v3	libqt3c102-mt	1	sarge	N/1	NULL
+81	81	Qt3 headers	libqt3-headers	1	sarge	N/1	NULL
+82	82	Debian Font Manager	defoma	1	sarge	N/1	NULL
+83	83	generic font config library	fontconfig	1	sarge	N/1	NULL
+84	84	Network Audio System libraries	libaudio2	1	sarge	N/1	NULL
+85	85	Network Audio System lib development	libaudio-dev	1	sarge	N/1	NULL
+86	86	XML parsing library	libexpat1	1	sarge	N/1	NULL
+87	87	generic font config shared library	libfontconfig1	1	sarge	N/1	NULL
+88	88	generic font config shared library development	libfontconfig1-dev	1	sarge	N/1	NULL
+89	89	Perl module for FT2	libft-perl	1	sarge	N/1	NULL
+90	90	GLib2 library	libglib2.0-0	1	sarge	N/1	NULL
+91	91	GLib2 common files	libglib2.0-data	1	sarge	N/1	NULL
+92	92	Color management library	liblcms1	1	sarge	N/1	NULL
+93	93	Color management library development	liblcms1-dev	1	sarge	N/1	NULL
+94	94	MNG library development	libmng-dev	1	sarge	N/1	NULL
+95	95	MNG library	libmng1	1	sarge	N/1	NULL
+96	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	1	sarge	N/1	NULL
+97	97	Qt development	libqt3-mt-dev	1	sarge	N/1	NULL
+98	98	FreeType 1 library	libttf2	1	sarge	N/1	NULL
+99	99	X cursor management library	libxcursor1	1	sarge	N/1	NULL
+100	100	X cursor management library development	libxcursor-dev	1	sarge	N/1	NULL
+101	101	XFT2 FreeType-based font library for X	libxft2	1	sarge	N/1	NULL
+102	102	XFT2 FreeType-based font library for X development	libxft-dev	1	sarge	N/1	NULL
+103	103	pkg-config	pkg-config	1	sarge	N/1	NULL
+104	104	Qt3 development tools	qt3-dev-tools	1	sarge	N/1	NULL
+105	105	TTF Bitstream Vera	ttf-bitstream-vera	1	sarge	N/1	NULL
+106	106	Update Configuration File (UCF)	ucf	1	sarge	N/1	NULL
+107	107	aRts C library	libartsc0	1	sarge	N/1	NULL
+108	108	lsscsi	lsscsi	1	sarge	N/1	NULL
+109	109	MySQL 3 client libraries	libmysqlclient10	1	sarge	N/1	NULL
+110	110	Qt3 MySQL driver	libqt3c102-mt-mysql	1	sarge	N/1	NULL
+116	116	Pluto Standard Plugins	pluto-std-plugins	2	20dev_debian main	N/1	1
+117	117	Pluto Xine Player	pluto-xine-player	2	20dev_debian main	N/1	1
+118	118	Pluto Xine Plugin	pluto-xine-plugin	2	20dev_debian main	N/1	1
+119	119	Pluto Orbiter	pluto-orbiter	2	20dev_debian main	N/1	1
+122	122	Pluto Disk Drive	pluto-disk-drive	2	20dev_debian main	N/1	1
+124	124	Pluto Bluetooth Dongle	pluto-bluetooth-dongle	2	20dev_debian main	N/1	1
+126	126	Pluto App Server	pluto-app-server	2	20dev_debian main	N/1	1
+133	133	Pluto MythTV Player	pluto-mythtv-player	2	20dev_debian main	N/1	1
+134	134	Pluto MythTV Plugin	pluto-mythtv-plugin	2	20dev_debian main	N/1	1
+135	135	Pluto Standard Plugins Source	pluto-src-std-plugins	2	20dev_debian main	N/1	1
+136	136	Pluto Xine Player Source	Xine_Player	8	pluto/trunk	N/N	1
+137	137	Pluto Xine Plugin Source	pluto-src-xine-plugin	2	20dev_debian main	N/1	1
+138	138	Pluto Orbiter Source	pluto-src-orbiter	2	20dev_debian main	N/1	1
+141	141	Pluto Disk Drive Source	pluto-src-disk-drive	2	20dev_debian main	N/1	1
+143	143	Pluto Bluetooth Dongle Source	pluto-src-bluetooth-dongle	2	20dev_debian main	N/1	1
+145	145	Pluto App Server Source	pluto-src-app-server	2	20dev_debian main	N/1	1
+152	152	Pluto MythTV Player Source	pluto-src-mythtv-player	2	20dev_debian main	N/1	1
+153	153	Pluto MythTV Plugin Source	pluto-src-mythtv-plugin	2	20dev_debian main	N/1	1
+157	154	Pluto DCE Router	pluto-dcerouter	2	20dev_debian main	N/1	1
+158	156	MySQL 4.1 server	mysql-server-4.1	1	sarge	N/1	NULL
+159	135	Pluto Standard Plugins Source	pluto-src-std-plugins	8	pluto/trunk	N/N	1
+161	162	Pluto GC100	pluto-gc100	2	20dev_debian main	N/1	1
+162	137	Pluto Xine Plugin Source	xine-plugin	8	pluto/trunk	N/N	1
+163	145	Pluto App Server Source	app-server	8	pluto/trunk	N/N	1
+164	155	Pluto DCE Router Source	DCERouter	8	pluto/trunk	N/N	1
+165	138	Pluto Orbiter Source	Orbiter	8	pluto/trunk	N/N	1
+166	141	Pluto Disk Drive Source	Disk_Drive	8	pluto/trunk	N/N	1
+167	143	Pluto Bluetooth Dongle Source	Bluetooth_Dongle	8	pluto/trunk	N/N	1
+169	152	Pluto MythTV Player Source	MythTV_Player	8	pluto/trunk	N/N	1
+170	153	Pluto MythTV Plugin Source	MythTV_PlugIn	8	pluto/trunk	N/N	1
+173	161	Pluto GC100 Source	gc100	8	pluto/trunk	N/N	1
+174	163	GNU Standard C++ Library v5	libstdc++5	1	sarge	1/1	NULL
+175	164	GNU Standard C++ Library v3 development	libstdc++5-3.3-dev	1	sarge	1/1	NULL
+176	165	zlib	zlib1g	1	sarge	1/1	NULL
+177	166	SSL shared libraries	libssl0.9.7	1	sarge	1/1	NULL
+200	189	Xine Media Player User Interface	xine-ui	1	sarge	1/1	NULL
+201	190	Pluto Serial Class library Source	Serial	8	pluto/trunk	N/N	1
+202	191	Pluto Serial Class library	pluto-libserial	2	20dev_debian main	N/1	1
+203	192	Pluto DCE library Source	DCE	8	pluto/trunk	N/N	1
+204	193	Pluto DCE library	pluto-dcecommon	2	20dev_debian main	N/1	1
+205	194	Pluto IRBase library source	IRBase	8	pluto/trunk	N/N	1
+206	195	Pluto IRBase library	pluto-irbase	2	20dev_debian main	N/1	1
+207	196	Pluto PlutoUtils library Source	PlutoUtils	8	pluto/trunk	N/N	1
+208	197	Pluto PlutoUtils library	pluto-plutoutils	2	20dev_debian main	N/1	1
+209	198	Pluto SerializeClass library Source	SerializeClass	8	pluto/trunk	N/N	1
+210	199	Pluto VIPCommon library Source	VIPShared	8	pluto/trunk	N/N	1
+211	200	Pluto VIPCommon library	pluto-vipshared	2	20dev_debian main	N/1	1
+212	201	Pluto pluto_main library Source	pluto_main	8	pluto/trunk	N/N	1
+213	202	Pluto sql2cpp Source	sql2cpp	8	pluto/trunk	N/N,N/N	1
+214	203	Pluto sql2cpp	pluto-sql2cpp	2	20dev_debian main	N/1	1
+215	204	Pluto Skins - Basic	pluto-skins-basic	2	20dev_debian main	N/1	1
+217	207	GNU C++ Compiler	g++	1	sarge	1/1	NULL
+218	208	GNU C Compiler	gcc	1	sarge	N/1	NULL
+220	136	Pluto Xine Player Source	pluto-src-xine-player	2	20dev_debian main	N/1	1
+221	155	Pluto DCE Router Source	pluto-src-dcerouter	2	20dev_debian main	N/1	1
+222	190	Pluto Serial Class library Source	pluto-src-libserial	2	20dev_debian main	N/1	1
+223	192	Pluto DCE library Source	pluto-src-libdce	2	20dev_debian main	N/1	1
+224	194	Pluto IRBase library source	pluto-src-libirbase	2	20dev_debian main	N/1	1
+225	196	Pluto PlutoUtils library Source	pluto-src-libplutoutils	2	20dev_debian main	N/1	1
+226	202	Pluto sql2cpp Source	pluto-src-sql2cpp	2	20dev_debian main	N/1	1
+227	161	Pluto GC100 Source	pluto-gc100	2	20dev_debian main	N/1	1
+228	210	** DISABLED ** ussp-push	ussp-push	2	20dev_debian main	N/1	NULL
+230	209	** DISABLED ** ussp-push Source	ussp-push-src	2	20dev_debian main	N/1	NULL
+231	209	** DISABLED ** ussp-push Source	ussp-push	8	pluto/trunk	N/N	NULL
+232	212	Pluto sqlCVS Source	pluto-src-sqlcvs	2	20dev_debian main	N/1	1
+233	212	Pluto sqlCVS Source	sqlCVS	8	pluto/trunk	N/N	1
+234	213	Pluto sqlCVS	pluto-sqlcvs	2	20dev_debian main	N/1	1
+236	211	Pluto System Database	pluto-system-database	2	20dev_debian main	N/1	1
+237	214	Pluto Local Database	pluto-local-database	2	20dev_debian main	N/1	1
+239	216	XMLTV Util	xmltv-util	1	sarge	N/1	NULL
+240	217	OpenOBEX Applications	openobex-apps	1	sarge	N/1	NULL
+241	218	OpenOBEX Library	libopenobex-1.0-0	1	sarge	N/1	NULL
+242	219	** DISABLED ** Pluto Web Site - Support	pluto-website-support	2	20dev_debian main	N/1	NULL
+243	220	Pluto Web Site - Admin	pluto-website-admin	2	20dev_debian main	N/1	1
+244	221	BlueZ tools	bluez-utils	1	sarge	N/1	NULL
+245	222	X Window System Core	x-window-system-core	1	replacements_debian main	N/1	NULL
+246	223	Apache	apache2	1	sarge	N/1	NULL
+247	224	Apache PHP module	libapache2-mod-php4	1	sarge	N/1	NULL
+248	225	ethtool	ethtool	1	sarge	N/1	NULL
+249	226	Pluto OrbiterGen	pluto-orbitergen	2	20dev_debian main	N/1	1
+250	227	Pluto OrbiterGen Source	pluto-src-orbitergen	2	20dev_debian main	N/1	1
+251	227	Pluto OrbiterGen Source	OrbiterGen	8	pluto/trunk	N/N	1
+252	228	screen	screen	1	sarge	N/1	NULL
+253	229	Pluto Voicemail Monitor	pluto-voicemail-monitor	2	20dev_debian main	N/1	1
+254	230	Linphone common files	linphone-common	2	replacements_debian main	N/1	NULL
+256	206	Pluto Development Dependencies	pluto-devel-dependencies	2	20dev_debian main	N/1	1
+317	206	Pluto Development Dependencies	devel-dependencies	8	pluto/trunk	N/N	1
+360	231	PHP  CURL	php4-curl	1	sarge	N/1	NULL
+361	232	PHP MySQL	php4-mysql	1	sarge	N/1	NULL
+362	233	Pluto Media Database	pluto-media-database	2	20dev_debian main	N/1	1
+365	234	Pluto Boot Scripts	pluto-boot-scripts	2	20dev_debian main	N/1	1
+366	111	CDDB library	libcddb2	2	20dev_debian main	N/1	NULL
+367	112	CDDB library development	libcddb2-dev	2	20dev_debian main	N/1	NULL
+368	235	NetCat	netcat	1	sarge	N/1	NULL
+370	199	Pluto VIPCommon library Source	pluto-src-vipshared	2	20dev_debian main	N/1	1
+375	201	Pluto pluto_main library Source	pluto-src-pluto-main	2	20dev_debian main	N/1	1
+378	237	Pluto pluto_main library	pluto-pluto-main-db	2	20dev_debian main	N/1	1
+381	238	Pluto SerializeClass library	pluto-serializeclass	2	20dev_debian main	N/1	1
+384	198	Pluto SerializeClass library Source	pluto-src-libserializeclass	2	20dev_debian main	N/1	1
+387	239	Pluto Bi-Directional Comm library (BD) Source	BD	8	pluto/trunk	N/N	1
+388	239	Pluto Bi-Directional Comm library (BD) Source	pluto-src-libbd	2	20dev_debian main	N/1	1
+391	240	Pluto Bi-Directional Comm library (BD)	pluto-libbd	2	20dev_debian main	N/1	1
+394	241	Pluto MessageSend Source	MessageSend	8	pluto/trunk	N/N	1
+397	242	Pluto MessageSend	pluto-messagesend	2	20dev_debian main	N/1	1
+407	160	Pluto PlutoVIP Source	PlutoVIP	8	pluto/trunk	N/N	1
+411	243	Microsoft TrueType core fonts	msttcorefonts	1	sarge	N/1	NULL
+412	241	Pluto MessageSend Source	pluto-src-messagesend	2	20dev_debian main	N/1	1
+413	244	Make	make	1	sarge	N/1	NULL
+414	245	Subversion	subversion	1	sarge	N/1	NULL
+415	246	CVS	cvs	1	sarge	N/1	NULL
+416	247	Pluto Request Action (RA) Library	pluto-ra	2	20dev_debian main	N/1	1
+419	248	Pluto Request Action (RA) Library Source	RA	8	pluto/trunk	N/N	1
+420	248	Pluto Request Action (RA) Library Source	pluto-src-ra	2	20dev_debian main	N/1	1
+422	248	Pluto Request Action (RA) Library Source	pluto-ra	2	20dev_debian main	N/17,N/18	1
+423	249	MySQL 4.1 client	mysql-client-4.1	1	sarge	N/1	NULL
+424	250	SSH	ssh	1	sarge	N/1	NULL
+425	251	cdrecord	cdrecord	1	sarge	N/1	NULL
+426	252	NFS Kernel Server	nfs-kernel-server	1	sarge	N/1	NULL
+427	253	Vi IMproved (VIM)	vim	1	sarge	N/1	NULL
+428	254	Pluto pluto_media library Source	pluto_media	8	pluto/trunk	N/N	1
+429	254	Pluto pluto_media library Source	pluto-src-pluto-media	2	20dev_debian main	N/1	1
+432	255	Pluto pluto_media library	pluto-pluto-media-db	2	20dev_debian main	N/1	1
+435	256	Pluto Security Database	pluto-security-database	2	20dev_debian main	N/1	1
+436	257	Samba Server	samba	1	sarge	N/1	NULL
+437	258	syslinux	syslinux	1	sarge	N/1	NULL
+438	259	Advanced TFTP Daemon	atftpd	1	sarge	N/1	NULL
+439	260	Test Media	test-media	2	20dev_debian non-free	N/1	NULL
+440	261	DHCP 3 Server	dhcp3-server	1	sarge	N/1	NULL
+441	262	BIND 9	bind9	1	sarge	N/1	NULL
+442	263	bzip2	bzip2	1	sarge	N/1	NULL
+443	264	NTP date	ntpdate	1	sarge	N/1	NULL
+444	265	PHP GD	php4-gd	1	sarge	N/1	NULL
+445	266	Pluto Diskless Base Filesystem Archive	pluto-diskless-base	2	20dev_debian main	N/1	1
+448	269	Asterisk-Pluto	asterisk-pluto	1	replacements_debian main	N/1	NULL
+449	270	Pluto Asterisk	pluto-asterisk	2	20dev_debian main	N/1	1
+450	270	Pluto Asterisk	asterisk	20	deb_sarge	N/1	1
+451	271	Pluto Asterisk Source	Asterisk	8	pluto/trunk	N/N	1
+455	271	Pluto Asterisk Source	pluto-src-asterisk	2	20dev_debian main	N/1	1
+461	272	Pluto Confirm Dependencies	pluto-confirm-dependencies	2	20dev_debian main	N/1	1
+462	273	Discover 1	discover1	1	sarge	N/1	NULL
+463	274	Pluto Shift Key State	pluto-shiftstate	1	20dev_debian main	N/1	1
+464	215	etherwake	etherwake	1	sarge	N/1	NULL
+465	275	ALSA Base	alsa-base	1	replacements_debian main	N/1	NULL
+466	276	less	less	1	sarge	N/1	NULL
+470	277	Pluto pluto_security library	pluto-pluto-security-db	2	20dev_debian main	N/1	1
+473	278	Pluto pluto_security library Source	pluto_security	8	pluto/trunk	N/N	1
+474	278	Pluto pluto_security library Source	pluto-src-pluto-security	2	20dev_debian main	N/1	1
+477	279	Pluto CM11A Source	pluto-src-cm11a	2	20dev_debian main	N/1	1
+478	280	Pluto CM11A	pluto-cm11a	2	20dev_debian main	N/1	1
+481	279	Pluto CM11A Source	CM11A	8	pluto/trunk	N/N	1
+485	281	Pluto Confirm Dependencies Source	ConfirmDependencies	8	pluto/trunk	N/N	1
+487	281	Pluto Confirm Dependencies Source	pluto-src-confirm-dependencies	2	20dev_debian main	N/1	1
+492	282	flite	flite	1	sarge	N/1	NULL
+493	283	Pluto Text To Speech	pluto-text-to-speech	2	20dev_debian main	N/1	1
+496	284	Pluto Text To Speech Source	Text_To_Speech	8	pluto/trunk	N/N	1
+497	284	Pluto Text To Speech Source	pluto-src-text-to-speech	2	20dev_debian main	N/1	1
+503	288	SDL-gfx	libsdl-gfx1.2	1	sarge	N/1	NULL
+504	289	Pluto Slim Server Streamer Source	pluto-src-slim-server-streamer	2	20dev_debian main	N/1	1
+505	289	Pluto Slim Server Streamer Source	Slim_Server_Streamer	8	pluto/trunk	N/N	1
+508	290	Pluto Slim Server Streamer	pluto-slim-server-streamer	2	20dev_debian main	N/1	1
+511	291	SlimDevices Slim Server	slimdevices-slim-server	2	replacements_debian main	N/1	6
+512	292	FTP upload	ftp-upload	1	sarge	N/1	NULL
+513	293	ALSA utilities	alsa-utils	1	replacements_debian main	N/1	NULL
+514	294	Pluto QoS	pluto-qos	2	20dev_debian main	N/1	1
+516	295	iproute	iproute	1	sarge	N/1	NULL
+517	296	Mozilla Firefox	mozilla-firefox	1	sarge	N/1	NULL
+518	297	socat	socat	1	sarge	N/1	NULL
+522	298	LinuxMCE Launch Manager Source	lmce-src-launch-manager	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+523	298	LinuxMCE Launch Manager Source	lmce_launch_manager	8	pluto/trunk	N/N	1
+526	299	LinuxMCE Launch Manager	lmce-launch-manager	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+541	301	perl	perl	1	sarge	N/1	NULL
+542	302	Pluto Dhcpd Plugin	pluto-dhcpd-plugin	2	20dev_debian main	N/1	1
+546	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	8	pluto/trunk	N/N	NULL
+547	38	SDL TTF development	libsdl-ttf-dev	8	pluto/trunk	N/N	NULL
+548	42	PNG library development	libpng-dev	8	pluto/trunk	N/N	NULL
+549	40	JPEG runtime library development	libjpeg-dev	8	pluto/trunk	N/N	NULL
+550	46	SDL image library development	libsdl-image-dev	8	pluto/trunk	N/N	NULL
+551	48	SDL SGE library development	libsdl-sge-dev	8	pluto/trunk	N/N	NULL
+552	36	FreeType 2 development	libfreetype-dev	8	pluto/trunk	N/N	NULL
+553	7	zlib development	zlib-dev	8	pluto/trunk	N/N	NULL
+554	4	MySQL 4.1 client libraries development	libmysqlclient-dev	8	pluto/trunk	N/N	NULL
+555	303	Pluto CreateDevice	pluto-createdevice	2	20dev_debian main	N/1	1
+558	304	Pluto CreateDevice Source	CreateDevice	8	pluto/trunk	N/N	1
+561	304	Pluto CreateDevice Source	pluto-src-createdevice	2	20dev_debian main	N/1	1
+562	305	PThread development	pthread-dev	8	pluto/trunk	N/N	NULL
+565	308	Pluto GenDevices Source	Gen_Devices	8	pluto/trunk	N/N	1
+566	309	SDL-gfx Source	sdl-rotozoom-dev	8	pluto/trunk	N/N	NULL
+608	311	unixODBC	unixodbc	1	sarge	N/1	NULL
+609	312	ODBC MySQL Library	libmyodbc	1	sarge	N/1	NULL
+611	314	curl	curl	1	sarge	N/1	NULL
+612	315	Pluto Convert Mac Source	convert_mac	8	pluto/trunk	N/N	1
+615	315	Pluto Convert Mac Source	pluto-src-convert-mac	2	20dev_debian main	N/1	1
+616	316	Pluto Convert Mac	pluto-convert-mac	2	20dev_debian main	N/1	1
+618	317	eject	eject	1	sarge	1/1	NULL
+619	318	Pluto EIB	pluto-eib	2	20dev_debian main	N/1	NULL
+622	319	Pluto EIB Source	pluto-src-eib	2	20dev_debian main	N/1	NULL
+623	319	Pluto EIB Source	EIB	8	pluto/trunk	N/N	NULL
+627	320	sudo	sudo	1	sarge	N/1	NULL
+628	321	whois (mkpasswd)	whois	1	sarge	N/1	NULL
+634	324	NTP server (simple)	ntp-simple	1	sarge	N/1	NULL
+635	325	motion	motion	1	sarge	N/1	NULL
+636	455	Pluto Motion Wrapper Source	pluto-src-motion-wrapper	2	20dev_debian main	N/1	1
+637	455	Pluto Motion Wrapper Source	Motion_Wrapper	8	pluto/trunk	N/N	1
+641	456	Pluto Motion Wrapper	pluto-motion-wrapper	2	20dev_debian main	N/1	1
+650	330	Pluto PlutoDHCP Source	PlutoDHCP	8	pluto/trunk	N/N	1
+652	331	Pluto Linux Utility Sources	utilities	8	pluto/trunk	N/N	1
+654	331	Pluto Linux Utility Sources	pluto-src-utilities	2	20dev_debian main	N/1	1
+657	332	SDL-gfx Development	libsdl-gfx1.2-dev	1	sarge	N/1	NULL
+658	333	Pluto Text Splitter/Wrapper Source	Splitter	8	pluto/trunk	N/N	1
+660	333	Pluto Text Splitter/Wrapper Source	pluto-src-splitter	2	20dev_debian main	N/1	1
+663	334	Pluto MythTV Includes	mythtv-includes	8	pluto/trunk	N/N	1
+665	334	Pluto MythTV Includes	pluto-mythtv-includes	2	20dev_debian main	N/1	1
+668	307	Pluto Generic Serial Device	pluto-generic-serial-device	2	20dev_debian main	N/1	1
+671	335	Pluto Generic Serial Device Source	pluto-src-generic-serial-devic	2	20dev_debian main	N/1	1
+672	335	Pluto Generic Serial Device Source	generic-serial-device	8	pluto/trunk	N/N	1
+675	336	IVTV Video Drivers Source	pluto-src-ivtv-video-drivers	2	20dev_debian contrib	N/1	1
+676	337	IVTV Video Drivers	pluto-ivtv-video-drivers	2	replacements_debian main	1/N	1
+677	336	IVTV Video Drivers Source	src/drivers/ivtv	8	pluto/trunk	N/N	1
+678	339	Pluto Voicemail Monitor Source	VoiceMailMonitor	8	pluto/trunk	N/N	1
+681	339	Pluto Voicemail Monitor Source	pluto-src-voicemail-monitor	2	20dev_debian main	N/1	1
+682	338	** DISABLED ** Pluto CX88 Blackbird Drivers **DISABLED**	pluto-cx88	2	20dev_debian main	N/1	NULL
+684	341	Pluto UpdateEntArea	pluto-updateentarea	2	20dev_debian main	N/1	1
+687	342	Pluto UpdateEntArea Source	UpdateEntArea	8	pluto/trunk	N/N	1
+690	342	Pluto UpdateEntArea Source	pluto-src-updateentarea	2	20dev_debian main	N/1	1
+691	343	Linux Kernel	linux-image-2.6.16.20-pluto-2-686	1	replacements_debian main	N/1	NULL
+692	344	Pluto Linux Kernel Upgrade	pluto-kernel-upgrade	2	replacements_debian main	N/1	NULL
+694	346	Pluto SDL Helpers	pluto-sdl-helpers	2	20dev_debian main	N/1	1
+695	347	Pluto SDL Helpers Source	pluto-src-sdl-helpers	2	20dev_debian main	N/1	1
+696	348	Linphone library	liblinphone1	1	replacements_debian main	N/1	NULL
+697	349	Linphone library development	liblinphone1-dev	1	replacements_debian main	N/1	NULL
+698	350	GTK2.0 library	libgtk2.0-0	1	sarge	N/1	NULL
+699	351	GTK2.0 library development	libgtk2.0-dev	1	sarge	N/1	NULL
+700	352	OSIP library	libosip0	1	sarge	N/1	NULL
+701	353	OSIP library development	libosip0-dev	1	sarge	N/1	NULL
+702	354	raw1394 library	libraw1394-5	1	sarge	N/1	NULL
+703	355	raw1394 library development	libraw1394-dev	1	sarge	N/1	NULL
+704	356	dc1394 library	libdc1394-11	1	sarge	N/1	NULL
+705	357	dc1394 library development	libdc1394-11-dev	1	sarge	N/1	NULL
+706	358	Pluto Linphone	pluto-linphone	2	20dev_debian main	N/1	322
+708	359	Pluto Linphone Source	pluto-src-linphone	2	20dev_debian main	N/1	322
+709	359	Pluto Linphone Source	Linphone	8	pluto/trunk	N/N	322
+713	360	polipo lightweight http proxy	polipo	1	sarge	N/1	NULL
+714	361	frox lightweight ftp proxy	frox	1	sarge	N/1	NULL
+715	363	Pluto OrbiterInstallers	pluto-orbiterinstaller	2	20dev_debian main	N/1	1
+718	364	Pluto Windows CE Libraries	pluto-windowsce-libraries	2	20dev_debian main	N/1	1
+721	365	ruby1.8 development library	ruby1.8-dev	1	sarge	N/1	NULL
+722	366	swig	swig	1	sarge	1/1	NULL
+723	367	tcltk-ruby1.8	libtcltk-ruby1.8	1	sarge	1/1	NULL
+756	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	1	sarge	N/1	NULL
+757	389	libdigest-md4-perl	libdigest-md4-perl	1	sarge	N/1	NULL
+758	390	ruby1.8 library	ruby1.8	1	sarge	N/1	NULL
+759	391	Pluto Install Scripts	pluto-install-scripts	2	20dev_debian main	N/1	1
+760	392	Pluto RemoteAssistance Source	RemoteAssistance	8	pluto/trunk	N/N	1
+762	392	Pluto RemoteAssistance Source	pluto-src-remoteassistance	2	20dev_debian main	N/1	1
+765	393	Pluto RemoteAssistance	pluto-remoteassistance	2	20dev_debian main	N/1	1
+767	394	intel8x0 sound card config	pluto-intel8x0-config	2	20dev_debian main	N/1	1
+769	396	Pluto DCEGen Source	DCEGen	8	pluto/trunk	N/N	1
+772	396	Pluto DCEGen Source	pluto-src-dcegen	2	20dev_debian main	N/1	1
+773	397	Pluto DCEGen	pluto-dcegen	2	20dev_debian main	N/1	1
+776	398	Pluto MessageTranslation library source	MessageTranslation	8	pluto/trunk	N/N	1
+787	401	Pluto MessageTranslation library	pluto-messagetrans	2	20dev_debian main	N/1	1
+789	402	Extended Attribute	attr	1	replacements_debian main	N/1	NULL
+790	403	ANSI to HTML Source	ANSI-to-HTML	8	pluto/trunk	N/N	1
+792	403	ANSI to HTML Source	ansi2html-source	2	20dev_debian main	N/1	1
+795	404	ANSI to HTML	ansi2html	2	20dev_debian main	N/1	1
+797	398	Pluto MessageTranslation library source	pluto-src-messagetranslation	2	20dev_debian main	N/1	1
+800	405	Pluto UpdateMedia Source	UpdateMedia	8	pluto/trunk	N/N	1
+806	407	Pluto Database Settings	pluto-database-settings	2	20dev_debian main	N/1	1
+807	408	abcde	abcde	1	sarge	N/1	NULL
+808	409	cd-discid	cd-discid	1	sarge	N/1	NULL
+809	410	flac	flac	1	sarge	N/1	NULL
+810	411	libao2	libao2	1	sarge	N/1	NULL
+811	412	libflac6	libflac6	1	sarge	N/1	NULL
+812	413	liboggflac1	liboggflac1	1	sarge	N/1	NULL
+813	414	libvorbisenc2	libvorbisenc2	1	sarge	N/1	NULL
+814	415	libvorbisfile3	libvorbisfile3	1	sarge	N/1	NULL
+815	416	vorbis-tools	vorbis-tools	1	sarge	N/1	NULL
+816	417	cdparanoia	cdparanoia	1	sarge	N/1	NULL
+817	418	libcdparanoia0	libcdparanoia0	1	sarge	N/1	NULL
+818	419	Pluto CDDB Identification Source	pluto-src-cddb-ident	2	20dev_debian main	N/1	1
+819	419	Pluto CDDB Identification Source	CDDB_Identifier	8	pluto/trunk	N/N	1
+822	420	Pluto CDDB Identification	pluto-cddb-ident	2	20dev_debian main	N/1	1
+824	421	Pluto LIRC DCE Wrapper Source	pluto-src-dce-wrap	2	20dev_debian main	N/1	1
+825	421	Pluto LIRC DCE Wrapper Source	LIRC_DCE	8	pluto/trunk	N/N	1
+828	340	Pluto LIRC DCE Wrapper	pluto-lirc-wrapper	2	20dev_debian main	N/1	1
+831	422	Pluto Sample Media	pluto-sample-media	1	replacements_debian main	N/1	1
+834	424	Pluto SlimServer Plugin Source	pluto-src-slimserver-plugin	2	20dev_debian main	N/1	1
+835	424	Pluto SlimServer Plugin Source	SlimServer_PlugIn	8	pluto/trunk	N/N	1
+838	425	Pluto SlimServer Plugin	pluto-slimserver-plugin	2	20dev_debian main	N/1	1
+841	426	Pluto VideoLan Plugin Source	pluto-src-videolan-plugin	2	20dev_debian main	N/1	1
+842	426	Pluto VideoLan Plugin Source	VideoLAN_PlugIn	8	pluto/trunk	N/N	1
+845	427	Pluto VideoLan Plugin	pluto-videolan-plugin	2	20dev_debian main	N/1	1
+848	428	VLC	vlc	1	sarge	N/1	NULL
+849	429	Pluto VideoLan Server Source	VideoLan_Server	8	pluto/trunk	N/N	1
+850	429	Pluto VideoLan Server Source	pluto-src-videolan-server	2	20dev_debian main	N/1	1
+852	430	Pluto VideoLan Server	pluto-videolan-server	2	20dev_debian main	N/1	1
+854	431	Pluto VideoLan Client Source	VideoLan_Client	8	pluto/trunk	N/N	1
+855	431	Pluto VideoLan Client Source	pluto-src-videolan-client	2	20dev_debian main	N/1	1
+857	432	Pluto VideoLan Client	pluto-videolan-client	2	20dev_debian main	N/1	1
+860	433	LIRC daemon, client library, headers and modules	lirc-pluto	1	replacements_debian main	N/1	NULL
+862	435	mtx-pluto	mtx-pluto	1	sarge	N/1	NULL
+863	436	Pluto Marbella Database	pluto-marbella-database	2	20dev_debian main	N/1	1
+864	437	libsqlite0	libsqlite0	1	replacements_debian main	N/1	NULL
+865	438	asterisk-config	asterisk-config	1	replacements_debian main	N/1	NULL
+866	439	djmount (upnp client)	djmount	20	replacements_debian main	N/14	NULL
+867	440	Xdialog	xdialog	1	sarge	N/1	NULL
+868	441	libgtk1.2-common	libgtk1.2-common	1	sarge	N/1	NULL
+869	442	libgtk1.2	libgtk1.2	1	sarge	N/1	NULL
+870	443	xloadimage	xloadimage	1	sarge	N/1	NULL
+871	444	asterisk-perl	asterisk-perl	1	replacements_debian main	N/1	NULL
+872	445	fuppes (upnp server)	fuppes	20	replacements_debian main	N/14	NULL
+873	446	Pluto MakeRelease Source	MakeRelease	8	pluto/trunk	N/N	1
+876	446	Pluto MakeRelease Source	pluto-src-makerelease	2	20dev_debian main	N/1	1
+877	447	Pluto MakeRelease	pluto-makerelease	2	20dev_debian main	N/1	1
+880	448	Pluto Skins - RSE	pluto-skins-rse	2	20dev_debian main	N/1	1
+881	451	imagemagick	imagemagick	1	sarge	N/1	NULL
+882	452	Pluto IRTrans Wrapper Source	pluto-src-irtrans-wrapper	2	20dev_debian main	N/1	1
+883	452	Pluto IRTrans Wrapper Source	IRTrans	8	pluto/trunk	N/N	1
+886	453	Pluto IRTrans Wrapper	pluto-irtrans-wrapper	2	20dev_debian main	N/1	1
+888	454	Pluto Audi Database	pluto-audi-database	2	20dev_debian main	N/1	1
+893	461	ATI Video Drivers (Radeon 8500 and later)	fglrx-driver	2	replacements_debian main	N/1	1048
+894	462	Pluto ATI Video Drivers	pluto-ati-video-drivers	2	20dev_debian main	N/1	1
+895	463	udev	udev	1	replacements_debian main	N/1	NULL
+896	464	Pluto Tira Wrapper Source	pluto-src-tira-wrapper	2	20dev_debian main	N/1	1
+897	464	Pluto Tira Wrapper Source	Tira	8	pluto/trunk	N/N	1
+900	465	Pluto Tira Wrapper	pluto-tira-wrapper	2	20dev_debian main	N/1	1
+902	466	Pluto VDR Plugin Source	pluto-src-vdr-plugin	2	20dev_debian main	N/1	1
+903	466	Pluto VDR Plugin Source	VDRPlugin	8	pluto/trunk	N/N	1
+905	467	Pluto VDR Plugin	pluto-vdr-plugin	2	20dev_debian main	N/1	1
+907	468	Pluto VDR Source	VDR	8	pluto/trunk	N/N	1
+908	468	Pluto VDR Source	pluto-src-vdr	2	20dev_debian main	N/1	1
+911	469	Pluto VDR	pluto-vdr	2	20dev_debian main	N/1	1
+913	470	Pluto pluto_telecom library Source	pluto_telecom	8	pluto/trunk	N/N	1
+914	470	Pluto pluto_telecom library Source	pluto-src-pluto-telecom	2	20dev_debian main	N/1	1
+917	471	Pluto pluto_telecom library	pluto-pluto-telecom-db	2	20dev_debian main	N/1	1
+920	472	Pluto Telecom Database	pluto-telecom-database	2	20dev_debian main	N/1	1
+923	473	Pluto Skins - BO	pluto-skins-bo	2	20dev_debian main	N/1	1
+924	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	1	replacements_debian main	N/1	582
+925	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	1	replacements_debian main	N/1	582
+926	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	1	replacements_debian main	N/1	582
+927	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	1	replacements_debian main	N/1	582
+928	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	1	replacements_debian main	N/1	582
+929	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	1	replacements_debian main	N/1	582
+930	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	1	replacements_debian main	N/N	582
+931	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	1	replacements_debian main	N/1	582
+932	479	** DISABLED ** vdrdevel	vdrdevel	1	replacements_debian main	N/1	582
+933	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	1	replacements_debian main	N/1	582
+934	486	AV7110 DVB Cards	av7110-dvb-cards	2	replacements_debian main	N/1	NULL
+935	487	Pluto Proxy Orbiter Source	pluto-src-proxy-orbiter	2	20dev_debian main	N/1	1
+936	487	Pluto Proxy Orbiter Source	Proxy_Orbiter	8	pluto/trunk	N/N	1
+939	488	Pluto Proxy Orbiter	pluto-proxy-orbiter	2	20dev_debian main	N/1	1
+941	489	nVidia GLX	nvidia-glx	2	replacements_debian main	N/1	1050
+942	490	Pluto nVidia Video Drivers	pluto-nvidia-video-drivers	2	20dev_debian main	N/1	1
+945	482	** DISABLED ** vdrdevel-pluto	vdrdevel-pluto	2	replacements_debian main	N/1	582
+946	492	Pluto Powerfile C200 Source	pluto-src-powerfile-c200	2	20dev_debian main	N/1	1
+947	492	Pluto Powerfile C200 Source	Powerfile_C200	8	pluto/trunk	N/N	1
+950	493	Pluto Powerfile C200	pluto-powerfile-c200	2	20dev_debian main	N/1	1
+952	494	libid3	libid3-3.8.3	1	sarge	N/1	NULL
+955	405	Pluto UpdateMedia Source	pluto-src-updatemedia	2	20dev_debian main	N/1	1
+956	406	Pluto UpdateMedia	pluto-updatemedia	2	20dev_debian main	N/1	1
+958	495	libhttpfetcher1	libhttpfetcher1	1	sarge	N/1	NULL
+960	330	Pluto PlutoDHCP Source	pluto-src-plutodhcp	2	20dev_debian main	N/1	1
+963	491	Pluto PlutoDHCP	pluto-plutodhcp	2	20dev_debian main	N/1	1
+965	496	Pluto Disk Drive Functions Source	pluto-src-disk-drive-functions	2	20dev_debian main	N/1	1
+966	496	Pluto Disk Drive Functions Source	Disk_Drive_Functions	8	pluto/trunk	N/N	1
+969	497	Pluto Disk Drive Functions	pluto-disc-drive-functions	2	20dev_debian main	N/1	1
+971	500	libid3tag-dev	libid3tag0-dev	1	sarge	N/1	NULL
+972	501	libdvdread	libdvdread3	1	sarge	N/1	NULL
+973	498	Pluto SimplePhone Source	pluto-src-simplephone	2	20dev_debian main	N/1	1
+974	498	Pluto SimplePhone Source	SimplePhone	8	pluto/trunk	N/N	1
+978	499	Pluto SimplePhone	pluto-simplephone	2	20dev_debian main	N/1	1
+980	502	Pluto Monster Database	pluto-monster-database	2	20dev_debian main	N/1	NULL
+981	503	Network Storage	pluto-network-storage	2	20dev_debian main	N/1	1
+982	504	Pluto Skins - Monster	monster-skin	2	20dev_debian main	N/1	NULL
+984	505	Pluto ZWave Lighting Source	ZWave	8	pluto/trunk	N/N	1
+987	506	Pluto ZWave Lighting	pluto-zwave-lighting	2	20dev_debian main	N/1	1
+988	507	nVidia kernel module - SMP	nvidia-kernel-2.6.16.20-pluto-2-686-smp	1	replacements_debian main	N/1	1050
+989	508	Network Storage Source	pluto-src-network-storage	2	main	N/1	1
+991	509	Monster Nucleus	monster-nucleus	2	20dev_debian main	N/1	NULL
+992	510	ifrename	ifrename	1	sarge	N/1	NULL
+993	511	lshwd	lshwd	1	replacements_debian main	N/1	NULL
+994	512	bootsplash	bootsplash	1	replacements_debian main	N/1	NULL
+995	513	bootsplash-theme-monster	bootsplash-theme-monster	1	replacements_debian main	N/1	NULL
+996	514	ffmpeg	ffmpeg	1	sarge	N/1	NULL
+997	515	PWC Camera Drivers Source	src/drivers/pwc	8	pluto/trunk	N/N	1
+998	515	PWC Camera Drivers Source	pluto-src-pwc	2	20dev_debian main	N/1	1
+1001	516	PWC Camera Drivers	pluto-pwc-camera-drivers	2	replacements_debian main	N/1	1
+1002	517	nVidia kernel module	nvidia-kernel-2.6.16.20-pluto-2-686	1	replacements_debian main	N/1	1050
+1003	518	Anacron	anacron	1	sarge	N/1	NULL
+1004	519	IVTV utils	ivtv-utils	2	replacements_debian main	N/1	NULL
+1005	520	Pluto X Configuration Scripts and Programs	pluto-x-scripts	2	20dev_debian main	N/1	1
+1006	521	libdc1394-examples	libdc1394-examples	1	sarge	N/1	NULL
+1007	522	Dummy - Pluto Console Utilities	pluto-dummy-console-tools	2	20dev_debian main	N/1	1
+1008	523	Pluto X Configuration Scripts and Programs Source	pluto-src-x-scripts	2	20dev_debian main	N/1	1
+1009	524	bind9-host	bind9-host	1	sarge	N/1	NULL
+1010	525	Pluto USB UIRT 0038 Source	pluto-src-usb-uirt-0038	2	20dev_debian main	N/1	1
+1011	526	Pluto USB UIRT 0038	pluto-usb-uirt-0038	2	20dev_debian main	N/1	1
+1012	525	Pluto USB UIRT 0038 Source	USB_UIRT_0038	8	pluto/trunk	N/N	1
+1014	528	Media Player Only	media-player-only	2	20dev_debian main	N/1	1
+1015	529	Pluto Hal Daemon Source	pluto-hald-src	2	20dev_debian main	N/1	1
+1016	529	Pluto Hal Daemon Source	HAL	8	pluto/trunk	N/N	1
+1017	530	Pluto Hal Daemon	pluto-hald	2	20dev_debian main	N/1	1
+1018	531	Hal	hal	1	replacements_debian main	N/1	NULL
+1019	532	xcompmgr	xcompmgr	1	sarge	N/1	NULL
+1020	533	Pluto Storage Devices	pluto-storage-devices	2	20dev_debian main	N/1	1
+1021	534	Automount Daemon	autofs	2	sarge	N/1	NULL
+1022	535	Pluto HAL Device Finder	pluto-hal-device-finder	2	20dev_debian main	N/1	1
+1023	536	Pluto HAL Device Finder Source	pluto-src-hal-device-finder	2	20dev_debian main	N/1	1
+1024	536	Pluto HAL Device Finder Source	HAL_Device_Finder	8	pluto/trunk	N/N	1
+1025	537	libxvmc1	libxvmc1	2	replacements_debian main	N/1	NULL
+1026	538	Pluto NewMD Interactor Server Source	NewMD_interactor	8	pluto/trunk	N/N	1
+1027	538	Pluto NewMD Interactor Server Source	pluto-src-newmdinteractor	2	20dev_debian main	N/1	1
+1028	539	Pluto NewMD Interactor Server	pluto-newmdinteractor	2	20dev_debian main	N/1	1
+1029	540	**OBSOLETE** Pluto Diskless Default Boot Files	pluto-diskless-default	2	20dev_debian main	N/1	1
+1030	541	WxWidgets Library	libwxgtk2.6-0	1	replacements_debian main	N/1	NULL
+1031	542	Pluto vloopback Kernel Module Source	pluto-src-vloopback	2	20dev_debian main	N/1	1
+1032	543	Pluto vloopback Kernel Module	pluto-vloopback	2	20dev_debian main	N/1	1
+1033	542	Pluto vloopback Kernel Module Source	vloopback	8	src/trunk	N/N	1
+1034	544	Pluto libresolution Source	pluto-src-libresolution	2	20dev_debian main	N/1	1
+1035	544	Pluto libresolution Source	X-Resolution/libresolution	8	src/trunk	N/N	1
+1037	546	IVTV Firmware	ivtv-firmware (= 2-1pluto4)	1	replacements_debian main	N/1	NULL
+1038	547	Samba Utils	smbfs	1	sarge	N/1	NULL
+1039	548	IceWM	icewm	1	sarge	N/1	NULL
+1040	549	** DISABLED ** Pluto IceWM Configuration	pluto-icewm-config	2	20dev_debian main	N/1	NULL
+1041	550	gksu	gksu	20	edgy main	N/14	NULL
+1042	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	1	replacements_debian main	N/1	1099
+1043	552	libwww-perl	libwww-perl	1	sarge	N/1	NULL
+1044	553	Pluto Diskless Utils	pluto-diskless-utils	2	20dev_debian main	N/1	1
+1045	554	Pluto Disk Monitor	pluto-disk-monitor	2	20dev_debian main	N/1	1
+1046	555	Pluto AV Wizard Source	pluto-avwizard-src	2	20dev_debian main	N/1	1
+1047	555	Pluto AV Wizard Source	AVWizard	8	pluto/trunk	N/N	1
+1048	556	Pluto AV Wizard	pluto-avwizard	2	20dev_debian main	N/1	1
+1052	560	TTF Kochi Gothic	ttf-kochi-gothic	1	sarge	N/1	NULL
+1053	561	Pluto AV Wizard Sounds	pluto-avwizard-sounds	2	replacements_debian main	N/1	NULL
+1054	562	Pluto PNP Detection Scripts	pluto-pnp-detection	2	20dev_debian main	N/1	1
+1055	563	Pluto Test Serial Port Source	TestSerialPort	8	pluto/trunk	N/N	1
+1056	563	Pluto Test Serial Port Source	pluto-src-test-serial-port	2	20dev_debian main	N/1	1
+1057	564	Pluto Test Serial Port	pluto-test-serial-port	2	20dev_debian main	N/1	1
+1058	565	libdvdnav4	libdvdnav4	1	sarge	N/1	NULL
+1059	566	libdvdnav4-dev	libdvdnav4-dev	1	sarge	N/1	NULL
+1060	28	Pluto Shift Key State Source	pluto-src-shiftstate	2	20dev_debian main	N/1	1
+1061	274	Pluto Shift Key State	pluto-shiftstate	2	deb_sarge	N/1	1
+1062	567	Pluto AV Wizard Skin Basic	pluto-avwizard-skin-basic	2	20dev_debian main	N/1	1
+1063	568	Pluto AV Wizard Skin Monster	pluto-avwizard-skin-monster	2	20dev_debian main	N/1	1
+1064	569	Pluto Upgrade Helper	pluto-upgrade-helper	2	20dev_debian main	N/1	1
+1065	570	Mesa DRI Library	libgl1-mesa-dri	1	sarge	N/1	NULL
+1066	571	bc	bc	1	sarge	N/1	NULL
+1067	572	Pluto Add Software Source	Add_Software	8	pluto/trunk	N/N	1
+1068	573	Pluto Add Software	pluto-add-software	2	20dev_debian main	N/1	1
+1069	572	Pluto Add Software Source	pluto-src-add-software	2	20dev_debian main	N/1	1
+1070	574	**not used--Pluto GSD Security***	pluto-gsd-security	2	20dev_debian main	N/1	NULL
+1071	575	Myth Web	mythweb	2	replacements_debian main	N/1	NULL
+1072	576	Pluto Dynamic DNS	pluto-dynamic-dns	2	20dev_debian main	N/1	1
+1073	577	ddclient	ddclient	1	sarge	N/1	NULL
+1074	578	Pluto Firewire2Video4Linux	pluto-firewire2video4linux	2	20dev_debian main	N/1	1
+1075	579	Pluto Sound Card Setup Scripts	pluto-sound-card-scripts	2	20dev_debian main	N/1	1
+1076	580	Pluto Capture Card Setup Scripts	pluto-capture-card-scripts	2	20dev_debian main	N/1	1
+1077	581	Pluto Photo Screen Saver Source	Photo_Screen_Saver	8	pluto/trunk	N/N	1
+1080	581	Pluto Photo Screen Saver Source	pluto-src-photo-screen-saver	2	20dev_debian main	N/1	1
+1081	582	Pluto Photo Screen Saver	pluto-photo-screen-saver	2	20dev_debian main	N/1	1
+1084	583	Pluto Wavetrend Reader Source	RFID_Interface	8	pluto/trunk	N/N	1108
+1085	584	Pluto Wavetrend Reader	pluto-wavetrend-reader	2	20dev_debian main	N/1	1108
+1086	585	libflickr-api-perl	libflickr-api-perl	1	replacements_debian	N/1	1
+1087	586	libxml-parser-lite-tree-perl	libxml-parser-lite-tree-perl	1	replacements_debian	N/1	1
+1088	587	libxml-simple-perl	libxml-simple-perl	2	sarge	N/1	NULL
+1089	588	perlmagick	perlmagick	2	sarge	N/1	NULL
+1090	589	ALSA Sound Drivers Source	pluto-src-alsa-sound-drivers	2	20dev_debian contrib	N/1	1
+1091	589	ALSA Sound Drivers Source	src/drivers/alsa	8	pluto/trunk	N/N	1
+1092	590	ALSA Sound Drivers	pluto-alsa-sound-drivers	2	replacements_debian main	N/1	1
+1093	347	Pluto SDL Helpers Source	SDL_Helpers	8	pluto/trunk	N/N	1
+1094	591	Samba Client	smbclient	1	sarge	N/1	NULL
+1095	592	smbclient	smbclient	1	sarge	N/1	NULL
+1096	593	libconfuse0	libconfuse0	1	sarge	N/1	NULL
+1097	594	nbtscan	nbtscan	1	sarge	N/1	NULL
+1098	595	Pluto Mysql2Outlook Installer	pluto-mysql2outlooksetup	2	replacements_debian main	N/1	NULL
+1099	596	libhid-dev	libhid-dev	1	sarge	N/1	NULL
+1100	597	libhid0	libhid0	1	sarge	N/1	NULL
+1101	598	Pluto TribuneTV Source	Tribunexml	8	pluto/trunk	N/N	1
+1102	598	Pluto TribuneTV Source	pluto-src-tribunetv	2	20dev_debian main	N/1	1
+1103	599	Pluto TribuneTV	pluto-tribunetv	2	20dev_debian main	N/1	1
+1104	600	VDR	vdr	1	sarge	N/N	582
+1105	601	** DISABLED ** VDR-plugin-xine	vdr-plugin-xine	2	replacements_debian main	N/N	582
+1106	602	lmcevdr	lmcevdr	2	20dev_debian main	N/15,N/16,N/17,1/18	582
+1107	606	arping	arping	1	sarge	N/1	NULL
+1108	607	Pluto ATI Video Drivers Source	pluto-src-ati-video-drivers	2	20dev_debian main	N/1	1
+1109	607	Pluto ATI Video Drivers Source	src/drivers/fglrx	8	pluto/trunk	N/N	1
+1110	608	libsoap-lite-perl	libsoap-lite-perl	1	sarge	N/1	NULL
+1111	609	libid3-3.8.3-dev	libid3-3.8.3-dev	1	sarge	N/1	NULL
+1389	1	BlueZ Linux Bluetooth Runtime	libbluetooth2	20	feisty main	N/14	NULL
+1390	2	BlueZ Linux Bluetooth Development	libbluetooth2-dev	20	feisty main	N/14	NULL
+1391	3	MySQL client libraries	libmysqlclient15off	20	feisty universe	N/14	NULL
+1393	5	MySQL 4.1 common	mysql-common	20	feisty main	N/14	NULL
+1394	6	SSL shared libraries development	libssl-dev	20	feisty main	N/14	NULL
+1395	7	zlib development	zlib1g-dev	20	feisty main	N/14	NULL
+1396	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian-pluto	20	feisty main	N/14	NULL
+1397	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	20	feisty main	N/14	NULL
+1398	10	AAlib	libaa1	20	feisty main	N/14	NULL
+1399	11	AAlib development	libaa1-dev	20	feisty main	N/14	NULL
+1400	12	ALSA libraries	libasound2	20	feisty main	N/14	NULL
+1401	13	ALSA libraries development	libasound2-dev	20	feisty main	N/14	NULL
+1402	14	nCurses development	libncurses5-dev	20	feisty main	N/14	NULL
+1403	15	SDL ALSA support	libsdl1.2debian-all	20	feisty main	N/14	NULL
+1404	16	console SVGA libraries	libsvga1	20	feisty universe	N/14	NULL
+1405	17	console SVGA libraries development	libsvga1-dev	20	feisty universe	N/14	NULL
+1406	18	X protocol client library	libx11-6	20	feisty main	N/14	NULL
+1407	19	X protocol client library development	libx11-dev	20	feisty main	N/14	NULL
+1408	20	X misc extensions library	libxext6	20	feisty main	N/14	NULL
+1409	21	X misc extensions library development	libxext-dev	20	feisty main	N/14	NULL
+1410	22	X input extension library	libxi6	20	feisty main	N/14	NULL
+1411	23	X input extension library development	libxi-dev	20	feisty main	N/14	NULL
+1412	24	X video extension library	libxv1	20	feisty main	N/14	NULL
+1413	25	X video extension library development	libxv-dev	20	feisty main	N/14	NULL
+1414	26	S-Lang programming library development	libslang1-dev	20	feisty universe	N/14	NULL
+1415	27	X protocol development	x-dev	20	feisty main	N/14	NULL
+1416	29	Mesa 3D graphics library	xlibmesa-gl	20	feisty universe	N/14	NULL
+1417	30	Mesa 3D graphics library development	xlibmesa-gl-dev	20	feisty main	N/14	NULL
+1418	31	Mesa OpenGL library	libglu1-xorg	20	feisty universe	N/14	NULL
+1419	32	Mesa OpenGL library development	libglu1-xorg-dev	20	feisty main	N/14	NULL
+1420	33	X client data	xlibs-data	20	feisty universe	N/14	NULL
+1421	34	X client library development	xlibs-static-dev	20	feisty main	N/14	NULL
+1422	35	FreeType 2 shared libraries	libfreetype6	20	feisty main	N/14	NULL
+1423	36	FreeType 2 development	libfreetype6-dev	20	feisty main	N/14	NULL
+1424	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	20	feisty main	N/14	NULL
+1425	38	SDL TTF development	libsdl-ttf2.0-dev	20	feisty main	N/14	NULL
+1426	39	JPEG runtime library	libjpeg62	20	feisty main	N/14	NULL
+1427	40	JPEG runtime library development	libjpeg62-dev	20	feisty main	N/14	NULL
+1428	41	PNG library	libpng12-0	20	feisty main	N/14	NULL
+1429	42	PNG library development	libpng12-dev	20	feisty main	N/14	NULL
+1430	43	SDL image library	libsdl-image1.2	20	feisty main	N/14	NULL
+1431	44	TIFF library	libtiff4	20	feisty main	N/14	NULL
+1432	45	TIFF library development	libtiff4-dev	20	feisty main	N/14	NULL
+1433	46	SDL image library development	libsdl-image1.2-dev	20	feisty main	N/14	NULL
+1434	47	SDL SGE library	libsdl-sge	20	feisty universe	N/14	NULL
+1435	48	SDL SGE library development	libsdl-sge-dev	20	feisty universe	N/14	NULL
+1436	49	Extended Attribute library development	libattr1-dev	20	feisty main	N/14	NULL
+1437	50	Xine player library	libxine1-pluto	20	feisty main	N/14	NULL
+1438	51	Xine player library development	libxine-pluto-dev	20	feisty main	N/14	NULL
+1439	52	ICE library	libice6	20	feisty main	N/14	NULL
+1440	53	ICE library development	libice-dev	20	feisty main	N/14	NULL
+1441	54	libogg0	libogg0	20	feisty main	N/14	NULL
+1442	55	X Session Management library	libsm6	20	feisty main	N/14	NULL
+1443	56	X Session Management library development	libsm-dev	20	feisty main	N/14	NULL
+1444	57	Speex Speach Codec	libspeex1	20	feisty main	N/14	NULL
+1445	58	libvorbis0a	libvorbis0a	20	feisty main	N/14	NULL
+1446	59	X misc utils library	libxmu6	20	feisty main	N/14	NULL
+1447	60	X misc utils library development	libxmu-dev	20	feisty main	N/14	NULL
+1448	61	X lightweight misc utils library	libxmuu1	20	feisty main	N/14	NULL
+1449	62	X lightweight misc utils lib development	libxmuu-dev	20	feisty main	N/14	NULL
+1450	63	X printing extension library	libxp6	20	feisty main	N/14	NULL
+1451	64	X printing extension library development	libxp-dev	20	feisty main	N/14	NULL
+1452	65	X pixmap library	libxpm4	20	feisty main	N/14	NULL
+1453	66	X pixmap library development	libxpm-dev	20	feisty main	N/14	NULL
+1454	67	X RR&R library	libxrandr2	20	feisty main	N/14	NULL
+1455	68	X RR&R library development	libxrandr-dev	20	feisty main	N/14	NULL
+1456	69	X Rendering client library	libxrender1	20	feisty main	N/14	NULL
+1457	70	X Rendering client library development	libxrender-dev	20	feisty main	N/14	NULL
+1458	71	X Toolkit Intrinsics	libxt6	20	feisty main	N/14	NULL
+1459	72	X Toolkit Intrinsics development	libxt-dev	20	feisty main	N/14	NULL
+1460	73	X protocol trapping	libxtrap6	20	feisty main	N/14	NULL
+1461	74	X protocol trapping development	libxtrap-dev	20	feisty main	N/14	NULL
+1462	75	X event record&test	libxtst6	20	feisty main	N/14	NULL
+1463	76	X event record&test development	libxtst-dev	20	feisty main	N/14	NULL
+1465	78	X rendering headers&docs	render-dev	20	feisty main	N/14	NULL
+1466	79	**DISABLED** X client library development pseudopackage	xlibs-dev	20	feisty main	N/14	NULL
+1467	80	Qt  GUI Library MT v3	libqt3-mt	20	feisty main	N/14	NULL
+1468	81	Qt3 headers	libqt3-headers	20	feisty main	N/14	NULL
+1469	82	Debian Font Manager	defoma	20	feisty main	N/14	NULL
+1470	83	generic font config library	fontconfig	20	feisty main	N/14	NULL
+1471	84	Network Audio System libraries	libaudio2	20	feisty main	N/14	NULL
+1472	85	Network Audio System lib development	libaudio-dev	20	feisty main	N/14	NULL
+1473	86	XML parsing library	libexpat1	20	feisty main	N/14	NULL
+1474	87	generic font config shared library	libfontconfig1	20	feisty main	N/14	NULL
+1475	88	generic font config shared library development	libfontconfig1-dev	20	feisty main	N/14	NULL
+1476	89	Perl module for FT2	libft-perl	20	feisty universe	N/14	NULL
+1477	90	GLib2 library	libglib2.0-0	20	feisty main	N/14	NULL
+1478	91	GLib2 common files	libglib2.0-data	20	feisty main	N/14	NULL
+1479	92	Color management library	liblcms1	20	feisty main	N/14	NULL
+1480	93	Color management library development	liblcms1-dev	20	feisty main	N/14	NULL
+1481	94	MNG library development	libmng-dev	20	feisty main	N/14	NULL
+1482	95	MNG library	libmng1	20	feisty main	N/14	NULL
+1483	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	20	feisty main	N/14	NULL
+1484	97	Qt development	libqt3-mt-dev	20	feisty main	N/14	NULL
+1485	98	FreeType 1 library	libttf2	20	feisty main	N/14	NULL
+1486	99	X cursor management library	libxcursor1	20	feisty main	N/14	NULL
+1487	100	X cursor management library development	libxcursor-dev	20	feisty main	N/14	NULL
+1488	101	XFT2 FreeType-based font library for X	libxft2	20	feisty main	N/14	NULL
+1489	102	XFT2 FreeType-based font library for X development	libxft-dev	20	feisty main	N/14	NULL
+1490	103	pkg-config	pkg-config	20	feisty main	N/14	NULL
+1491	104	Qt3 development tools	qt3-dev-tools	20	feisty main	N/14	NULL
+1492	105	TTF Bitstream Vera	ttf-bitstream-vera	20	feisty main	N/14	NULL
+1493	106	Update Configuration File (UCF)	ucf	20	feisty main	N/14	NULL
+1494	107	aRts C library	libartsc0	20	feisty main	N/14	NULL
+1495	108	lsscsi	lsscsi	20	feisty universe	N/14	NULL
+1497	110	Qt3 MySQL driver	libqt3-mt-mysql	20	feisty universe	N/14	NULL
+1498	156	MySQL 4.1 server	mysql-server	20	feisty main	N/14	NULL
+1499	163	GNU Standard C++ Library v5	libstdc++5	20	feisty main	N/14	NULL
+1500	164	GNU Standard C++ Library v3 development	libstdc++5-3.3-dev	20	feisty main	N/14	NULL
+1501	165	zlib	zlib1g	20	feisty main	N/14	NULL
+1502	166	SSL shared libraries	libssl0.9.7	20	feisty universe	N/14	NULL
+1503	189	Xine Media Player User Interface	xine-ui	20	feisty universe	N/14	NULL
+1504	207	GNU C++ Compiler	g++	20	feisty main	N/14	NULL
+1505	208	GNU C Compiler	gcc	20	feisty main	N/14	NULL
+1506	216	XMLTV Util	xmltv-util	20	feisty universe	N/14	NULL
+1507	217	OpenOBEX Applications	openobex-apps	20	feisty universe	N/14	NULL
+1508	218	OpenOBEX Library	libopenobex1	20	feisty main	N/14	NULL
+1509	221	BlueZ tools	bluez-utils	20	feisty main	N/14	NULL
+1510	222	X Window System Core	x-window-system-core	20	feisty universe	N/14	NULL
+1511	223	Apache	apache2	20	feisty main	N/14	NULL
+1512	224	Apache PHP module	libapache2-mod-php5	20	feisty universe	N/14	NULL
+1513	225	ethtool	ethtool	20	feisty main	N/14	NULL
+1514	228	screen	screen	20	feisty main	N/14	NULL
+1515	231	PHP  CURL	php5-curl	20	feisty universe	N/14	NULL
+1516	232	PHP MySQL	php5-mysql	20	feisty universe	N/14	NULL
+1517	235	NetCat	netcat	20	feisty main	N/14	NULL
+1518	243	Microsoft TrueType core fonts	msttcorefonts	20	feisty multiverse	N/14	NULL
+1519	244	Make	make	20	feisty main	N/14	NULL
+1520	245	Subversion	subversion	20	feisty main	N/14	NULL
+1521	246	CVS	cvs	20	feisty main	N/14	NULL
+1522	249	MySQL 4.1 client	mysql-client	20	feisty main	N/14	NULL
+1523	250	SSH	ssh	20	feisty main	N/14	NULL
+1524	251	cdrecord	cdrecord	20	feisty main	N/14	NULL
+1525	252	NFS Kernel Server	nfs-kernel-server	20	feisty main	N/14	NULL
+1526	253	Vi IMproved (VIM)	vim	20	feisty main	N/14	NULL
+1527	257	Samba Server	samba	20	feisty main	N/14	NULL
+1528	258	syslinux	syslinux	20	feisty main	N/14	NULL
+1529	259	Advanced TFTP Daemon	atftpd	20	feisty universe	N/14	NULL
+1530	261	DHCP 3 Server	dhcp3-server	20	feisty main	N/14	NULL
+1531	262	BIND 9	bind9	20	feisty main	N/14	NULL
+1532	263	bzip2	bzip2	20	feisty main	N/14	NULL
+1533	264	NTP date	ntpdate	20	feisty main	N/14	NULL
+1534	265	PHP GD	php5-gd	20	feisty universe	N/14	NULL
+1535	269	Asterisk-Pluto	asterisk-pluto	21	replacements_ubuntu main	N/14,N/15,N/16,N/17	NULL
+1536	273	Discover 1	discover1	20	feisty main	N/14	NULL
+1537	274	Pluto Shift Key State	pluto-shiftstate	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1538	215	etherwake	etherwake	20	feisty universe	N/14	NULL
+1539	275	ALSA Base	alsa-base	20	feisty main	N/14	NULL
+1540	276	less	less	20	feisty main	N/14	NULL
+1541	282	flite	flite	20	feisty universe	N/14	NULL
+1542	288	SDL-gfx	libsdl-gfx1.2-dev	20	feisty universe	N/14	NULL
+1543	292	FTP upload	ftp-upload	20	feisty universe	N/14	NULL
+1544	293	ALSA utilities	alsa-utils	20	feisty main	N/14	NULL
+1545	295	iproute	iproute	20	feisty main	N/14	NULL
+1546	296	Mozilla Firefox	mozilla-firefox	20	feisty universe	N/14	NULL
+1547	297	socat	socat	20	feisty universe	N/14	NULL
+1548	301	perl	perl	20	feisty main	N/14	NULL
+1549	311	unixODBC	unixodbc	20	feisty main	N/14	NULL
+1550	312	ODBC MySQL Library	libmyodbc	20	feisty universe	N/14	NULL
+1551	314	curl	curl	20	feisty main	N/14	NULL
+1552	317	eject	eject	20	feisty main	N/14	NULL
+1553	320	sudo	sudo	20	feisty main	N/14	NULL
+1554	321	whois (mkpasswd)	whois	20	feisty main	N/14	NULL
+1555	324	NTP server (simple)	ntp-simple	20	feisty main	N/14	NULL
+1556	325	motion	motion	20	feisty universe	N/14	NULL
+1557	332	SDL-gfx Development	libsdl-gfx1.2-dev	20	feisty universe	N/14	NULL
+1559	348	Linphone library	liblinphone1	20	feisty universe	N/14	NULL
+1560	349	Linphone library development	liblinphone1-dev	20	feisty universe	N/14	NULL
+1561	350	GTK2.0 library	libgtk2.0-0	20	feisty main	N/14	NULL
+1562	351	GTK2.0 library development	libgtk2.0-dev	20	feisty main	N/14	NULL
+1563	352	OSIP library	libosip2-3	20	feisty universe	N/14	NULL
+1564	353	OSIP library development	libosip2-dev	20	feisty universe	N/14	NULL
+1565	354	raw1394 library	libraw1394-8	20	feisty main	N/14	NULL
+1566	355	raw1394 library development	libraw1394-dev	20	feisty main	N/14	NULL
+1567	356	dc1394 library	libdc1394-13	20	feisty main	N/14	NULL
+1568	357	dc1394 library development	libdc1394-13-dev	20	feisty main	N/14	NULL
+1569	360	polipo lightweight http proxy	polipo	20	feisty universe	N/14	NULL
+1570	361	frox lightweight ftp proxy	frox	20	feisty universe	N/14	NULL
+1571	365	ruby1.8 development library	ruby1.8-dev	20	feisty main	N/14	NULL
+1572	366	swig	swig	20	feisty main	N/14	NULL
+1573	367	tcltk-ruby1.8	libtcltk-ruby1.8	20	feisty main	N/14	NULL
+1574	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	20	feisty universe	N/14	NULL
+1575	389	libdigest-md4-perl	libdigest-md4-perl	20	feisty universe	N/14	NULL
+1576	390	ruby1.8 library	ruby1.8	20	feisty main	N/14	NULL
+1577	402	Extended Attribute	attr	20	feisty main	N/14	NULL
+1578	408	abcde	abcde	20	feisty universe	N/14	NULL
+1579	409	cd-discid	cd-discid	20	feisty universe	N/14	NULL
+1580	410	flac	flac	20	feisty main	N/14	NULL
+1581	411	libao2	libao2	20	feisty main	N/14	NULL
+1582	412	libflac6	libflac7	20	feisty main	N/14	NULL
+1583	413	liboggflac1	liboggflac3	20	feisty main	N/14	NULL
+1584	414	libvorbisenc2	libvorbisenc2	20	feisty main	N/14	NULL
+1585	415	libvorbisfile3	libvorbisfile3	20	feisty main	N/14	NULL
+1586	416	vorbis-tools	vorbis-tools	20	feisty main	N/14	NULL
+1587	417	cdparanoia	cdparanoia	20	feisty main	N/14	NULL
+1588	418	libcdparanoia0	libcdparanoia0	20	feisty main	N/14	NULL
+1589	422	Pluto Sample Media	pluto-sample-media	21	replacements_ubuntu main	N/15,1/16,1/17,N/18	1
+1590	428	VLC	vlc	20	feisty universe	N/14	NULL
+1591	433	LIRC daemon, client library, headers and modules	lirc-pluto	21	replacements_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1592	435	mtx-pluto	mtx-pluto	20	feisty universe	N/14	NULL
+1593	437	libsqlite0	libsqlite0	20	feisty main	N/14	NULL
+1594	438	asterisk-config	asterisk-config	20	feisty universe	N/14	NULL
+1595	440	Xdialog	xdialog	20	feisty universe	N/14	NULL
+1596	441	libgtk1.2-common	libgtk1.2-common	20	feisty main	N/14	NULL
+1597	442	libgtk1.2	libgtk1.2	20	feisty main	N/14	NULL
+1598	443	xloadimage	xloadimage	20	feisty universe	N/14	NULL
+1599	444	asterisk-perl	asterisk-perl	21	replacements_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1600	451	imagemagick	imagemagick	20	feisty main	N/14	NULL
+1601	463	udev	udev	20	feisty main	N/14	NULL
+1602	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	N/N	582
+1603	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	N/N	582
+1604	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	N/N	582
+1605	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	N/N	582
+1606	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	N/N	582
+1607	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	N/N	582
+1608	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	N/N	582
+1609	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	N/N	582
+1610	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	N/N	582
+1611	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	N/N	582
+1612	494	libid3	libid3-3.8.3c2a	20	feisty main	N/14	NULL
+1614	500	libid3tag-dev	libid3tag0-dev	20	feisty main	N/14	NULL
+1615	501	libdvdread	libdvdread3	20	feisty universe	N/14	NULL
+1621	514	ffmpeg	ffmpeg	20	feisty universe	N/14	NULL
+1623	518	Anacron	anacron	20	feisty main	N/14	NULL
+1624	521	libdc1394-examples	libdc1394-examples	20	feisty universe	N/14	NULL
+1625	524	bind9-host	bind9-host	20	feisty main	N/14	NULL
+1626	531	Hal	hal	20	feisty main	N/14	NULL
+1627	532	xcompmgr	xcompmgr	20	feisty universe	N/14	NULL
+1628	541	WxWidgets Library	libwxgtk2.6-0	20	feisty universe	N/14	NULL
+1629	546	IVTV Firmware	ivtv-firmware	21	replacements_ubuntu main	N/14	NULL
+1630	547	Samba Utils	smbfs	20	feisty main	N/14	NULL
+1631	548	IceWM	icewm	20	feisty universe	N/14	NULL
+1633	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	N/N	1099
+1634	552	libwww-perl	libwww-perl	20	feisty main	N/14	NULL
+1635	560	TTF Kochi Gothic	ttf-kochi-gothic	20	feisty main	N/14	NULL
+1636	565	libdvdnav4	libdvdnav4	20	feisty universe	N/14	NULL
+1637	566	libdvdnav4-dev	libdvdnav-dev	20	feisty universe	N/14	NULL
+1638	570	Mesa DRI Library	libgl1-mesa-dri	20	feisty main	N/14	NULL
+1639	571	bc	bc	20	feisty main	N/14	NULL
+1640	577	ddclient	ddclient	20	feisty universe	N/14	NULL
+1641	585	libflickr-api-perl	libflickr-api-perl	20	replacements_ubuntu	N/14,N/15	1
+1642	586	libxml-parser-lite-tree-perl	libxml-parser-lite-tree-perl	20	replacements_ubuntu	N/14,N/15	1
+1643	591	Samba Client	smbclient	20	feisty main	N/14	NULL
+1644	592	smbclient	smbclient	20	feisty main	N/14	NULL
+1645	594	nbtscan	nbtscan	20	feisty universe	N/14	NULL
+1646	596	libhid-dev	libhid-dev	20	feisty universe	N/14	NULL
+1647	597	libhid0	libhid0	20	feisty universe	N/14	NULL
+1648	600	VDR	vdr	20	feisty universe	N/14	582
+1649	606	arping	arping	20	feisty universe	N/14	NULL
+1650	608	libsoap-lite-perl	libsoap-lite-perl	20	feisty universe	N/14	NULL
+1651	609	libid3-3.8.3-dev	libid3-3.8.3-dev	20	feisty main	N/14	NULL
+1652	534	Automount Daemon	autofs	20	feisty main	N/14	NULL
+1653	111	CDDB library	libcddb2	20	feisty universe	N/14	NULL
+1654	112	CDDB library development	libcddb2-dev	20	feisty universe	N/14	NULL
+1655	519	IVTV utils	ivtv-utils	20	feisty multiverse	N/14	NULL
+1656	115	LAME library	liblame0	20	feisty multiverse	N/14	NULL
+1657	587	libxml-simple-perl	libxml-simple-perl	20	feisty main	N/14	NULL
+1658	537	libxvmc1	libxvmc1	20	feisty main	N/14	NULL
+1659	230	Linphone common files	linphone-common	20	feisty universe	N/14	NULL
+1661	575	Myth Web	mythweb	20	feisty multiverse	N/14	NULL
+1662	236	MythTV backend	mythtv-backend	20	feisty multiverse	N/14	NULL
+1663	267	MythTV database	mythtv-database	20	feisty multiverse	N/14	NULL
+1664	268	MythTV frontend	mythtv-frontend	20	feisty multiverse	N/14	NULL
+1665	113	MythTV library	libmyth-0.20	20	feisty multiverse	N/14	NULL
+1666	114	MythTV library development	libmyth-0.20-dev	20	feisty multiverse	N/14	NULL
+1667	588	perlmagick	perlmagick	20	feisty universe	N/14	NULL
+1668	486	AV7110 DVB Cards	av7110-dvb-cards	21	replacements_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1669	590	ALSA Sound Drivers	pluto-alsa-sound-drivers	21	replacements_ubuntu main	N/14,N/15,1/16,1/17	1
+1670	589	ALSA Sound Drivers Source	pluto-src-alsa-sound-drivers	21	20dev_ubuntu contrib	N/14,N/15,1/16,1/17	1
+1671	404	ANSI to HTML	ansi2html	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1672	403	ANSI to HTML Source	ansi2html-source	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1673	522	Dummy - Pluto Console Utilities	pluto-dummy-console-tools	21	20dev_ubuntu main	1/14,1/15,1/16,1/17,1/18	1
+1677	528	Media Player Only	media-player-only	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1678	503	Network Storage	pluto-network-storage	21	20dev_debian main	N/14,N/15,1/16,1/17,1/18	1
+1679	508	Network Storage Source	pluto-src-network-storage	8	pluto/trunk	N/14,N/15,1/16,1/17,1/18	1
+1680	573	Pluto Add Software	pluto-add-software	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1681	126	Pluto App Server	pluto-app-server	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1682	582	Pluto Photo Screen Saver	pluto-photo-screen-saver	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1683	145	Pluto App Server Source	pluto-src-app-server	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1
+1684	581	Pluto Photo Screen Saver Source	pluto-src-photo-screen-saver	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1685	270	Pluto Asterisk	pluto-asterisk	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1686	271	Pluto Asterisk Source	pluto-src-asterisk	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1
+1687	462	Pluto ATI Video Drivers	pluto-ati-video-drivers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1688	607	Pluto ATI Video Drivers Source	pluto-src-ati-video-drivers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1689	454	Pluto Audi Database	pluto-audi-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1691	567	Pluto AV Wizard Skin Basic	pluto-avwizard-skin-basic	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1692	568	Pluto AV Wizard Skin Monster	pluto-avwizard-skin-monster	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1693	555	Pluto AV Wizard Source	pluto-avwizard-src	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1694	240	Pluto Bi-Directional Comm library (BD)	pluto-libbd	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1695	239	Pluto Bi-Directional Comm library (BD) Source	pluto-src-libbd	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1696	124	Pluto Bluetooth Dongle	pluto-bluetooth-dongle	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1697	143	Pluto Bluetooth Dongle Source	pluto-src-bluetooth-dongle	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1698	580	Pluto Capture Card Setup Scripts	pluto-capture-card-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1699	420	Pluto CDDB Identification	pluto-cddb-ident	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1700	419	Pluto CDDB Identification Source	pluto-src-cddb-ident	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1701	280	Pluto CM11A	pluto-cm11a	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1702	279	Pluto CM11A Source	pluto-src-cm11a	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1703	272	Pluto Confirm Dependencies	pluto-confirm-dependencies	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1704	281	Pluto Confirm Dependencies Source	pluto-src-confirm-dependencies	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1705	316	Pluto Convert Mac	pluto-convert-mac	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1706	315	Pluto Convert Mac Source	pluto-src-convert-mac	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1707	303	Pluto CreateDevice	pluto-createdevice	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1708	304	Pluto CreateDevice Source	pluto-src-createdevice	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1709	407	Pluto Database Settings	pluto-database-settings	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1710	193	Pluto DCE library	pluto-dcecommon	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1711	192	Pluto DCE library Source	pluto-src-libdce	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1712	154	Pluto DCE Router	pluto-dcerouter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1713	155	Pluto DCE Router Source	pluto-src-dcerouter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1714	397	Pluto DCEGen	pluto-dcegen	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1715	396	Pluto DCEGen Source	pluto-src-dcegen	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1716	206	Pluto Development Dependencies	pluto-devel-dependencies	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1717	302	Pluto Dhcpd Plugin	pluto-dhcpd-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1718	122	Pluto Disk Drive	pluto-disk-drive	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1719	497	Pluto Disk Drive Functions	pluto-disc-drive-functions	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1720	496	Pluto Disk Drive Functions Source	pluto-src-disk-drive-functions	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1721	141	Pluto Disk Drive Source	pluto-src-disk-drive	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1722	554	Pluto Disk Monitor	pluto-disk-monitor	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1726	576	Pluto Dynamic DNS	pluto-dynamic-dns	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1727	318	Pluto EIB	pluto-eib	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	NULL
+1728	319	Pluto EIB Source	pluto-src-eib	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1729	578	Pluto Firewire2Video4Linux	pluto-firewire2video4linux	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1730	162	Pluto GC100	pluto-gc100	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1731	161	Pluto GC100 Source	pluto-gc100	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1732	307	Pluto Generic Serial Device	pluto-generic-serial-device	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1733	335	Pluto Generic Serial Device Source	pluto-src-generic-serial-devic	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1734	530	Pluto Hal Daemon	pluto-hald	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1735	529	Pluto Hal Daemon Source	pluto-hald-src	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1736	535	Pluto HAL Device Finder	pluto-hal-device-finder	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1737	536	Pluto HAL Device Finder Source	pluto-src-hal-device-finder	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1738	549	** DISABLED ** Pluto IceWM Configuration	pluto-icewm-config	21	20dev_ubuntu main	N/14,1/16,1/17	NULL
+1739	391	Pluto Install Scripts	pluto-install-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1740	195	Pluto IRBase library	pluto-irbase	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1741	194	Pluto IRBase library source	pluto-src-libirbase	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1742	453	Pluto IRTrans Wrapper	pluto-irtrans-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1743	452	Pluto IRTrans Wrapper Source	pluto-src-irtrans-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1744	331	Pluto Linux Utility Sources	pluto-src-utilities	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1745	340	Pluto LIRC DCE Wrapper	pluto-lirc-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1746	421	Pluto LIRC DCE Wrapper Source	pluto-src-dce-wrap	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1747	214	Pluto Local Database	pluto-local-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1748	447	Pluto MakeRelease	pluto-makerelease	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1749	446	Pluto MakeRelease Source	pluto-src-makerelease	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1750	436	Pluto Marbella Database	pluto-marbella-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1751	233	Pluto Media Database	pluto-media-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1752	242	Pluto MessageSend	pluto-messagesend	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1753	241	Pluto MessageSend Source	pluto-src-messagesend	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1754	401	Pluto MessageTranslation library	pluto-messagetrans	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1755	398	Pluto MessageTranslation library source	pluto-src-messagetranslation	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1756	502	Pluto Monster Database	pluto-monster-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1757	506	Pluto ZWave Lighting	pluto-zwave-lighting	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1759	456	Pluto Motion Wrapper	pluto-motion-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1760	455	Pluto Motion Wrapper Source	pluto-src-motion-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1761	334	Pluto MythTV Includes	pluto-mythtv-includes	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1762	133	Pluto MythTV Player	pluto-mythtv-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1763	152	Pluto MythTV Player Source	pluto-src-mythtv-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1764	134	Pluto MythTV Plugin	pluto-mythtv-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1765	153	Pluto MythTV Plugin Source	pluto-src-mythtv-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1766	539	Pluto NewMD Interactor Server	pluto-newmdinteractor	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1767	538	Pluto NewMD Interactor Server Source	pluto-src-newmdinteractor	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1768	490	Pluto nVidia Video Drivers	pluto-nvidia-video-drivers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1769	119	Pluto Orbiter	pluto-orbiter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1770	138	Pluto Orbiter Source	pluto-src-orbiter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1771	226	Pluto OrbiterGen	pluto-orbitergen	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1772	227	Pluto OrbiterGen Source	pluto-src-orbitergen	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1773	363	Pluto OrbiterInstallers	pluto-orbiterinstaller	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1774	491	Pluto PlutoDHCP	pluto-plutodhcp	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1775	330	Pluto PlutoDHCP Source	pluto-src-plutodhcp	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1776	197	Pluto PlutoUtils library	pluto-plutoutils	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1777	196	Pluto PlutoUtils library Source	pluto-src-libplutoutils	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1778	237	Pluto pluto_main library	pluto-pluto-main-db	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1779	201	Pluto pluto_main library Source	pluto-src-pluto-main	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1780	255	Pluto pluto_media library	pluto-pluto-media-db	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1781	254	Pluto pluto_media library Source	pluto-src-pluto-media	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1782	277	Pluto pluto_security library	pluto-pluto-security-db	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1783	278	Pluto pluto_security library Source	pluto-src-pluto-security	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1784	471	Pluto pluto_telecom library	pluto-pluto-telecom-db	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1785	470	Pluto pluto_telecom library Source	pluto-src-pluto-telecom	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1786	562	Pluto PNP Detection Scripts	pluto-pnp-detection	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1787	493	Pluto Powerfile C200	pluto-powerfile-c200	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1788	492	Pluto Powerfile C200 Source	pluto-src-powerfile-c200	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1789	488	Pluto Proxy Orbiter	pluto-proxy-orbiter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1790	487	Pluto Proxy Orbiter Source	pluto-src-proxy-orbiter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1791	294	Pluto QoS	pluto-qos	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1792	393	Pluto RemoteAssistance	pluto-remoteassistance	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1793	392	Pluto RemoteAssistance Source	pluto-src-remoteassistance	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1794	247	Pluto Request Action (RA) Library	pluto-ra	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1795	346	Pluto SDL Helpers	pluto-sdl-helpers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1796	347	Pluto SDL Helpers Source	pluto-src-sdl-helpers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1797	256	Pluto Security Database	pluto-security-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1798	191	Pluto Serial Class library	pluto-libserial	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1799	190	Pluto Serial Class library Source	pluto-src-libserial	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1800	238	Pluto SerializeClass library	pluto-serializeclass	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1801	198	Pluto SerializeClass library Source	pluto-src-libserializeclass	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1802	28	Pluto Shift Key State Source	pluto-src-shiftstate	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1805	204	Pluto Skins - Basic	pluto-skins-basic	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1806	473	Pluto Skins - BO	pluto-skins-bo	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1807	504	Pluto Skins - Monster	monster-skin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1808	448	Pluto Skins - RSE	pluto-skins-rse	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1809	290	Pluto Slim Server Streamer	pluto-slim-server-streamer	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1810	289	Pluto Slim Server Streamer Source	pluto-src-slim-server-streamer	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1811	425	Pluto SlimServer Plugin	pluto-slimserver-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1812	424	Pluto SlimServer Plugin Source	pluto-src-slimserver-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1813	545	Pluto libresolution	pluto-libresolution	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1814	544	Pluto libresolution Source	pluto-src-libresolution	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1815	579	Pluto Sound Card Setup Scripts	pluto-sound-card-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1816	203	Pluto sql2cpp	pluto-sql2cpp	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1817	202	Pluto sql2cpp Source	pluto-src-sql2cpp	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1
+1818	213	Pluto sqlCVS	pluto-sqlcvs	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1819	212	Pluto sqlCVS Source	pluto-src-sqlcvs	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1820	116	Pluto Standard Plugins	pluto-std-plugins	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1821	135	Pluto Standard Plugins Source	pluto-src-std-plugins	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1822	533	Pluto Storage Devices	pluto-storage-devices	21	20dev_debian main	N/14,N/15,1/16,1/17,1/18	1
+1823	211	Pluto System Database	pluto-system-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1824	472	Pluto Telecom Database	pluto-telecom-database	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1825	564	Pluto Test Serial Port	pluto-test-serial-port	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1826	563	Pluto Test Serial Port Source	pluto-src-test-serial-port	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1827	333	Pluto Text Splitter/Wrapper Source	pluto-src-splitter	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1828	283	Pluto Text To Speech	pluto-text-to-speech	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1829	284	Pluto Text To Speech Source	pluto-src-text-to-speech	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1830	465	Pluto Tira Wrapper	pluto-tira-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1831	464	Pluto Tira Wrapper Source	pluto-src-tira-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1832	599	Pluto TribuneTV	pluto-tribunetv	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1833	598	Pluto TribuneTV Source	pluto-src-tribunetv	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1834	523	Pluto X Configuration Scripts and Programs Source	pluto-src-x-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1835	341	Pluto UpdateEntArea	pluto-updateentarea	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1836	406	Pluto UpdateMedia	pluto-updatemedia	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1837	405	Pluto UpdateMedia Source	pluto-src-updatemedia	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1839	526	Pluto USB UIRT 0038	pluto-usb-uirt-0038	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1840	525	Pluto USB UIRT 0038 Source	pluto-src-usb-uirt-0038	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1841	469	Pluto VDR	pluto-vdr	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1842	467	Pluto VDR Plugin	pluto-vdr-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1843	466	Pluto VDR Plugin Source	pluto-src-vdr-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1844	468	Pluto VDR Source	pluto-src-vdr	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1845	432	Pluto VideoLan Client	pluto-videolan-client	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1846	431	Pluto VideoLan Client Source	pluto-src-videolan-client	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1847	427	Pluto VideoLan Plugin	pluto-videolan-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1848	426	Pluto VideoLan Plugin Source	pluto-src-videolan-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1849	430	Pluto VideoLan Server	pluto-videolan-server	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1850	429	Pluto VideoLan Server Source	pluto-src-videolan-server	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1851	200	Pluto VIPCommon library	pluto-vipshared	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1852	199	Pluto VIPCommon library Source	pluto-src-vipshared	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1853	543	Pluto vloopback Kernel Module	pluto-vloopback	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1854	542	Pluto vloopback Kernel Module Source	pluto-src-vloopback	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1855	229	Pluto Voicemail Monitor	pluto-voicemail-monitor	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1856	339	Pluto Voicemail Monitor Source	pluto-src-voicemail-monitor	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1857	584	Pluto Wavetrend Reader	pluto-wavetrend-reader	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1108
+1859	220	Pluto Web Site - Admin	pluto-website-admin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1861	364	Pluto Windows CE Libraries	pluto-windowsce-libraries	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1862	520	Pluto X Configuration Scripts and Programs	pluto-x-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1863	117	Pluto Xine Player	pluto-xine-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,N/18	1
+1864	136	Pluto Xine Player Source	pluto-src-xine-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1865	118	Pluto Xine Plugin	pluto-xine-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1866	137	Pluto Xine Plugin Source	pluto-src-xine-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1
+1867	516	PWC Camera Drivers	pluto-pwc-camera-drivers	21	replacements_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1868	515	PWC Camera Drivers Source	pluto-src-pwc	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1
+1869	509	Monster Nucleus	monster-nucleus	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1870	234	Pluto Boot Scripts	pluto-boot-scripts	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1871	610	NIS	nis	1	sarge	N/1	NULL
+1872	610	NIS	nis	20	feisty main	N/14	NULL
+1874	611	xfwm4	xfwm4	1	replacements_debian main	N/1	NULL
+1875	611	xfwm4	xfwm4	20	feisty main	N/14	NULL
+1876	612	xfce4-mcs-manager	xfce4-mcs-manager	1	replacements_debian main	N/1	NULL
+1877	612	xfce4-mcs-manager	xfce4-mcs-manager	20	feisty main	N/14	NULL
+1878	613	libhttpfetcher-dev	libhttpfetcher-dev	1	sarge	N/1	NULL
+1880	614	nbd-server	nbd-server	1	sarge	N/1	NULL
+1881	614	nbd-server	nbd-server	20	feisty main	N/14	NULL
+1882	615	nbd-client	nbd-client	1	sarge	N/1	NULL
+1883	615	nbd-client	nbd-client	20	feisty main	N/14	NULL
+1884	616	mdadm	mdadm	1	sarge	N/1	NULL
+1885	616	mdadm	mdadm	20	feisty main	N/14	NULL
+1886	617	Pluto Raid Tools	pluto-raid-tools	2	20dev_debian main	N/1	1
+1887	617	Pluto Raid Tools	pluto-raid-tools	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1888	618	Pluto MSI Media Live Display Source	pluto-src-msiml-disp-butt	2	20dev_debian main	N/1	1
+1889	618	Pluto MSI Media Live Display Source	Media_Live_LCDButtons	8	pluto/trunk	N/N	1
+1890	618	Pluto MSI Media Live Display Source	pluto-src-msiml-disp-butt	20	20dev_ubuntu main	N/N	1
+1891	619	Pluto MSI Media Live Display	pluto-msiml-disp-butt	2	20dev_debian main	N/1	1
+1892	619	Pluto MSI Media Live Display	pluto-msiml-disp-butt	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1893	621	Pluto HDHomeRun	pluto-hdhomerun	2	20dev_debian main	N/1	1
+1894	621	Pluto HDHomeRun	pluto-hdhomerun	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1895	620	Pluto HDHomeRun Source	HDHomeRun	8	pluto/trunk	N/N	1
+1896	511	lshwd	lshwd	20	replacements_ubuntu main	N/14	NULL
+1897	622	Pluto FUSE SMB	pluto-fuse-smb	1	replacements_debian main	N/1	NULL
+1898	623	debootstrap	debootstrap	1	sarge main	N/1	NULL
+1899	624	makedev	makedev (>= 2.3.1-83~bpo.1)	1	sarge main	N/1	NULL
+1900	625	tee-pluto	tee-pluto	1	replacements_debian main	N/1	NULL
+1901	626	Inetd Internet Daemon	openbsd-inetd	20	feisty universe	N/14	NULL
+1902	628	MCE Diskless Tools	mce-diskless-tools	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1903	627	MCE Diskless Tools Source	NewMD_interactor	8	pluto/trunk	N/N	1
+1904	627	MCE Diskless Tools Source	mce-diskless-tools-src	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1905	629	libhal-dev	libhal-dev	1	replacements_debian main	N/1	NULL
+1906	629	libhal-dev	libhal-dev	20	feisty main	N/14	NULL
+1907	630	libdbus-glib-1-dev	libdbus-glib-1-dev	1	sarge main	N/1	NULL
+1908	630	libdbus-glib-1-dev	libdbus-glib-1-dev	20	feisty main	N/14	NULL
+1909	631	libxml2-dev	libxml2-dev	1	sarge main	N/1	NULL
+1910	631	libxml2-dev	libxml2-dev	20	feisty main	N/14	NULL
+1911	632	x11proto-xf86vidmode-dev	x11proto-xf86vidmode-dev	1	sarge main	N/1	NULL
+1912	632	x11proto-xf86vidmode-dev	http://packages.ubuntu.com/	20	feisty main	N/14	NULL
+1913	633	libcdparanoia0-dev	libcdparanoia0-dev	1	sarge main	N/1	NULL
+1914	633	libcdparanoia0-dev	libcdparanoia0-dev	20	feisty main	N/14	NULL
+1915	634	libdvdread-dev	libdvdread-dev	1	sarge main	N/1	NULL
+1916	634	libdvdread-dev	libdvdread-dev	20	feisty universe	N/14	NULL
+1917	635	libcurl3-dev	libcurl3-dev	1	sarge main	N/1	NULL
+1918	635	libcurl3-dev	libcurl3-dev	20	feisty main	N/14	NULL
+1919	623	debootstrap	debootstrap	20	feisty universe	N/14	NULL
+1920	625	tee-pluto	tee-pluto	21	replacements_ubuntu main	N/14,N/15,1/16,1/17,1/18	NULL
+1921	499	Pluto SimplePhone	pluto-simplephone	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1922	636	MCE Launcher	mce-launcher	20	feisty main	N/14	NULL
+1923	489	nVidia GLX	nvidia-glx	20	feisty main	N/14	1050
+1924	637	libclass-dbi-sqlite-perl	libclass-dbi-sqlite-perl	20	feisty universe	N/14	NULL
+1925	561	Pluto AV Wizard Sounds	pluto-avwizard-sounds	21	replacements_ubuntu	N/14,N/15,1/16,1/17,1/18	NULL
+1926	291	SlimDevices Slim Server	slimserver	20	feisty main	N/14	6
+1927	638	libxml2	libxml2	1	sarge main	N/1	NULL
+1928	638	libxml2	libxml2	20	feisty main	N/14	NULL
+1929	639	Pluto XML Data Plugin Source	pluto-src-xml-data-plugin	2	20dev_debian main	N/1	1
+1930	639	Pluto XML Data Plugin Source	pluto-src-xml-data-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1931	640	Pluto XML Data Plugin	pluto-xml-data-plugin	2	20dev_debian main	N/1	1
+1932	640	Pluto XML Data Plugin	pluto-xml-data-plugin	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1933	639	Pluto XML Data Plugin Source	XML_Data_Handler_Plugin	8	pluto/trunk	N/N	1
+1934	641	id-my-disc	id-my-disc	20	feisty universe	N/14	NULL
+1935	642	**delete** PVR USB2 Drivers Source	pluto-src-pvrubs2-drivers	2		N/1	NULL
+1936	642	**delete** PVR USB2 Drivers Source	src/drivers/pvrusb2	8	pluto/trunk	N/N	NULL
+1937	643	***delete*** PVR USB2 Drivers	pluto-pvrusb2-drivers	2	replacements_debian	N/1	NULL
+1938	643	***delete*** PVR USB2 Drivers	pluto-pvrusb2-drivers	21	replacements_ubuntu main	N/14,1/16,1/17	NULL
+1939	219	** DISABLED ** Pluto Web Site - Support	pluto-website-support	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	NULL
+1940	556	Pluto AV Wizard	pluto-avwizard	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1941	644	** DISABLED *** Pluto AMG Media Identifier	pluto-emi-amg	1	20dev main	N/1	NULL
+1942	644	** DISABLED *** Pluto AMG Media Identifier	pluto-emi-amg	21	20dev main	1/16,1/17	NULL
+1943	645	*** DISABLED *** Pluto AMG Media Identifier Source	pluto-src-emi-amg	2	20dev main	N/1	NULL
+1944	645	*** DISABLED *** Pluto AMG Media Identifier Source	EMI_AMG	8	pluto-private/trunk	N/N	NULL
+1945	645	*** DISABLED *** Pluto AMG Media Identifier Source	pluto-src-emi-amg	21	20dev main	N/14,1/16,1/17	NULL
+1946	646	wmctrl	wmctrl	1	sarge	1/1	NULL
+1947	646	wmctrl	wmctrl	20	feisty main	1/14	NULL
+1948	647	Mozilla Mplayer Plugin	mozilla-mplayer	20	feisty multiverse	N/14	NULL
+1949	648	Pluto MySQL Wrapper Source	pluto-src-mysql-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16	1
+1950	648	Pluto MySQL Wrapper Source	mysql_wrapper	8	pluto/trunk	N/N	1
+1953	649	Pluto MySQL Wrapper	pluto-mysql-wrapper	21	20dev_ubuntu main	N/14,N/15,1/16	1
+1954	603	gawk	gawk	1	sarge	N/1	NULL
+1955	603	gawk	gawk	20	feisty main	N/14	NULL
+1956	650	LMCE Update System Source	lmce-update-system-source	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1957	650	LMCE Update System Source	Update	8	pluto/trunk	N/N	1
+1958	651	LMCE Update System	lmce-update-system	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18,N/18	1
+1959	652	Fiire Drivers	fiire-drivers	2	20dev_debian main	N/1	1108
+1960	652	Fiire Drivers	fiire-drivers	21	20dev_ubuntu main	N/14,N/15,1/16,1/17	1108
+1962	604	beep	beep	1	sarge	N/1	NULL
+1963	604	beep	beep	20	feisty universe	N/14	NULL
+1964	653	Pluto MCR Remote Source	WatchGyroRemote	8	pluto/trunk	N/N	1
+1965	654	Pluto MCR Remote	pluto-mcr-remote	2	20dev_debian main	N/1	1
+1966	654	Pluto MCR Remote	pluto-mcr-remote	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1967	651	LMCE Update System	lmce-update-system	2	20dev_debian main	N/1	1
+1968	655	ntfs-3g	ntfs-3g	20	feisty main	N/14	NULL
+1969	593	libconfuse0	libconfuse0	20	feisty universe	N/N	NULL
+1970	523	Pluto X Configuration Scripts and Programs Source	src/X-Resolution	8	pluto/trunk	N/N	1
+1971	545	Pluto libresolution	pluto-libresolution	2	20dev_debian main	N/1	1
+1972	656	Pluto MPlayer Player Source	pluto-src-mplayer-player	1	20dev_debian main	N/1	1
+1975	656	Pluto MPlayer Player Source	pluto-src-mplayer-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1976	656	Pluto MPlayer Player Source	MPlayer_Player	8	pluto/trunk	N/N	1
+1978	657	Pluto MPlayer Player	pluto-mplayer-player	2	20dev_debian main	N/1	1
+1980	657	Pluto MPlayer Player	pluto-mplayer-player	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+1981	658	MPlayer	pluto-mplayer	20	replacements_debian main	N/14	NULL
+1982	659	Sun Java 6	sun-java6-bin	20	feisty main	N/14	NULL
+1983	660	Wine	wine	20	feisty main	N/14	NULL
+1984	661	ffmpeg (pluto)	pluto-ffmpeg	20	replacements_debian	N/14	NULL
+1987	439	djmount (upnp client)	djmount	20	replacements_debian main	N/15	NULL
+1988	445	fuppes (upnp server)	fuppes	20	replacements_debian main	N/15	NULL
+1989	550	gksu	gksu	20	edgy main	N/15	NULL
+1990	1	BlueZ Linux Bluetooth Runtime	libbluetooth2	20	gutsy main	N/15	NULL
+1991	2	BlueZ Linux Bluetooth Development	libbluetooth2-dev	20	gutsy main	N/15	NULL
+1992	3	MySQL client libraries	libmysqlclient15off	20	gutsy universe	N/15	NULL
+1993	5	MySQL 4.1 common	mysql-common	20	gutsy main	N/15	NULL
+1994	6	SSL shared libraries development	libssl-dev	20	gutsy main	N/15	NULL
+1995	7	zlib development	zlib1g-dev	20	gutsy main	N/15	NULL
+1996	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian-pluto	20	gutsy main	N/15	NULL
+1997	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	20	gutsy main	N/15	NULL
+1998	10	AAlib	libaa1	20	gutsy main	N/15	NULL
+1999	11	AAlib development	libaa1-dev	20	gutsy main	N/15	NULL
+2000	12	ALSA libraries	libasound2	20	gutsy main	N/15	NULL
+2001	13	ALSA libraries development	libasound2-dev	20	gutsy main	N/15	NULL
+2002	14	nCurses development	libncurses5-dev	20	gutsy main	N/15	NULL
+2003	15	SDL ALSA support	libsdl1.2debian-all	20	gutsy main	N/15	NULL
+2004	16	console SVGA libraries	libsvga1	20	gutsy universe	N/15	NULL
+2005	17	console SVGA libraries development	libsvga1-dev	20	gutsy universe	N/15	NULL
+2006	18	X protocol client library	libx11-6	20	gutsy main	N/15	NULL
+2007	19	X protocol client library development	libx11-dev	20	gutsy main	N/15	NULL
+2008	20	X misc extensions library	libxext6	20	gutsy main	N/15	NULL
+2009	21	X misc extensions library development	libxext-dev	20	gutsy main	N/15	NULL
+2010	22	X input extension library	libxi6	20	gutsy main	N/15	NULL
+2011	23	X input extension library development	libxi-dev	20	gutsy main	N/15	NULL
+2012	24	X video extension library	libxv1	20	gutsy main	N/15	NULL
+2013	25	X video extension library development	libxv-dev	20	gutsy main	N/15	NULL
+2014	26	S-Lang programming library development	libslang1-dev	20	gutsy universe	N/15	NULL
+2015	27	X protocol development	x-dev	20	gutsy main	N/15	NULL
+2016	29	Mesa 3D graphics library	xlibmesa-gl	20	gutsy universe	N/15	NULL
+2017	30	Mesa 3D graphics library development	xlibmesa-gl-dev	20	gutsy main	N/15	NULL
+2018	31	Mesa OpenGL library	libglu1-xorg	20	gutsy universe	N/15	NULL
+2019	32	Mesa OpenGL library development	libglu1-xorg-dev	20	gutsy main	N/15	NULL
+2020	33	X client data	xlibs-data	20	gutsy universe	N/15	NULL
+2021	34	X client library development	xlibs-static-dev	20	gutsy main	N/15	NULL
+2022	35	FreeType 2 shared libraries	libfreetype6	20	gutsy main	N/15	NULL
+2023	36	FreeType 2 development	libfreetype6-dev	20	gutsy main	N/15	NULL
+2024	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	20	gutsy main	N/15	NULL
+2025	38	SDL TTF development	libsdl-ttf2.0-dev	20	gutsy main	N/15	NULL
+2026	39	JPEG runtime library	libjpeg62	20	gutsy main	N/15	NULL
+2027	40	JPEG runtime library development	libjpeg62-dev	20	gutsy main	N/15	NULL
+2028	41	PNG library	libpng12-0	20	gutsy main	N/15	NULL
+2029	42	PNG library development	libpng12-dev	20	gutsy main	N/15	NULL
+2030	43	SDL image library	libsdl-image1.2	20	gutsy main	N/15	NULL
+2031	44	TIFF library	libtiff4	20	gutsy main	N/15	NULL
+2032	45	TIFF library development	libtiff4-dev	20	gutsy main	N/15	NULL
+2033	46	SDL image library development	libsdl-image1.2-dev	20	gutsy main	N/15	NULL
+2034	47	SDL SGE library	libsdl-sge	20	gutsy universe	N/15	NULL
+2035	48	SDL SGE library development	libsdl-sge-dev	20	gutsy universe	N/15	NULL
+2036	49	Extended Attribute library development	libattr1-dev	20	gutsy main	N/15	NULL
+2037	50	Xine player library	libxine1-pluto	20	gutsy main	N/15	NULL
+2038	51	Xine player library development	libxine-pluto-dev	20	gutsy main	N/15	NULL
+2039	52	ICE library	libice6	20	gutsy main	N/15	NULL
+2040	53	ICE library development	libice-dev	20	gutsy main	N/15	NULL
+2041	54	libogg0	libogg0	20	gutsy main	N/15	NULL
+2042	55	X Session Management library	libsm6	20	gutsy main	N/15	NULL
+2043	56	X Session Management library development	libsm-dev	20	gutsy main	N/15	NULL
+2044	57	Speex Speach Codec	libspeex1	20	gutsy main	N/15	NULL
+2045	58	libvorbis0a	libvorbis0a	20	gutsy main	N/15	NULL
+2046	59	X misc utils library	libxmu6	20	gutsy main	N/15	NULL
+2047	60	X misc utils library development	libxmu-dev	20	gutsy main	N/15	NULL
+2048	61	X lightweight misc utils library	libxmuu1	20	gutsy main	N/15	NULL
+2049	62	X lightweight misc utils lib development	libxmuu-dev	20	gutsy main	N/15	NULL
+2050	63	X printing extension library	libxp6	20	gutsy main	N/15	NULL
+2051	64	X printing extension library development	libxp-dev	20	gutsy main	N/15	NULL
+2052	65	X pixmap library	libxpm4	20	gutsy main	N/15	NULL
+2053	66	X pixmap library development	libxpm-dev	20	gutsy main	N/15	NULL
+2054	67	X RR&R library	libxrandr2	20	gutsy main	N/15	NULL
+2055	68	X RR&R library development	libxrandr-dev	20	gutsy main	N/15	NULL
+2056	69	X Rendering client library	libxrender1	20	gutsy main	N/15	NULL
+2057	70	X Rendering client library development	libxrender-dev	20	gutsy main	N/15	NULL
+2058	71	X Toolkit Intrinsics	libxt6	20	gutsy main	N/15	NULL
+2059	72	X Toolkit Intrinsics development	libxt-dev	20	gutsy main	N/15	NULL
+2060	73	X protocol trapping	libxtrap6	20	gutsy main	N/15	NULL
+2061	74	X protocol trapping development	libxtrap-dev	20	gutsy main	N/15	NULL
+2062	75	X event record&test	libxtst6	20	gutsy main	N/15	NULL
+2063	76	X event record&test development	libxtst-dev	20	gutsy main	N/15	NULL
+2064	78	X rendering headers&docs	render-dev	20	gutsy main	N/15	NULL
+2065	80	Qt  GUI Library MT v3	libqt3-mt	20	gutsy main	N/15	NULL
+2066	81	Qt3 headers	libqt3-headers	20	gutsy main	N/15	NULL
+2067	82	Debian Font Manager	defoma	20	gutsy main	N/15	NULL
+2068	83	generic font config library	fontconfig	20	gutsy main	N/15	NULL
+2069	84	Network Audio System libraries	libaudio2	20	gutsy main	N/15	NULL
+2070	85	Network Audio System lib development	libaudio-dev	20	gutsy main	N/15	NULL
+2071	86	XML parsing library	libexpat1	20	gutsy main	N/15	NULL
+2072	87	generic font config shared library	libfontconfig1	20	gutsy main	N/15	NULL
+2073	88	generic font config shared library development	libfontconfig1-dev	20	gutsy main	N/15	NULL
+2074	89	Perl module for FT2	libft-perl	20	gutsy universe	N/15	NULL
+2075	90	GLib2 library	libglib2.0-0	20	gutsy main	N/15	NULL
+2076	91	GLib2 common files	libglib2.0-data	20	gutsy main	N/15	NULL
+2077	92	Color management library	liblcms1	20	gutsy main	N/15	NULL
+2078	93	Color management library development	liblcms1-dev	20	gutsy main	N/15	NULL
+2079	94	MNG library development	libmng-dev	20	gutsy main	N/15	NULL
+2080	95	MNG library	libmng1	20	gutsy main	N/15	NULL
+2081	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	20	gutsy main	N/15	NULL
+2082	97	Qt development	libqt3-mt-dev	20	gutsy main	N/15	NULL
+2083	98	FreeType 1 library	libttf2	20	gutsy main	N/15	NULL
+2084	99	X cursor management library	libxcursor1	20	gutsy main	N/15	NULL
+2085	100	X cursor management library development	libxcursor-dev	20	gutsy main	N/15	NULL
+2086	101	XFT2 FreeType-based font library for X	libxft2	20	gutsy main	N/15	NULL
+2087	102	XFT2 FreeType-based font library for X development	libxft-dev	20	gutsy main	N/15	NULL
+2088	103	pkg-config	pkg-config	20	gutsy main	N/15	NULL
+2089	104	Qt3 development tools	qt3-dev-tools	20	gutsy main	N/15	NULL
+2090	105	TTF Bitstream Vera	ttf-bitstream-vera	20	gutsy main	N/15	NULL
+2091	106	Update Configuration File (UCF)	ucf	20	gutsy main	N/15	NULL
+2092	107	aRts C library	libartsc0	20	gutsy main	N/15	NULL
+2093	108	lsscsi	lsscsi	20	gutsy universe	N/15	NULL
+2094	110	Qt3 MySQL driver	libqt3-mt-mysql	20	gutsy universe	N/15	NULL
+2095	156	MySQL 4.1 server	mysql-server	20	gutsy main	N/15	NULL
+2096	163	GNU Standard C++ Library v5	libstdc++5	20	gutsy main	N/15	NULL
+2097	164	GNU Standard C++ Library v3 development	libstdc++5-3.3-dev	20	gutsy main	N/15	NULL
+2098	165	zlib	zlib1g	20	gutsy main	N/15	NULL
+2099	166	SSL shared libraries	libssl0.9.8	20	gutsy universe	N/15	NULL
+2100	189	Xine Media Player User Interface	xine-ui	20	gutsy universe	N/15	NULL
+2101	207	GNU C++ Compiler	g++	20	gutsy main	N/15	NULL
+2102	208	GNU C Compiler	gcc	20	gutsy main	N/15	NULL
+2103	216	XMLTV Util	xmltv-util	20	gutsy universe	N/15	NULL
+2104	217	OpenOBEX Applications	openobex-apps	20	gutsy universe	N/15	NULL
+2105	218	OpenOBEX Library	libopenobex1	20	gutsy main	N/15	NULL
+2106	221	BlueZ tools	bluez-utils	20	gutsy main	N/15	NULL
+2107	222	X Window System Core	x-window-system-core	20	gutsy universe	N/15	NULL
+2108	223	Apache	apache2	20	gutsy main	N/15	NULL
+2109	224	Apache PHP module	libapache2-mod-php5	20	gutsy universe	N/15	NULL
+2110	225	ethtool	ethtool	20	gutsy main	N/15	NULL
+2111	228	screen	screen	20	gutsy main	N/15	NULL
+2112	231	PHP  CURL	php5-curl	20	gutsy universe	N/15	NULL
+2113	232	PHP MySQL	php5-mysql	20	gutsy universe	N/15	NULL
+2114	235	NetCat	netcat	20	gutsy main	N/15	NULL
+2115	243	Microsoft TrueType core fonts	msttcorefonts	20	gutsy multiverse	N/15	NULL
+2116	244	Make	make	20	gutsy main	N/15	NULL
+2117	245	Subversion	subversion	20	gutsy main	N/15	NULL
+2118	246	CVS	cvs	20	gutsy main	N/15	NULL
+2119	249	MySQL 4.1 client	mysql-client	20	gutsy main	N/15	NULL
+2120	250	SSH	ssh	20	gutsy main	N/15	NULL
+2121	251	cdrecord	cdrecord	20	gutsy main	N/15	NULL
+2122	252	NFS Kernel Server	nfs-kernel-server	20	gutsy main	N/15	NULL
+2123	253	Vi IMproved (VIM)	vim	20	gutsy main	N/15	NULL
+2124	257	Samba Server	samba	20	gutsy main	N/15	NULL
+2125	258	syslinux	syslinux	20	gutsy main	N/15	NULL
+2126	259	Advanced TFTP Daemon	atftpd	20	gutsy universe	N/15	NULL
+2127	261	DHCP 3 Server	dhcp3-server	20	gutsy main	N/15	NULL
+2128	262	BIND 9	bind9	20	gutsy main	N/15	NULL
+2129	263	bzip2	bzip2	20	gutsy main	N/15	NULL
+2130	264	NTP date	ntpdate	20	gutsy main	N/15	NULL
+2131	265	PHP GD	php5-gd	20	gutsy universe	N/15	NULL
+2132	273	Discover 1	discover1	20	gutsy main	N/15	NULL
+2133	215	etherwake	etherwake	20	gutsy universe	N/15	NULL
+2134	275	ALSA Base	alsa-base	20	gutsy main	N/15	NULL
+2135	276	less	less	20	gutsy main	N/15	NULL
+2136	282	flite	flite	20	gutsy universe	N/15	NULL
+2137	288	SDL-gfx	libsdl-gfx1.2-dev	20	gutsy universe	N/15	NULL
+2138	292	FTP upload	ftp-upload	20	gutsy universe	N/15	NULL
+2139	293	ALSA utilities	alsa-utils	20	gutsy main	N/15	NULL
+2140	295	iproute	iproute	20	gutsy main	N/15	NULL
+2141	296	Mozilla Firefox	firefox	20	gutsy universe	N/15	NULL
+2142	297	socat	socat	20	gutsy universe	N/15	NULL
+2143	301	perl	perl	20	gutsy main	N/15	NULL
+2144	311	unixODBC	unixodbc	20	gutsy main	N/15	NULL
+2145	312	ODBC MySQL Library	libmyodbc	20	gutsy universe	N/15	NULL
+2146	314	curl	curl	20	gutsy main	N/15	NULL
+2147	317	eject	eject	20	gutsy main	N/15	NULL
+2148	320	sudo	sudo	20	gutsy main	N/15	NULL
+2149	321	whois (mkpasswd)	whois	20	gutsy main	N/15	NULL
+2150	324	NTP server (simple)	ntp	20	gutsy main	N/15	NULL
+2151	325	motion	motion	20	gutsy universe	N/15	NULL
+2152	332	SDL-gfx Development	libsdl-gfx1.2-dev	20	gutsy universe	N/15	NULL
+2153	348	Linphone library	liblinphone1-lmce	20	gutsy universe	N/15	NULL
+2154	349	Linphone library development	liblinphone1-lmce-dev	20	gutsy universe	N/15	NULL
+2155	350	GTK2.0 library	libgtk2.0-0	20	gutsy main	N/15	NULL
+2156	351	GTK2.0 library development	libgtk2.0-dev	20	gutsy main	N/15	NULL
+2157	352	OSIP library	libosip2-3	20	gutsy universe	N/15	NULL
+2158	353	OSIP library development	libosip2-dev	20	gutsy universe	N/15	NULL
+2159	354	raw1394 library	libraw1394-8	20	gutsy main	N/15	NULL
+2160	355	raw1394 library development	libraw1394-dev	20	gutsy main	N/15	NULL
+2161	356	dc1394 library	libdc1394-13	20	gutsy main	N/15	NULL
+2162	357	dc1394 library development	libdc1394-13-dev	20	gutsy main	N/15	NULL
+2163	360	polipo lightweight http proxy	polipo	20	gutsy universe	N/15	NULL
+2164	361	frox lightweight ftp proxy	frox	20	gutsy universe	N/15	NULL
+2165	365	ruby1.8 development library	ruby1.8-dev	20	gutsy main	N/15	NULL
+2166	366	swig	swig	20	gutsy main	N/15	NULL
+2167	367	tcltk-ruby1.8	libtcltk-ruby1.8	20	gutsy main	N/15	NULL
+2168	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	20	gutsy universe	N/15	NULL
+2169	389	libdigest-md4-perl	libdigest-md4-perl	20	gutsy universe	N/15	NULL
+2170	390	ruby1.8 library	ruby1.8	20	gutsy main	N/15	NULL
+2171	402	Extended Attribute	attr	20	gutsy main	N/15	NULL
+2172	408	abcde	abcde	20	gutsy universe	N/15	NULL
+2173	409	cd-discid	cd-discid	20	gutsy universe	N/15	NULL
+2174	410	flac	flac	20	gutsy main	N/15	NULL
+2175	411	libao2	libao2	20	gutsy main	N/15	NULL
+2176	412	libflac6	libflac8	20	gutsy main	N/15	NULL
+2178	414	libvorbisenc2	libvorbisenc2	20	gutsy main	N/15	NULL
+2179	415	libvorbisfile3	libvorbisfile3	20	gutsy main	N/15	NULL
+2180	416	vorbis-tools	vorbis-tools	20	gutsy main	N/15	NULL
+2181	417	cdparanoia	cdparanoia	20	gutsy main	N/15	NULL
+2182	418	libcdparanoia0	libcdparanoia0	20	gutsy main	N/15	NULL
+2183	428	VLC	vlc	20	gutsy universe	N/15	NULL
+2184	435	mtx-pluto	mtx-pluto	20	gutsy universe	N/15	NULL
+2185	437	libsqlite0	libsqlite0	20	gutsy main	N/15	NULL
+2186	438	asterisk-config	asterisk-config	20	gutsy universe	N/15	NULL
+2187	440	Xdialog	xdialog	20	gutsy universe	N/15	NULL
+2188	441	libgtk1.2-common	libgtk1.2-common	20	gutsy main	N/15	NULL
+2189	442	libgtk1.2	libgtk1.2	20	gutsy main	N/15	NULL
+2190	443	xloadimage	xloadimage	20	gutsy universe	N/15	NULL
+2191	451	imagemagick	imagemagick	20	gutsy main	N/15	NULL
+2192	463	udev	udev	20	gutsy main	N/15	NULL
+2193	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	N/15	582
+2194	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	N/15	582
+2195	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	N/15	582
+2196	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	N/15	582
+2197	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	N/15	582
+2198	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	N/15	582
+2199	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	N/15	582
+2200	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	N/15	582
+2201	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	N/15	582
+2202	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	N/15	582
+2203	494	libid3	libid3-3.8.3c2a	20	gutsy main	N/15	NULL
+2204	500	libid3tag-dev	libid3tag0-dev	20	gutsy main	N/15	NULL
+2205	501	libdvdread	libdvdread3	20	gutsy universe	N/15	NULL
+2206	514	ffmpeg	ffmpeg	20	gutsy universe	N/15	NULL
+2207	518	Anacron	anacron	20	gutsy main	N/15	NULL
+2208	521	libdc1394-examples	libdc1394-examples	20	gutsy universe	N/15	NULL
+2209	524	bind9-host	bind9-host	20	gutsy main	N/15	NULL
+2210	531	Hal	hal	20	gutsy main	N/15	NULL
+2211	532	xcompmgr	xcompmgr	20	gutsy universe	N/15	NULL
+2212	541	WxWidgets Library	libwxgtk2.6-0	20	gutsy universe	N/15	NULL
+2213	547	Samba Utils	smbfs	20	gutsy main	N/15	NULL
+2214	548	IceWM	icewm	20	gutsy universe	N/15	NULL
+2215	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	N/15	1099
+2216	552	libwww-perl	libwww-perl	20	gutsy main	N/15	NULL
+2217	560	TTF Kochi Gothic	ttf-kochi-gothic	20	gutsy main	N/15	NULL
+2218	565	libdvdnav4	libdvdnav4	20	gutsy universe	N/15	NULL
+2219	566	libdvdnav4-dev	libdvdnav-dev	20	gutsy universe	N/15	NULL
+2220	570	Mesa DRI Library	libgl1-mesa-dri	20	gutsy main	N/15	NULL
+2221	571	bc	bc	20	gutsy main	N/15	NULL
+2222	577	ddclient	ddclient	20	gutsy universe	N/15	NULL
+2223	591	Samba Client	smbclient	20	gutsy main	N/15	NULL
+2224	592	smbclient	smbclient	20	gutsy main	N/15	NULL
+2225	594	nbtscan	nbtscan	20	gutsy universe	N/15	NULL
+2226	596	libhid-dev	libhid-dev	20	gutsy universe	N/15	NULL
+2227	597	libhid0	libhid0	20	gutsy universe	N/15	NULL
+2228	600	VDR	vdr	20	gutsy universe	N/15	582
+2229	606	arping	arping	20	gutsy universe	N/15	NULL
+2230	608	libsoap-lite-perl	libsoap-lite-perl	20	gutsy universe	N/15	NULL
+2231	609	libid3-3.8.3-dev	libid3-3.8.3-dev	20	gutsy main	N/15	NULL
+2232	534	Automount Daemon	autofs	20	gutsy main	N/15	NULL
+2233	111	CDDB library	libcddb2	20	gutsy universe	N/15	NULL
+2234	112	CDDB library development	libcddb2-dev	20	gutsy universe	N/15	NULL
+2235	519	IVTV utils	ivtv-utils	20	gutsy multiverse	N/15	NULL
+2236	115	LAME library	liblame0	20	gutsy multiverse	N/15	NULL
+2237	587	libxml-simple-perl	libxml-simple-perl	20	gutsy main	N/15	NULL
+2238	537	libxvmc1	libxvmc1	20	gutsy main	N/15	NULL
+2239	230	Linphone common files	linphone-common	20	gutsy universe	N/15	NULL
+2240	575	Myth Web	mythweb	20	gutsy multiverse	N/15	NULL
+2241	236	MythTV backend	mythtv-backend	20	gutsy multiverse	N/15	NULL
+2242	267	MythTV database	mythtv-database	20	gutsy multiverse	N/15	NULL
+2243	268	MythTV frontend	mythtv-frontend	20	gutsy multiverse	N/15	NULL
+2244	113	MythTV library	libmyth-0.20	20	gutsy multiverse	N/15	NULL
+2245	114	MythTV library development	libmyth-0.20-dev	20	gutsy multiverse	N/15	NULL
+2246	588	perlmagick	perlmagick	20	gutsy universe	N/15	NULL
+2247	610	NIS	nis	20	gutsy main	N/15	NULL
+2248	611	xfwm4	xfwm4	20	gutsy main	N/15	NULL
+2249	612	xfce4-mcs-manager	xfce4-mcs-manager	20	gutsy main	N/15	NULL
+2250	614	nbd-server	nbd-server	20	gutsy main	N/15	NULL
+2251	615	nbd-client	nbd-client	20	gutsy main	N/15	NULL
+2252	616	mdadm	mdadm	20	gutsy main	N/15	NULL
+2253	511	lshwd	lshwd	20	replacements_ubuntu main	N/15	NULL
+2254	626	Inetd Internet Daemon	openbsd-inetd	20	gutsy universe	N/15	NULL
+2255	629	libhal-dev	libhal-dev	20	gutsy main	N/15	NULL
+2256	630	libdbus-glib-1-dev	libdbus-glib-1-dev	20	gutsy main	N/15	NULL
+2257	631	libxml2-dev	libxml2-dev	20	gutsy main	N/15	NULL
+2258	632	x11proto-xf86vidmode-dev	http://packages.ubuntu.com/	20	gutsy main	N/15	NULL
+2259	633	libcdparanoia0-dev	libcdparanoia0-dev	20	gutsy main	N/15	NULL
+2260	634	libdvdread-dev	libdvdread-dev	20	gutsy universe	N/15	NULL
+2261	635	libcurl3-dev	libcurl3-dev	20	gutsy main	N/15	NULL
+2262	623	debootstrap	debootstrap	20	gutsy universe	N/15	NULL
+2263	636	MCE Launcher	mce-launcher	20	gutsy main	N/15	NULL
+2264	489	nVidia GLX	nvidia-glx	20	gutsy main	N/15	1050
+2265	637	libclass-dbi-sqlite-perl	libclass-dbi-sqlite-perl	20	gutsy universe	N/15	NULL
+2266	291	SlimDevices Slim Server	slimserver	20	gutsy main	N/15	6
+2267	638	libxml2	libxml2	20	gutsy main	N/15	NULL
+2268	641	id-my-disc	id-my-disc	20	gutsy universe	N/15	NULL
+2269	646	wmctrl	wmctrl	20	gutsy main	N/15	NULL
+2270	647	Mozilla Mplayer Plugin	mozilla-mplayer	20	gutsy multiverse	N/15	NULL
+2271	603	gawk	gawk	20	gutsy main	N/15	NULL
+2272	604	beep	beep	20	gutsy universe	N/15	NULL
+2273	655	ntfs-3g	ntfs-3g	20	gutsy main	N/15	NULL
+2274	593	libconfuse0	libconfuse0	20	gutsy universe	N/15	NULL
+2275	658	MPlayer	pluto-mplayer	20	replacements_debian main	N/15	NULL
+2276	659	Sun Java 6	sun-java6-bin	20	gutsy main	N/15	NULL
+2277	660	Wine	wine	20	gutsy main	N/15	NULL
+2278	661	ffmpeg (pluto)	pluto-ffmpeg	20	replacements_debian	N/15	NULL
+2279	662	sox	sox	1	sarge	N/1	NULL
+2280	662	sox	sox	20	feisty universe	N/14	NULL
+2281	662	sox	sox	20	gutsy universe	N/15	NULL
+2282	663	xterm	xterm	20	gutsy main	N/15	NULL
+2283	540	**OBSOLETE** Pluto Diskless Default Boot Files	pluto-default-tftpboot	21	replacements_debian main	N/15,1/16,1/17	1
+2284	664	spcp8x5 from LMCE SVN	spcp8x5	21	replacements_ubuntu main	N/15,1/16,1/17,1/18	NULL
+2285	345	Macromedia Flash Player plugin for Mozilla	flashplugin-nonfree	20	gutsy multiverse	N/15	NULL
+2286	665	libxine1-pluto-ffmpeg	libxine1-pluto-ffmpeg	20	gutsy main	N/15	NULL
+2287	666	ALSA Plugins	libasound2-plugins	20	gutsy main	N/15	NULL
+2288	667	asterisk-sounds-extra	asterisk-sounds-extra	20	gutsy universe	N/15	NULL
+2289	337	IVTV Video Drivers	pluto-ivtv-video-drivers	21	replacements_debian main	N/15,1/16,1/17	1
+2290	668	Alsa Kernet Modules	alsa-modules-2.6.22-14-generic	20	gutsy universe	N/15	NULL
+2292	669	3ware 3dm2	3ware-3dm2	21	replacements_ubuntu main	N/15,N/16,N/17	NULL
+2293	670	LAME	lame	20	gutsy multiverse	N/15	NULL
+2294	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/16	582
+2295	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/16	582
+2296	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/16	582
+2297	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/16	582
+2298	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/16	582
+2299	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/16	582
+2300	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/16	582
+2301	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/16	582
+2302	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/16	582
+2303	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/16	582
+2304	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/16	1099
+2305	585	libflickr-api-perl	libflickr-api-perl	20	replacements_ubuntu	1/16	1
+2306	586	libxml-parser-lite-tree-perl	libxml-parser-lite-tree-perl	20	replacements_ubuntu	1/16	1
+2307	511	lshwd	lshwd	20	replacements_ubuntu main	1/16	NULL
+2308	1	BlueZ Linux Bluetooth Runtime	libbluetooth2	20	hardy main	1/16	NULL
+2309	2	BlueZ Linux Bluetooth Development	libbluetooth2-dev	20	hardy main	1/16	NULL
+2310	3	MySQL client libraries	libmysqlclient15off	20	hardy universe	1/16	NULL
+2311	5	MySQL 4.1 common	mysql-common	20	hardy main	1/16	NULL
+2312	6	SSL shared libraries development	libssl-dev	20	hardy main	1/16	NULL
+2313	7	zlib development	zlib1g-dev	20	hardy main	1/16	NULL
+2314	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian-pluto	20	hardy main	1/16	NULL
+2315	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	20	hardy main	1/16	NULL
+2316	10	AAlib	libaa1	20	hardy main	1/16	NULL
+2317	11	AAlib development	libaa1-dev	20	hardy main	1/16	NULL
+2318	12	ALSA libraries	libasound2	20	hardy main	1/16	NULL
+2319	13	ALSA libraries development	libasound2-dev	20	hardy main	1/16	NULL
+2320	14	nCurses development	libncurses5-dev	20	hardy main	1/16	NULL
+2321	15	SDL ALSA support	libsdl1.2debian-all	20	hardy main	1/16	NULL
+2322	16	console SVGA libraries	libsvga1	20	hardy universe	1/16	NULL
+2323	17	console SVGA libraries development	libsvga1-dev	20	hardy universe	1/16	NULL
+2324	18	X protocol client library	libx11-6	20	hardy main	1/16	NULL
+2325	19	X protocol client library development	libx11-dev	20	hardy main	1/16	NULL
+2326	20	X misc extensions library	libxext6libxext6	20	hardy main	1/16	NULL
+2327	21	X misc extensions library development	libxext-dev	20	hardy main	1/16	NULL
+2328	22	X input extension library	libxi6	20	hardy main	1/16	NULL
+2329	23	X input extension library development	libxi-dev	20	hardy main	1/16	NULL
+2330	24	X video extension library	libxv1	20	hardy main	1/16	NULL
+2331	25	X video extension library development	libxv-dev	20	hardy main	1/16	NULL
+2332	26	S-Lang programming library development	libslang1-dev	20	hardy universe	1/16	NULL
+2333	27	X protocol development	x-dev	20	hardy main	1/16	NULL
+2334	29	Mesa 3D graphics library	xlibmesa-gl	20	hardy universe	1/16	NULL
+2335	30	Mesa 3D graphics library development	xlibmesa-gl-dev	20	hardy main	1/16	NULL
+2336	31	Mesa OpenGL library	libglu1-xorg	20	hardy universe	1/16	NULL
+2337	32	Mesa OpenGL library development	libglu1-xorg-dev	20	hardy main	1/16	NULL
+2338	33	X client data	xlibs-data	20	hardy universe	1/16	NULL
+2339	34	X client library development	xlibs-static-dev	20	hardy main	1/16	NULL
+2340	35	FreeType 2 shared libraries	libfreetype6	20	hardy main	1/16	NULL
+2341	36	FreeType 2 development	libfreetype6-dev	20	hardy main	1/16	NULL
+2342	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	20	hardy main	1/16	NULL
+2343	38	SDL TTF development	libsdl-ttf2.0-dev	20	hardy main	1/16	NULL
+2344	39	JPEG runtime library	libjpeg62	20	hardy main	1/16	NULL
+2345	40	JPEG runtime library development	libjpeg62-dev	20	hardy main	1/16	NULL
+2346	41	PNG library	libpng12-0	20	hardy main	1/16	NULL
+2347	42	PNG library development	libpng12-dev	20	hardy main	1/16	NULL
+2348	43	SDL image library	libsdl-image1.2	20	hardy main	1/16	NULL
+2349	44	TIFF library	libtiff4	20	hardy main	1/16	NULL
+2350	45	TIFF library development	libtiff4-dev	20	hardy main	1/16	NULL
+2351	46	SDL image library development	libsdl-image1.2-dev	20	hardy main	1/16	NULL
+2352	47	SDL SGE library	libsdl-sge	20	hardy universe	1/16	NULL
+2353	48	SDL SGE library development	libsdl-sge-dev	20	hardy universe	1/16	NULL
+2354	49	Extended Attribute library development	libattr1-dev	20	hardy main	1/16	NULL
+2355	50	Xine player library	libxine1-pluto	20	hardy main	1/16	NULL
+2356	51	Xine player library development	libxine-pluto-dev	20	hardy main	1/16	NULL
+2357	52	ICE library	libice6	20	hardy main	1/16	NULL
+2358	53	ICE library development	libice-dev	20	hardy main	1/16	NULL
+2359	54	libogg0	libogg0	20	hardy main	1/16	NULL
+2360	55	X Session Management library	libsm6	20	hardy main	1/16	NULL
+2361	56	X Session Management library development	libsm-dev	20	hardy main	1/16	NULL
+2362	57	Speex Speach Codec	libspeex1	20	hardy main	1/16	NULL
+2363	58	libvorbis0a	libvorbis0a	20	hardy main	1/16	NULL
+2364	59	X misc utils library	libxmu6	20	hardy main	1/16	NULL
+2365	60	X misc utils library development	libxmu-dev	20	hardy main	1/16	NULL
+2366	61	X lightweight misc utils library	libxmuu1	20	hardy main	1/16	NULL
+2367	62	X lightweight misc utils lib development	libxmuu-dev	20	hardy main	1/16	NULL
+2368	63	X printing extension library	libxp6	20	hardy main	1/16	NULL
+2369	64	X printing extension library development	libxp-dev	20	hardy main	1/16	NULL
+2370	65	X pixmap library	libxpm4	20	hardy main	1/16	NULL
+2371	66	X pixmap library development	libxpm-dev	20	hardy main	1/16	NULL
+2372	67	X RR&R library	libxrandr2	20	hardy main	1/16	NULL
+2373	68	X RR&R library development	libxrandr-dev	20	hardy main	1/16	NULL
+2374	69	X Rendering client library	libxrender1	20	hardy main	1/16	NULL
+2375	70	X Rendering client library development	libxrender-dev	20	hardy main	1/16	NULL
+2376	71	X Toolkit Intrinsics	libxt6	20	hardy main	1/16	NULL
+2377	72	X Toolkit Intrinsics development	libxt-dev	20	hardy main	1/16	NULL
+2378	73	X protocol trapping	libxtrap6	20	hardy main	1/16	NULL
+2379	74	X protocol trapping development	libxtrap-dev	20	hardy main	1/16	NULL
+2380	75	X event record&test	libxtst6	20	hardy main	1/16	NULL
+2381	76	X event record&test development	libxtst-dev	20	hardy main	1/16	NULL
+2382	78	X rendering headers&docs	render-dev	20	hardy main	1/16	NULL
+2383	80	Qt  GUI Library MT v3	libqt3-mt	20	hardy main	1/16	NULL
+2384	81	Qt3 headers	libqt3-headers	20	hardy main	1/16	NULL
+2385	82	Debian Font Manager	defoma	20	hardy main	1/16	NULL
+2386	83	generic font config library	fontconfig	20	hardy main	1/16	NULL
+2387	84	Network Audio System libraries	libaudio2	20	hardy main	1/16	NULL
+2388	85	Network Audio System lib development	libaudio-dev	20	hardy main	1/16	NULL
+2389	86	XML parsing library	libexpat1	20	hardy main	1/16	NULL
+2390	87	generic font config shared library	libfontconfig1	20	hardy main	1/16	NULL
+2391	88	generic font config shared library development	libfontconfig1-dev	20	hardy main	1/16	NULL
+2392	89	Perl module for FT2	libft-perl	20	hardy universe	1/16	NULL
+2393	90	GLib2 library	libglib2.0-0	20	hardy main	1/16	NULL
+2394	91	GLib2 common files	libglib2.0-data	20	hardy main	1/16	NULL
+2395	92	Color management library	liblcms1	20	hardy main	1/16	NULL
+2396	93	Color management library development	liblcms1-dev	20	hardy main	1/16	NULL
+2397	94	MNG library development	libmng-dev	20	hardy main	1/16	NULL
+2398	95	MNG library	libmng1	20	hardy main	1/16	NULL
+2399	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	20	hardy main	1/16	NULL
+2400	97	Qt development	libqt3-mt-dev	20	hardy main	1/16	NULL
+2401	98	FreeType 1 library	libttf2	20	hardy main	N/16	NULL
+2402	99	X cursor management library	libxcursor1	20	hardy main	1/16	NULL
+2403	100	X cursor management library development	libxcursor-dev	20	hardy main	1/16	NULL
+2404	101	XFT2 FreeType-based font library for X	libxft2	20	hardy main	1/16	NULL
+2405	102	XFT2 FreeType-based font library for X development	libxft-dev	20	hardy main	1/16	NULL
+2406	103	pkg-config	pkg-config	20	hardy main	1/16	NULL
+2407	104	Qt3 development tools	qt3-dev-tools	20	hardy main	1/16	NULL
+2408	105	TTF Bitstream Vera	ttf-bitstream-vera	20	hardy main	N/16	NULL
+2409	106	Update Configuration File (UCF)	ucf	20	hardy main	1/16	NULL
+2410	107	aRts C library	libartsc0	20	hardy main	N/16	NULL
+2411	108	lsscsi	lsscsi	20	hardy universe	1/16	NULL
+2412	110	Qt3 MySQL driver	libqt3-mt-mysql	20	hardy universe	1/16	NULL
+2413	156	MySQL 4.1 server	mysql-server	20	hardy main	1/16	NULL
+2414	163	GNU Standard C++ Library v5	libstdc++5	20	hardy main	1/16	NULL
+2415	164	GNU Standard C++ Library v3 development	libstdc++5-3.3-dev	20	hardy main	1/16	NULL
+2416	165	zlib	zlib1g	20	hardy main	1/16	NULL
+2417	166	SSL shared libraries	libssl0.9.8	20	hardy universe	1/16	NULL
+2418	189	Xine Media Player User Interface	xine-ui	20	hardy universe	1/16	NULL
+2419	207	GNU C++ Compiler	g++	20	hardy main	1/16	NULL
+2420	208	GNU C Compiler	gcc	20	hardy main	1/16	NULL
+2421	216	XMLTV Util	xmltv-util	20	hardy universe	1/16	NULL
+2422	217	OpenOBEX Applications	openobex-apps	20	hardy universe	1/16	NULL
+2423	218	OpenOBEX Library	libopenobex1	20	hardy main	1/16	NULL
+2424	221	BlueZ tools	bluez-utils	20	hardy main	1/16	NULL
+2425	222	X Window System Core	x-window-system-core	20	hardy universe	1/16	NULL
+2426	223	Apache	apache2	20	hardy main	1/16	NULL
+2427	224	Apache PHP module	libapache2-mod-php5	20	hardy universe	1/16	NULL
+2428	225	ethtool	ethtool	20	hardy main	1/16	NULL
+2429	228	screen	screen	20	hardy main	1/16	NULL
+2430	231	PHP  CURL	php5-curl	20	hardy universe	1/16	NULL
+2431	232	PHP MySQL	php5-mysql	20	hardy universe	1/16	NULL
+2432	235	NetCat	netcat	20	hardy main	1/16	NULL
+2433	243	Microsoft TrueType core fonts	msttcorefonts	20	hardy multiverse	1/16	NULL
+2434	244	Make	make	20	hardy main	1/16	NULL
+2435	245	Subversion	subversion	20	hardy main	1/16	NULL
+2436	246	CVS	cvs	20	hardy main	1/16	NULL
+2437	249	MySQL 4.1 client	mysql-client	20	hardy main	1/16	NULL
+2438	250	SSH	ssh	20	hardy main	1/16	NULL
+2439	251	cdrecord	cdrecord	20	hardy main	1/16	NULL
+2440	252	NFS Kernel Server	nfs-kernel-server	20	hardy main	1/16	NULL
+2441	253	Vi IMproved (VIM)	vim	20	hardy main	1/16	NULL
+2442	257	Samba Server	samba	20	hardy main	1/16	NULL
+2443	258	syslinux	syslinux	20	hardy main	1/16	NULL
+2444	259	Advanced TFTP Daemon	atftpd	20	hardy universe	1/16	NULL
+2445	261	DHCP 3 Server	dhcp3-server	20	hardy main	1/16	NULL
+2446	262	BIND 9	bind9	20	hardy main	1/16	NULL
+2447	263	bzip2	bzip2	20	hardy main	1/16	NULL
+2448	264	NTP date	ntpdate	20	hardy main	1/16	NULL
+2449	265	PHP GD	php5-gd	20	hardy universe	1/16	NULL
+2450	273	Discover 1	discover1	20	hardy main	1/16	NULL
+2451	215	etherwake	etherwake	20	hardy universe	1/16	NULL
+2452	275	ALSA Base	alsa-base	20	hardy main	1/16	NULL
+2453	276	less	less	20	hardy main	1/16	NULL
+2454	282	flite	flite	20	hardy universe	1/16	NULL
+2455	288	SDL-gfx	libsdl-gfx1.2-dev	20	hardy universe	1/16	NULL
+2456	292	FTP upload	ftp-upload	20	hardy universe	1/16	NULL
+2457	293	ALSA utilities	alsa-utils	20	hardy main	1/16	NULL
+2458	295	iproute	iproute	20	hardy main	1/16	NULL
+2459	296	Mozilla Firefox	firefox	20	hardy universe	1/16	NULL
+2460	297	socat	socat	20	hardy universe	1/16	NULL
+2461	301	perl	perl	20	hardy main	1/16	NULL
+2462	311	unixODBC	unixodbc	20	hardy main	1/16	NULL
+2463	312	ODBC MySQL Library	libmyodbc	20	hardy universe	1/16	NULL
+2464	314	curl	curl	20	hardy main	1/16	NULL
+2465	317	eject	eject	20	hardy main	1/16	NULL
+2466	320	sudo	sudo	20	hardy main	1/16	NULL
+2467	321	whois (mkpasswd)	whois	20	hardy main	1/16	NULL
+2468	324	NTP server (simple)	ntp	20	hardy main	1/16	NULL
+2469	325	motion	motion	20	hardy universe	1/16	NULL
+2470	332	SDL-gfx Development	libsdl-gfx1.2-dev	20	hardy universe	1/16	NULL
+2471	348	Linphone library	liblinphone2	20	hardy universe	1/16	NULL
+2472	349	Linphone library development	liblinphone1-lmce-dev	20	hardy universe	1/16	NULL
+2473	350	GTK2.0 library	libgtk2.0-0	20	hardy main	1/16	NULL
+2474	351	GTK2.0 library development	libgtk2.0-dev	20	hardy main	1/16	NULL
+2475	352	OSIP library	libosip2-3	20	hardy universe	1/16	NULL
+2476	353	OSIP library development	libosip2-dev	20	hardy universe	1/16	NULL
+2477	354	raw1394 library	libraw1394-8	20	hardy main	1/16	NULL
+2478	355	raw1394 library development	libraw1394-dev	20	hardy main	1/16	NULL
+2479	356	dc1394 library	libdc1394-13	20	hardy main	1/16	NULL
+2480	357	dc1394 library development	libdc1394-13-dev	20	hardy main	1/16	NULL
+2481	360	polipo lightweight http proxy	polipo	20	hardy universe	1/16	NULL
+2482	361	frox lightweight ftp proxy	frox	20	hardy universe	1/16	NULL
+2483	365	ruby1.8 development library	ruby1.8-dev	20	hardy main	1/16	NULL
+2484	366	swig	swig	20	hardy main	1/16	NULL
+2485	367	tcltk-ruby1.8	libtcltk-ruby1.8	20	hardy main	1/16	NULL
+2486	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	20	hardy universe	1/16	NULL
+2487	389	libdigest-md4-perl	libdigest-md4-perl	20	hardy universe	1/16	NULL
+2488	390	ruby1.8 library	ruby1.8	20	hardy main	1/16	NULL
+2489	402	Extended Attribute	attr	20	hardy main	1/16	NULL
+2490	408	abcde	abcde	20	hardy universe	1/16	NULL
+2491	409	cd-discid	cd-discid	20	hardy universe	1/16	NULL
+2492	410	flac	flac	20	hardy main	1/16	NULL
+2493	411	libao2	libao2	20	hardy main	1/16	NULL
+2494	412	libflac6	libflac8	20	hardy main	1/16	NULL
+2495	414	libvorbisenc2	libvorbisenc2	20	hardy main	1/16	NULL
+2496	415	libvorbisfile3	libvorbisfile3	20	hardy main	1/16	NULL
+2497	416	vorbis-tools	vorbis-tools	20	hardy main	1/16	NULL
+2498	417	cdparanoia	cdparanoia	20	hardy main	1/16	NULL
+2499	418	libcdparanoia0	libcdparanoia0	20	hardy main	1/16	NULL
+2500	428	VLC	vlc	20	hardy universe	1/16	NULL
+2501	435	mtx-pluto	mtx-pluto	20	hardy universe	1/16	NULL
+2502	437	libsqlite0	libsqlite0	20	hardy main	1/16	NULL
+2503	438	asterisk-config	asterisk-config	20	hardy universe	1/16	NULL
+2504	440	Xdialog	xdialog	20	hardy universe	1/16	NULL
+2505	441	libgtk1.2-common	libgtk1.2-common	20	hardy main	1/16	NULL
+2506	442	libgtk1.2	libgtk1.2	20	hardy main	1/16	NULL
+2507	443	xloadimage	xloadimage	20	hardy universe	1/16	NULL
+2508	451	imagemagick	imagemagick	20	hardy main	1/16	NULL
+2509	463	udev	udev	20	hardy main	1/16	NULL
+2510	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/16	582
+2511	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/16	582
+2512	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/16	582
+2513	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/16	582
+2514	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/16	582
+2515	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/16	582
+2516	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/16	582
+2517	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/16	582
+2518	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/16	582
+2519	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/16	582
+2520	494	libid3	libid3-3.8.3c2a	20	hardy main	1/16	NULL
+2521	500	libid3tag-dev	libid3tag0-dev	20	hardy main	1/16	NULL
+2522	501	libdvdread	libdvdread3	20	hardy universe	1/16	NULL
+2523	514	ffmpeg	ffmpeg	20	hardy universe	1/16	NULL
+2524	518	Anacron	anacron	20	hardy main	1/16	NULL
+2525	521	libdc1394-examples	libdc1394-examples	20	hardy universe	1/16	NULL
+2526	524	bind9-host	bind9-host	20	hardy main	1/16	NULL
+2527	531	Hal	hal	20	hardy main	1/16	NULL
+2528	532	xcompmgr	xcompmgr	20	hardy universe	1/16	NULL
+2529	541	WxWidgets Library	libwxgtk2.6-0	20	hardy universe	1/16	NULL
+2530	547	Samba Utils	smbfs	20	hardy main	1/16	NULL
+2531	548	IceWM	icewm	20	hardy universe	1/16	NULL
+2532	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/16	1099
+2533	552	libwww-perl	libwww-perl	20	hardy main	1/16	NULL
+2534	560	TTF Kochi Gothic	ttf-kochi-gothic	20	hardy main	1/16	NULL
+2535	565	libdvdnav4	libdvdnav4	20	hardy universe	1/16	NULL
+2536	566	libdvdnav4-dev	libdvdnav-dev	20	hardy universe	1/16	NULL
+2537	570	Mesa DRI Library	libgl1-mesa-dri	20	hardy main	1/16	NULL
+2538	571	bc	bc	20	hardy main	1/16	NULL
+2539	577	ddclient	ddclient	20	hardy universe	1/16	NULL
+2540	591	Samba Client	smbclient	20	hardy main	1/16	NULL
+2541	592	smbclient	smbclient	20	hardy main	1/16	NULL
+2542	594	nbtscan	nbtscan	20	hardy universe	1/16	NULL
+2543	596	libhid-dev	libhid-dev	20	hardy universe	1/16	NULL
+2544	597	libhid0	libhid0	20	hardy universe	1/16	NULL
+2545	600	VDR	vdr	20	hardy universe	1/16	582
+2546	606	arping	arping	20	hardy universe	1/16	NULL
+2547	608	libsoap-lite-perl	libsoap-lite-perl	20	hardy universe	1/16	NULL
+2548	609	libid3-3.8.3-dev	libid3-3.8.3-dev	20	hardy main	1/16	NULL
+2549	534	Automount Daemon	autofs	20	hardy main	1/16	NULL
+2550	111	CDDB library	libcddb2	20	hardy universe	1/16	NULL
+2551	112	CDDB library development	libcddb2-dev	20	hardy universe	1/16	NULL
+2552	519	IVTV utils	ivtv-utils	20	hardy multiverse	1/16	NULL
+2553	115	LAME library	liblame0	20	hardy multiverse	1/16	NULL
+2554	587	libxml-simple-perl	libxml-simple-perl	20	hardy main	1/16	NULL
+2555	537	libxvmc1	libxvmc1	20	hardy main	1/16	NULL
+2556	230	Linphone common files	linphone-common	20	hardy universe	1/16	NULL
+2557	575	Myth Web	mythweb	20	hardy multiverse	1/16	NULL
+2558	236	MythTV backend	mythtv-backend	20	hardy multiverse	1/16	NULL
+2559	267	MythTV database	mythtv-database	20	hardy multiverse	1/16	NULL
+2560	268	MythTV frontend	mythtv-frontend	20	hardy multiverse	1/16	NULL
+2561	113	MythTV library	libmyth-0.20	20	hardy multiverse	1/16	NULL
+2562	114	MythTV library development	libmyth-0.20-dev	20	hardy multiverse	1/16	NULL
+2563	588	perlmagick	perlmagick	20	hardy universe	1/16	NULL
+2564	610	NIS	nis	20	hardy main	1/16	NULL
+2565	611	xfwm4	xfwm4	20	hardy main	1/16	NULL
+2566	612	xfce4-mcs-manager	xfce4-mcs-manager	20	hardy main	1/16	NULL
+2567	614	nbd-server	nbd-server	20	hardy main	1/16	NULL
+2568	615	nbd-client	nbd-client	20	hardy main	1/16	NULL
+2569	616	mdadm	mdadm	20	hardy main	1/16	NULL
+2570	511	lshwd	lshwd	20	replacements_ubuntu main	1/16	NULL
+2571	626	Inetd Internet Daemon	openbsd-inetd	20	hardy universe	1/16	NULL
+2572	629	libhal-dev	libhal-dev	20	hardy main	1/16	NULL
+2573	630	libdbus-glib-1-dev	libdbus-glib-1-dev	20	hardy main	1/16	NULL
+2574	631	libxml2-dev	libxml2-dev	20	hardy main	1/16	NULL
+2575	632	x11proto-xf86vidmode-dev	http://packages.ubuntu.com/	20	hardy main	1/16	NULL
+2576	633	libcdparanoia0-dev	libcdparanoia0-dev	20	hardy main	1/16	NULL
+2577	634	libdvdread-dev	libdvdread-dev	20	hardy universe	1/16	NULL
+2578	635	libcurl3-dev	libcurl3-dev	20	hardy main	1/16	NULL
+2579	623	debootstrap	debootstrap	20	hardy universe	1/16	NULL
+2580	636	MCE Launcher	mce-launcher	20	hardy main	1/16	NULL
+2581	489	nVidia GLX	nvidia-glx-new	20	hardy main	1/16	1050
+2582	637	libclass-dbi-sqlite-perl	libclass-dbi-sqlite-perl	20	hardy universe	1/16	NULL
+2583	291	SlimDevices Slim Server	slimserver	20	hardy main	1/16	6
+2584	638	libxml2	libxml2	20	hardy main	1/16	NULL
+2585	641	id-my-disc	id-my-disc	20	hardy universe	1/16	NULL
+2586	646	wmctrl	wmctrl	20	hardy main	1/16	NULL
+2587	647	Mozilla Mplayer Plugin	mozilla-mplayer	20	hardy multiverse	N/16	NULL
+2588	603	gawk	gawk	20	hardy main	1/16	NULL
+2589	604	beep	beep	20	hardy universe	1/16	NULL
+2590	655	ntfs-3g	ntfs-3g	20	hardy main	1/16	NULL
+2591	593	libconfuse0	libconfuse0	20	hardy universe	1/16	NULL
+2592	659	Sun Java 6	sun-java6-bin	20	hardy main	1/16	NULL
+2593	660	Wine	wine	20	hardy main	1/16	NULL
+2594	662	sox	sox	20	hardy universe	1/16	NULL
+2595	663	xterm	xterm	20	hardy main	1/16	NULL
+2596	345	Macromedia Flash Player plugin for Mozilla	flashplugin-nonfree	20	hardy multiverse	1/16	NULL
+2597	665	libxine1-pluto-ffmpeg	libxine1-pluto-ffmpeg	20	hardy main	1/16	NULL
+2598	666	ALSA Plugins	libasound2-plugins	20	hardy main	1/16	NULL
+2599	667	asterisk-sounds-extra	asterisk-sounds-extra	20	hardy universe	1/16	NULL
+2601	670	LAME	lame	20	hardy multiverse	1/16	NULL
+2602	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/17	582
+2603	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/17	582
+2604	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/17	582
+2605	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/17	582
+2606	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/17	582
+2607	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/17	582
+2608	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/17	582
+2609	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/17	582
+2610	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/17	582
+2611	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/17	582
+2612	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/17	1099
+2613	585	libflickr-api-perl	libflickr-api-perl	20	replacements_ubuntu	1/17	1
+2614	586	libxml-parser-lite-tree-perl	libxml-parser-lite-tree-perl	20	replacements_ubuntu	1/17	1
+2615	511	lshwd	lshwd	20	replacements_ubuntu main	1/17	NULL
+2616	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/17	582
+2617	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/17	582
+2618	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/17	582
+2619	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/17	582
+2620	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/17	582
+2621	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/17	582
+2622	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/17	582
+2623	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/17	582
+2624	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/17	582
+2625	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/17	582
+2626	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/17	1099
+2627	511	lshwd	lshwd	20	replacements_ubuntu main	1/17	NULL
+2628	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/17	582
+2629	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/17	582
+2630	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/17	582
+2631	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/17	582
+2632	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/17	582
+2633	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/17	582
+2634	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/17	582
+2635	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/17	582
+2636	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/17	582
+2637	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/17	582
+2638	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/17	1099
+2639	585	libflickr-api-perl	libflickr-api-perl	20	replacements_ubuntu	1/18	1
+2640	586	libxml-parser-lite-tree-perl	libxml-parser-lite-tree-perl	20	replacements_ubuntu	1/18	1
+2641	511	lshwd	lshwd	20	replacements_ubuntu main	1/17	NULL
+2642	1	BlueZ Linux Bluetooth Runtime	libbluetooth3	20	intrepid main	1/17	NULL
+2643	2	BlueZ Linux Bluetooth Development	libbluetooth-dev	20	intrepid main	1/17	NULL
+2644	3	MySQL client libraries	libmysqlclient15off	20	intrepid universe	1/17	NULL
+2645	5	MySQL 4.1 common	mysql-common	20	intrepid main	1/17	NULL
+2646	6	SSL shared libraries development	libssl-dev	20	intrepid main	1/17	NULL
+2647	7	zlib development	zlib1g-dev	20	intrepid main	1/17	NULL
+2648	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian	20	intrepid main	1/17	NULL
+2649	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	20	intrepid main	1/17	NULL
+2650	10	AAlib	libaa1	20	intrepid main	1/17	NULL
+2651	11	AAlib development	libaa1-dev	20	intrepid main	1/17	NULL
+2652	12	ALSA libraries	libasound2	20	intrepid main	1/17	NULL
+2653	13	ALSA libraries development	libasound2-dev	20	intrepid main	1/17	NULL
+2654	14	nCurses development	libncurses5-dev	20	intrepid main	1/17	NULL
+2655	15	SDL ALSA support	libsdl1.2debian-all	20	intrepid main	1/17	NULL
+2656	16	console SVGA libraries	libsvga1	20	intrepid universe	1/17	NULL
+2657	17	console SVGA libraries development	libsvga1-dev	20	intrepid universe	1/17	NULL
+2658	18	X protocol client library	libx11-6	20	intrepid main	1/17	NULL
+2659	19	X protocol client library development	libx11-dev	20	intrepid main	1/17	NULL
+2660	20	X misc extensions library	libxext6	20	intrepid main	1/17	NULL
+2661	21	X misc extensions library development	libxext-dev	20	intrepid main	1/17	NULL
+2662	22	X input extension library	libxi6	20	intrepid main	1/17	NULL
+2663	23	X input extension library development	libxi-dev	20	intrepid main	1/17	NULL
+2664	24	X video extension library	libxv1	20	intrepid main	1/17	NULL
+2665	25	X video extension library development	libxv-dev	20	intrepid main	1/17	NULL
+2666	26	S-Lang programming library development	libslang1-dev	20	intrepid universe	1/17	NULL
+2667	27	X protocol development	x-dev	20	intrepid main	1/17	NULL
+2668	29	Mesa 3D graphics library	xlibmesa-gl	20	intrepid universe	1/17	NULL
+2669	30	Mesa 3D graphics library development	xlibmesa-gl-dev	20	intrepid main	1/17	NULL
+2670	31	Mesa OpenGL library	libglu1-xorg	20	intrepid universe	1/17	NULL
+2671	32	Mesa OpenGL library development	libglu1-xorg-dev	20	intrepid main	1/17	NULL
+2674	35	FreeType 2 shared libraries	libfreetype6	20	intrepid main	1/17	NULL
+2675	36	FreeType 2 development	libfreetype6-dev	20	intrepid main	1/17	NULL
+2676	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	20	intrepid main	1/17	NULL
+2677	38	SDL TTF development	libsdl-ttf2.0-dev	20	intrepid main	1/17	NULL
+2678	39	JPEG runtime library	libjpeg62	20	intrepid main	1/17	NULL
+2679	40	JPEG runtime library development	libjpeg62-dev	20	intrepid main	1/17	NULL
+2680	41	PNG library	libpng12-0	20	intrepid main	1/17	NULL
+2681	42	PNG library development	libpng12-dev	20	intrepid main	1/17	NULL
+2682	43	SDL image library	libsdl-image1.2	20	intrepid main	1/17	NULL
+2683	44	TIFF library	libtiff4	20	intrepid main	1/17	NULL
+2684	45	TIFF library development	libtiff4-dev	20	intrepid main	1/17	NULL
+2685	46	SDL image library development	libsdl-image1.2-dev	20	intrepid main	1/17	NULL
+2686	47	SDL SGE library	libsdl-sge	20	intrepid universe	1/17	NULL
+2687	48	SDL SGE library development	libsdl-sge-dev	20	intrepid universe	1/17	NULL
+2688	49	Extended Attribute library development	libattr1-dev	20	intrepid main	1/17	NULL
+2689	50	Xine player library	libxine1	20	intrepid main	1/17	NULL
+2690	51	Xine player library development	libxine-pluto-dev	20	intrepid main	1/17	NULL
+2691	52	ICE library	libice6	20	intrepid main	1/17	NULL
+2692	53	ICE library development	libice-dev	20	intrepid main	1/17	NULL
+2693	54	libogg0	libogg0	20	intrepid main	1/17	NULL
+2694	55	X Session Management library	libsm6	20	intrepid main	1/17	NULL
+2695	56	X Session Management library development	libsm-dev	20	intrepid main	1/17	NULL
+2696	57	Speex Speach Codec	libspeex1	20	intrepid main	1/17	NULL
+2697	58	libvorbis0a	libvorbis0a	20	intrepid main	1/17	NULL
+2698	59	X misc utils library	libxmu6	20	intrepid main	1/17	NULL
+2699	60	X misc utils library development	libxmu-dev	20	intrepid main	1/17	NULL
+2700	61	X lightweight misc utils library	libxmuu1	20	intrepid main	1/17	NULL
+2701	62	X lightweight misc utils lib development	libxmuu-dev	20	intrepid main	1/17	NULL
+2702	63	X printing extension library	libxp6	20	intrepid main	1/17	NULL
+2703	64	X printing extension library development	libxp-dev	20	intrepid main	1/17	NULL
+2704	65	X pixmap library	libxpm4	20	intrepid main	1/17	NULL
+2705	66	X pixmap library development	libxpm-dev	20	intrepid main	1/17	NULL
+2706	67	X RR&R library	libxrandr2	20	intrepid main	1/17	NULL
+2707	68	X RR&R library development	libxrandr-dev	20	intrepid main	1/17	NULL
+2708	69	X Rendering client library	libxrender1	20	intrepid main	1/17	NULL
+2709	70	X Rendering client library development	libxrender-dev	20	intrepid main	1/17	NULL
+2710	71	X Toolkit Intrinsics	libxt6	20	intrepid main	1/17	NULL
+2711	72	X Toolkit Intrinsics development	libxt-dev	20	intrepid main	1/17	NULL
+2712	73	X protocol trapping	libxtrap6	20	intrepid main	1/17	NULL
+2713	74	X protocol trapping development	libxtrap-dev	20	intrepid main	1/17	NULL
+2714	75	X event record&test	libxtst6	20	intrepid main	1/17	NULL
+2715	76	X event record&test development	libxtst-dev	20	intrepid main	1/17	NULL
+2716	78	X rendering headers&docs	render-dev	20	intrepid main	1/17	NULL
+2717	80	Qt  GUI Library MT v3	libqt3-mt	20	intrepid main	1/17	NULL
+2718	81	Qt3 headers	libqt3-headers	20	intrepid main	1/17	NULL
+2719	82	Debian Font Manager	defoma	20	intrepid main	1/17	NULL
+2720	83	generic font config library	fontconfig	20	intrepid main	1/17	NULL
+2721	84	Network Audio System libraries	libaudio2	20	intrepid main	1/17	NULL
+2722	85	Network Audio System lib development	libaudio-dev	20	intrepid main	1/17	NULL
+2723	86	XML parsing library	libexpat1	20	intrepid main	1/17	NULL
+2724	87	generic font config shared library	libfontconfig1	20	intrepid main	1/17	NULL
+2725	88	generic font config shared library development	libfontconfig1-dev	20	intrepid main	1/17	NULL
+2726	89	Perl module for FT2	libft-perl	20	intrepid universe	1/17	NULL
+2727	90	GLib2 library	libglib2.0-0	20	intrepid main	1/17	NULL
+2728	91	GLib2 common files	libglib2.0-data	20	intrepid main	1/17	NULL
+2729	92	Color management library	liblcms1	20	intrepid main	1/17	NULL
+2730	93	Color management library development	liblcms1-dev	20	intrepid main	1/17	NULL
+2731	94	MNG library development	libmng-dev	20	intrepid main	1/17	NULL
+2732	95	MNG library	libmng1	20	intrepid main	1/17	NULL
+2733	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	20	intrepid main	1/17	NULL
+2734	97	Qt development	libqt3-mt-dev	20	intrepid main	1/17	NULL
+2735	98	FreeType 1 library	libttf2	20	intrepid main	N/17	NULL
+2736	99	X cursor management library	libxcursor1	20	intrepid main	1/17	NULL
+2737	100	X cursor management library development	libxcursor-dev	20	intrepid main	1/17	NULL
+2738	101	XFT2 FreeType-based font library for X	libxft2	20	intrepid main	1/17	NULL
+2739	102	XFT2 FreeType-based font library for X development	libxft-dev	20	intrepid main	1/17	NULL
+2740	103	pkg-config	pkg-config	20	intrepid main	1/17	NULL
+2741	104	Qt3 development tools	qt3-dev-tools	20	intrepid main	1/17	NULL
+2742	105	TTF Bitstream Vera	ttf-bitstream-vera	20	intrepid main	N/17	NULL
+2743	106	Update Configuration File (UCF)	ucf	20	intrepid main	1/17	NULL
+2744	107	aRts C library	libartsc0	20	intrepid main	N/17	NULL
+2745	108	lsscsi	lsscsi	20	intrepid universe	1/17	NULL
+2746	110	Qt3 MySQL driver	libqt3-mt-mysql	20	intrepid universe	1/17	NULL
+2747	156	MySQL 4.1 server	mysql-server	20	intrepid main	1/17	NULL
+2748	163	GNU Standard C++ Library v5	libstdc++5	20	intrepid main	1/17	NULL
+2749	164	GNU Standard C++ Library v3 development	libstdc++5-3.3-dev	20	intrepid main	1/17	NULL
+2750	165	zlib	zlib1g	20	intrepid main	1/17	NULL
+2751	166	SSL shared libraries	libssl0.9.8	20	intrepid universe	1/17	NULL
+2752	189	Xine Media Player User Interface	xine-ui	20	intrepid universe	1/17	NULL
+2753	207	GNU C++ Compiler	g++	20	intrepid main	1/17	NULL
+2754	208	GNU C Compiler	gcc	20	intrepid main	1/17	NULL
+2755	216	XMLTV Util	xmltv-util	20	intrepid universe	1/17	NULL
+2756	217	OpenOBEX Applications	openobex-apps	20	intrepid universe	1/17	NULL
+2757	218	OpenOBEX Library	libopenobex1	20	intrepid main	1/17	NULL
+2758	221	BlueZ tools	bluez-utils	20	intrepid main	1/17	NULL
+2759	222	X Window System Core	x-window-system-core	20	intrepid universe	1/17	NULL
+2760	223	Apache	apache2	20	intrepid main	1/17	NULL
+2761	224	Apache PHP module	libapache2-mod-php5	20	intrepid universe	1/17	NULL
+2762	225	ethtool	ethtool	20	intrepid main	1/17	NULL
+2763	228	screen	screen	20	intrepid main	1/17	NULL
+2764	231	PHP  CURL	php5-curl	20	intrepid universe	1/17	NULL
+2765	232	PHP MySQL	php5-mysql	20	intrepid universe	1/17	NULL
+2766	235	NetCat	netcat	20	intrepid main	1/17	NULL
+2767	243	Microsoft TrueType core fonts	msttcorefonts	20	intrepid multiverse	1/17	NULL
+2768	244	Make	make	20	intrepid main	1/17	NULL
+2769	245	Subversion	subversion	20	intrepid main	1/17	NULL
+2770	246	CVS	cvs	20	intrepid main	1/17	NULL
+2771	249	MySQL 4.1 client	mysql-client	20	intrepid main	1/17	NULL
+2772	250	SSH	ssh	20	intrepid main	1/17	NULL
+2773	251	cdrecord	cdrecord	20	intrepid main	1/17	NULL
+2774	252	NFS Kernel Server	nfs-kernel-server	20	intrepid main	1/17	NULL
+2775	253	Vi IMproved (VIM)	vim	20	intrepid main	1/17	NULL
+2776	257	Samba Server	samba	20	intrepid main	1/17	NULL
+2777	258	syslinux	syslinux	20	intrepid main	1/17	NULL
+2778	259	Advanced TFTP Daemon	atftpd	20	intrepid universe	1/17	NULL
+2779	261	DHCP 3 Server	dhcp3-server	20	intrepid main	1/17	NULL
+2780	262	BIND 9	bind9	20	intrepid main	1/17	NULL
+2781	263	bzip2	bzip2	20	intrepid main	1/17	NULL
+2782	264	NTP date	ntpdate	20	intrepid main	1/17	NULL
+2783	265	PHP GD	php5-gd	20	intrepid universe	1/17	NULL
+2784	273	Discover 1	discover	20	intrepid main	1/17	NULL
+2785	215	etherwake	etherwake	20	intrepid universe	1/17	NULL
+2786	275	ALSA Base	alsa-base	20	intrepid main	1/17	NULL
+2787	276	less	less	20	intrepid main	1/17	NULL
+2788	282	flite	flite	20	intrepid universe	1/17	NULL
+2789	288	SDL-gfx	libsdl-gfx1.2-dev	20	intrepid universe	1/17	NULL
+2790	292	FTP upload	ftp-upload	20	intrepid universe	1/17	NULL
+2791	293	ALSA utilities	alsa-utils	20	intrepid main	1/17	NULL
+2792	295	iproute	iproute	20	intrepid main	1/17	NULL
+2793	296	Mozilla Firefox	firefox	20	intrepid universe	1/17	NULL
+2794	297	socat	socat	20	intrepid universe	1/17	NULL
+2795	301	perl	perl	20	intrepid main	1/17	NULL
+2796	311	unixODBC	unixodbc	20	intrepid main	1/17	NULL
+2797	312	ODBC MySQL Library	libmyodbc	20	intrepid universe	1/17	NULL
+2798	314	curl	curl	20	intrepid main	1/17	NULL
+2799	317	eject	eject	20	intrepid main	1/17	NULL
+2800	320	sudo	sudo	20	intrepid main	1/17	NULL
+2801	321	whois (mkpasswd)	whois	20	intrepid main	1/17	NULL
+2802	324	NTP server (simple)	ntp	20	intrepid main	1/17	NULL
+2803	325	motion	motion	20	intrepid universe	1/17	NULL
+2804	332	SDL-gfx Development	libsdl-gfx1.2-dev	20	intrepid universe	1/17	NULL
+2805	348	Linphone library	liblinphone2	20	intrepid universe	1/17	NULL
+2806	349	Linphone library development	liblinphone1-lmce-dev	20	intrepid universe	1/17	NULL
+2807	350	GTK2.0 library	libgtk2.0-0	20	intrepid main	1/17	NULL
+2808	351	GTK2.0 library development	libgtk2.0-dev	20	intrepid main	1/17	NULL
+2809	352	OSIP library	libosip2-3	20	intrepid universe	1/17	NULL
+2810	353	OSIP library development	libosip2-dev	20	intrepid universe	1/17	NULL
+2811	354	raw1394 library	libraw1394-8	20	intrepid main	1/17	NULL
+2812	355	raw1394 library development	libraw1394-dev	20	intrepid main	1/17	NULL
+2813	356	dc1394 library	libdc1394-13	20	intrepid main	1/17	NULL
+2814	357	dc1394 library development	libdc1394-13-dev	20	intrepid main	1/17	NULL
+2815	360	polipo lightweight http proxy	polipo	20	intrepid universe	1/17	NULL
+2816	361	frox lightweight ftp proxy	frox	20	intrepid universe	1/17	NULL
+2817	365	ruby1.8 development library	ruby1.8-dev	20	intrepid main	1/17	NULL
+2818	366	swig	swig	20	intrepid main	1/17	NULL
+2819	367	tcltk-ruby1.8	libtcltk-ruby1.8	20	intrepid main	1/17	NULL
+2820	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	20	intrepid universe	1/17	NULL
+2821	389	libdigest-md4-perl	libdigest-md4-perl	20	intrepid universe	1/17	NULL
+2822	390	ruby1.8 library	ruby1.8	20	intrepid main	1/17	NULL
+2823	402	Extended Attribute	attr	20	intrepid main	1/17	NULL
+2824	408	abcde	abcde	20	intrepid universe	1/17	NULL
+2825	409	cd-discid	cd-discid	20	intrepid universe	1/17	NULL
+2826	410	flac	flac	20	intrepid main	1/17	NULL
+2827	411	libao2	libao2	20	intrepid main	1/17	NULL
+2828	412	libflac6	libflac8	20	intrepid main	1/17	NULL
+2829	414	libvorbisenc2	libvorbisenc2	20	intrepid main	1/17	NULL
+2830	415	libvorbisfile3	libvorbisfile3	20	intrepid main	1/17	NULL
+2831	416	vorbis-tools	vorbis-tools	20	intrepid main	1/17	NULL
+2832	417	cdparanoia	cdparanoia	20	intrepid main	1/17	NULL
+2833	418	libcdparanoia0	libcdparanoia0	20	intrepid main	1/17	NULL
+2834	428	VLC	vlc	20	intrepid universe	1/17	NULL
+2835	435	mtx-pluto	mtx-pluto	20	intrepid universe	1/17	NULL
+2836	437	libsqlite0	libsqlite0	20	intrepid main	1/17	NULL
+2837	438	asterisk-config	asterisk-config	20	intrepid universe	1/17	NULL
+2838	440	Xdialog	xdialog	20	intrepid universe	1/17	NULL
+2839	441	libgtk1.2-common	libgtk1.2-common	20	intrepid main	1/17	NULL
+2840	442	libgtk1.2	libgtk1.2	20	intrepid main	1/17	NULL
+2841	443	xloadimage	xloadimage	20	intrepid universe	1/17	NULL
+2842	451	imagemagick	imagemagick	20	intrepid main	1/17	NULL
+2843	463	udev	udev	20	intrepid main	1/17	NULL
+2844	474	** DISABLED ** vdrdevel-xpmlogos	vdrdevel-xpmlogos	20	replacements_ubuntu main	1/17	582
+2845	475	** DISABLED ** vdrdevel-plugin-skinelchi	vdrdevel-plugin-skinelchi	20	replacements_ubuntu main	1/17	582
+2846	476	** DISABLED ** vdrdevel-channellogos	vdrdevel-channellogos	20	replacements_ubuntu main	1/17	582
+2847	477	** DISABLED ** vdrdevel-addon-noad	vdrdevel-addon-noad	20	replacements_ubuntu main	1/17	582
+2848	484	** DISABLED ** vdrdevel-plugin-tvonscreen	vdrdevel-plugin-tvonscreen	20	replacements_ubuntu main	1/17	582
+2849	483	** DISABLED ** vdrdevel-plugin-text2skin	vdrdevel-plugin-text2skin	20	replacements_ubuntu main	1/17	582
+2850	480	** DISABLED ** vdrdevel-plugin-osdteletext	vdrdevel-plugin-osdteletext	20	replacements_ubuntu main	1/17	582
+2851	478	** DISABLED ** vdrdevel-dev	vdrdevel-dev	20	replacements_ubuntu main	1/17	582
+2852	479	** DISABLED ** vdrdevel	vdrdevel	20	replacements_ubuntu main	1/17	582
+2853	485	** DISABLED ** vdrdevel-plugin-xine	vdrdevel-plugin-xine	20	replacements_ubuntu main	1/17	582
+2854	494	libid3	libid3-3.8.3c2a	20	intrepid main	1/17	NULL
+2855	500	libid3tag-dev	libid3tag0-dev	20	intrepid main	1/17	NULL
+2856	501	libdvdread	libdvdread3	20	intrepid universe	1/17	NULL
+2857	514	ffmpeg	ffmpeg	20	intrepid universe	1/17	NULL
+2858	518	Anacron	anacron	20	intrepid main	1/17	NULL
+2859	521	libdc1394-examples	libdc1394-examples	20	intrepid universe	1/17	NULL
+2860	524	bind9-host	bind9-host	20	intrepid main	1/17	NULL
+2861	531	Hal	hal	20	intrepid main	1/17	NULL
+2862	532	xcompmgr	xcompmgr	20	intrepid universe	1/17	NULL
+2863	541	WxWidgets Library	libwxgtk2.6-0	20	intrepid universe	1/17	NULL
+2864	547	Samba Utils	smbfs	20	intrepid main	1/17	NULL
+2865	548	IceWM	icewm	20	intrepid universe	1/17	NULL
+2866	551	VIA Unichrome proprietary drivers	xserver-xorg-video-viaprop	20	replacements_ubuntu main	1/17	1099
+2867	552	libwww-perl	libwww-perl	20	intrepid main	1/17	NULL
+2868	560	TTF Kochi Gothic	ttf-kochi-gothic	20	intrepid main	1/17	NULL
+2869	565	libdvdnav4	libdvdnav4	20	intrepid universe	1/17	NULL
+2870	566	libdvdnav4-dev	libdvdnav-dev	20	intrepid universe	1/17	NULL
+2871	570	Mesa DRI Library	libgl1-mesa-dri	20	intrepid main	1/17	NULL
+2872	571	bc	bc	20	intrepid main	1/17	NULL
+2873	577	ddclient	ddclient	20	intrepid universe	1/17	NULL
+2874	591	Samba Client	smbclient	20	intrepid main	1/17	NULL
+2875	592	smbclient	smbclient	20	intrepid main	1/17	NULL
+2876	594	nbtscan	nbtscan	20	intrepid universe	1/17	NULL
+2877	596	libhid-dev	libhid-dev	20	intrepid universe	1/17	NULL
+2878	597	libhid0	libhid0	20	intrepid universe	1/17	NULL
+2879	600	VDR	vdr	20	intrepid universe	1/17	582
+2880	606	arping	arping	20	intrepid universe	1/17	NULL
+2881	608	libsoap-lite-perl	libsoap-lite-perl	20	intrepid universe	1/17	NULL
+2882	609	libid3-3.8.3-dev	libid3-3.8.3-dev	20	intrepid main	1/17	NULL
+2883	534	Automount Daemon	autofs	20	intrepid main	1/17	NULL
+2884	111	CDDB library	libcddb2	20	intrepid universe	1/17	NULL
+2885	112	CDDB library development	libcddb2-dev	20	intrepid universe	1/17	NULL
+2886	519	IVTV utils	ivtv-utils	20	intrepid multiverse	1/17	NULL
+2887	115	LAME library	libmp3lame0	20	intrepid multiverse	1/17	NULL
+2888	587	libxml-simple-perl	libxml-simple-perl	20	intrepid main	1/17	NULL
+2889	537	libxvmc1	libxvmc1	20	intrepid main	1/17	NULL
+2890	230	Linphone common files	linphone-common	20	intrepid universe	1/17	NULL
+2891	575	Myth Web	mythweb	20	intrepid multiverse	1/17	NULL
+2892	236	MythTV backend	mythtv-backend	20	intrepid multiverse	1/17	NULL
+2893	267	MythTV database	mythtv-database	20	intrepid multiverse	1/17	NULL
+2894	268	MythTV frontend	mythtv-frontend	20	intrepid multiverse	1/17	NULL
+2895	113	MythTV library	libmyth-0.23-0	20	intrepid multiverse	1/17	NULL
+2896	114	MythTV library development	libmyth-dev	20	intrepid multiverse	1/17	NULL
+2897	588	perlmagick	perlmagick	20	intrepid universe	1/17	NULL
+2898	610	NIS	nis	20	intrepid main	1/17	NULL
+2899	611	xfwm4	xfwm4	20	intrepid main	1/17	NULL
+2900	612	xfce4-mcs-manager	xfce4-mcs-manager	20	intrepid main	1/17	NULL
+2901	614	nbd-server	nbd-server	20	intrepid main	1/17	NULL
+2902	615	nbd-client	nbd-client	20	intrepid main	1/17	NULL
+2903	616	mdadm	mdadm	20	intrepid main	1/17	NULL
+2904	511	lshwd	lshwd	20	replacements_ubuntu main	1/17	NULL
+2905	626	Inetd Internet Daemon	openbsd-inetd	20	intrepid universe	1/17	NULL
+2906	629	libhal-dev	libhal-dev	20	intrepid main	1/17	NULL
+2907	630	libdbus-glib-1-dev	libdbus-glib-1-dev	20	intrepid main	1/17	NULL
+2908	631	libxml2-dev	libxml2-dev	20	intrepid main	1/17	NULL
+2909	632	x11proto-xf86vidmode-dev	http://packages.ubuntu.com/	20	intrepid main	1/17	NULL
+2910	633	libcdparanoia0-dev	libcdparanoia0-dev	20	intrepid main	1/17	NULL
+2911	634	libdvdread-dev	libdvdread-dev	20	intrepid universe	1/17	NULL
+2912	635	libcurl3-dev	libcurl3-dev	20	intrepid main	1/17	NULL
+2913	623	debootstrap	debootstrap	20	intrepid universe	1/17	NULL
+2914	636	MCE Launcher	mce-launcher	20	intrepid main	1/17	NULL
+2915	489	nVidia GLX	nvidia-glx	20	intrepid main	1/17	1050
+2916	637	libclass-dbi-sqlite-perl	libclass-dbi-sqlite-perl	20	intrepid universe	1/17	NULL
+2917	291	SlimDevices Slim Server	squeezeboxserver	20	intrepid main	1/17	6
+2918	638	libxml2	libxml2	20	intrepid main	1/17	NULL
+2919	641	id-my-disc	id-my-disc	20	intrepid universe	1/17	NULL
+2920	646	wmctrl	wmctrl	20	intrepid main	1/17	NULL
+2921	647	Mozilla Mplayer Plugin	mozilla-mplayer	20	intrepid multiverse	N/17	NULL
+2922	603	gawk	gawk	20	intrepid main	1/17	NULL
+2923	604	beep	beep	20	intrepid universe	1/17	NULL
+2924	655	ntfs-3g	ntfs-3g	20	intrepid main	1/17	NULL
+2925	593	libconfuse0	libconfuse0	20	intrepid universe	1/17	NULL
+2926	659	Sun Java 6	sun-java6-bin	20	intrepid main	1/17	NULL
+2927	660	Wine	wine	20	intrepid main	1/17	NULL
+2928	662	sox	sox	20	intrepid universe	1/17	NULL
+2929	663	xterm	xterm	20	intrepid main	1/17	NULL
+2930	345	Macromedia Flash Player plugin for Mozilla	flashplugin-nonfree	20	intrepid multiverse	1/17	NULL
+2931	665	libxine1-pluto-ffmpeg	libxine1-ffmpeg	20	intrepid main	1/17	NULL
+2932	666	ALSA Plugins	libasound2-plugins	20	intrepid main	1/17	NULL
+2933	667	asterisk-sounds-extra	asterisk-sounds-extra	20	intrepid universe	1/17	NULL
+2934	670	LAME	lame	20	intrepid multiverse	1/17	NULL
+2935	671	LinuxMCE Game Plugin Source	lmce-src-game-plugin	21	20dev_ubuntu main	1/17,1/18	1
+2936	672	LinuxMCE Game Plugin	lmce-game-plugin	21	20dev_ubuntu main	1/17,1/18	1
+2937	673	LinuxMCE Game Player Source	lmce-src-game-player	21	20dev_ubuntu main	N/17,N/18	1
+2938	674	LinuxMCE Game Player	lmce-game-player	21	20dev_ubuntu main	1/17,1/18	1
+2939	675	LinuxMCE lmce_game Library Source	lmce-src-lmce-game	21	20dev_ubuntu main	1/17,1/18	1
+2940	676	LinuxMCE lmce_game Library	lmce-game-db	21	20dev_ubuntu main	N/17,N/18	1
+2941	677	LinuxMCE WindowUtils Library Source	lmce-src-libwindowutils	21	20dev_ubuntu main	1/17,1/18	1
+2942	678	LinuxMCE WindowUtils Library	lmce-windowutils	21		1/17,1/18	1
+2943	677	LinuxMCE WindowUtils Library Source	WindowUtils	8	pluto/trunk	N/17,N/18	1
+2945	679	LinuxMCE Game Database	lmce-game-database	21	20dev_ubuntu main	1/17,1/18	1
+2946	680	LinuxMCE MAME Metadata	lmce-mame-metadata	21	20dev_ubuntu main	1/N	1
+2947	681	LinuxMCE MAME Snaps	lmce-mame-snaps	21	20dev_ubuntu main	N/N	1
+2949	683	MAME	lmce-sdlmame	21	20dev_ubuntu main	1/17,1/18	1
+2953	673	LinuxMCE Game Player Source	Game_Player	8	pluto/trunk	N/17,N/18	1
+2954	675	LinuxMCE lmce_game Library Source	lmce_game	8	pluto/trunk	1/17,1/18	1
+2955	682	MAME Source	sdlmame	8	pluto/main	1/N	1
+2957	671	LinuxMCE Game Plugin Source	Game_PlugIn	8	pluto/trunk	1/17,1/18	1
+2958	684	LinuxMCE EnOcean_TCM120 Source	EnOcean_TCM120	8	pluto/trunk	N/17,N/18	1
+2959	685	LinuxMCE EnOcean_TCM120	lmce-enocean-tcm120	21	20dev_ubuntu main	1/17,1/18	1
+2960	684	LinuxMCE EnOcean_TCM120 Source	lmce-src-enocean-tcm120	21	20dev_ubuntu main	N/17,N/18	1
+2961	686	LinuxMCE DataLogger Plugin Source	lmce-src-datalogger-plugin	21	20dev_ubuntu main	1/17,1/18	1
+2962	686	LinuxMCE DataLogger Plugin Source	DataLogger_Plugin	8	pluto/trunk	1/17,1/18	1
+2963	687	LinuxMCE DataLogger Plugin	lmce-datalogger-plugin	21	20dev_ubuntu main	1/17,1/18	1
+2964	688	LinuxMCE lmce_datalog Library Source	lmce-src-lmce-datalog	21	20dev_ubuntu main	N/17,N/18	1
+2965	688	LinuxMCE lmce_datalog Library Source	lmce_datalog	8	pluto/trunk	N/17,N/18	1
+2966	689	LinuxMCE lmce_datalog Library	lmce-datalog-db	21	20dev_ubuntu main	N/17,N/18	1
+2967	690	LinuxMCE Generic PC Workstation	lmce-generic-pc-workstation	21	20dev_ubuntu main	1/17,1/18	1
+2968	691	LinuxMCE Generic PC Workstation Source	lmce-src-generic-pc-workstation	21	20dev_ubuntu main	1/17,1/18	1
+2969	691	LinuxMCE Generic PC Workstation Source	Generic_PC_Workstation	8	pluto/trunk	1/17,1/18	1
+2970	692	festival-2	festival	20	gutsy universe	N/15	NULL
+2971	692	festival-2	festival	20	hardy universe	N/16	NULL
+2972	692	festival-2	festival	20	intrepid universe	N/17	NULL
+2973	692	festival-2	festival	1	sarge	N/1	NULL
+2974	692	festival-2	festival	20	edgy universe	N/14	NULL
+2975	693	festival-voices	festvox-suopuhe-common	20	intrepid universe	N/17	NULL
+2976	693	festival-voices	festvox-kdlpc16k	20	intrepid universe	N/17	NULL
+2977	693	festival-voices	festvox-kallpc16k	20	intrepid universe	N/17	NULL
+2978	693	festival-voices	festvox-rablpc16k	20	intrepid universe	N/17	NULL
+2979	693	festival-voices	festvox-ellpc11k	20	intrepid universe	N/17	NULL
+2980	693	festival-voices	festvox-czech-ph	20	intrepid universe	N/17	NULL
+2981	693	festival-voices	festvox-suopuhe-lj	20	intrepid universe	N/17	NULL
+2982	693	festival-voices	 festvox-suopuhe-mv	20	intrepid universe	N/17	NULL
+2983	693	festival-voices	festvox-don	20	intrepid universe	N/17	NULL
+2984	693	festival-voices	festvox-hi-nsk	20	intrepid universe	N/17	NULL
+2985	693	festival-voices	festvox-mr-nsk	20	intrepid universe	N/17	NULL
+2986	693	festival-voices	festvox-te-nsk	20	intrepid universe	N/17	NULL
+2987	693	festival-voices	festvox-italp16k	20	intrepid universe	N/17	NULL
+2988	693	festival-voices	festvox-itapc16k	20	intrepid universe	N/17	NULL
+2989	693	festival-voices	festival-te	20	intrepid universe	N/17	NULL
+2990	693	festival-voices	festival-czech	20	intrepid universe	N/17	NULL
+2991	693	festival-voices	festival-mr	20	intrepid universe	N/17	NULL
+2992	693	festival-voices	festival-hi	20	intrepid universe	N/17	NULL
+2993	693	festival-voices	festlex-ifd	20	intrepid universe	N/17	NULL
+2994	694	**DISABLED** UPnP Server	mediatomb	20	intrepid main	1/17	NULL
+2995	662	sox	 libsox-fmt-all  	20	intrepid universe	1/17	NULL
+2996	695	Phoenix Solo USB Microphone Configuration	lmce-phoenix-solo-usb	21	20dev_ubuntu main	1/17,1/18	1
+2997	696	LinuxMCE Screen Capture Camera	lmce-screen-capture-camera	21	20dev_ubuntu main	1/17,1/18	1
+2998	697	LinuxMCE Screen Capture Camera Source	lmce-src-screen-capture-camera	21	20dev_ubuntu main	1/17,N/18	1
+2999	697	LinuxMCE Screen Capture Camera Source	Screen_Capture_Camera	8	pluto/trunk	1/17,N/18	1
+3000	33	X client data	xlibs-data	20	intrepid universe	1/17	NULL
+3001	698	(DISABLED) UPnP Server Configuration	upnp-server-configuration	21	main	1/N	1
+3002	699	VDR Plugin Streamdev Server	vdr-plugin-streamdev-server	20	intrepid universe	1/17	582
+3003	700	VDR Plugin Streamdev Client	vdr-plugin-streamdev-client	20	intrepid universe	1/17	582
+3004	701	MediaTomb UPNP Server	mediatomb	20	replacements_debian main	1/17,1/18	NULL
+3005	702	LinuxMCE MediaTomb Support	lmce-mediatomb	21	20dev_ubuntu main	1/17,1/18	1
+3006	704	LinuxMCE Shoutcast Radio Plugin	lmce-shoutcast-radio-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3007	703	LinuxMCE Shoutcast Radio Plugin Source	Shoutcast_Radio_Plugin	8	pluto/trunk	N/17,N/18	1
+3008	703	LinuxMCE Shoutcast Radio Plugin Source	Shoutcast-src-radio-plugin	21	20dev_ubuntu main	N/17,N/18	1
+3009	705	WiiMote Input Driver	wminput	20	intrepid main	1/17	NULL
+3010	706	LinuxMCE WiiMote Support	lmce_wiimote	8	pluto/trunk	1/17	1
+3011	706	LinuxMCE WiiMote Support	lmce-wiimote-support	21	20dev_ubuntu main	1/17	1
+3012	707	LinuxMCE Activate Orbiter Plasmoid Source	lmce-src-activate-orbiter-plasmoid	21	20dev_ubuntu main	1/17	1
+3013	707	LinuxMCE Activate Orbiter Plasmoid Source	ActivateOrbiter	8	pluto/trunk	1/17	1
+3014	708	LinuxMCE Activate Orbiter Plasmoid	lmce-activate-orbiter-plasmoid	21	20dev_ubuntu main	1/17	NULL
+3015	709	IRTrans Ethernet Source	pluto-src-irtrans-ethernet	21	20dev_ubuntu main	N/17,N/18	1
+3016	710	IRTrans Ethernet	pluto-irtrans-ethernet	21	20dev_ubuntu main	1/17,1/18	1
+3017	709	IRTrans Ethernet Source	pluto_irtrans_ethernet	8	pluto/trunk	N/17,N/18	1
+3018	711	Chromoflex LED Stripe Source	pluto-src-chromoflex	21	20dev_ubuntu main	N/17,N/18	1
+3019	711	Chromoflex LED Stripe Source	pluto_chromoflex	8	pluto/trunk	N/17,N/18	1
+3020	712	Chromoflex LED Stripe	pluto-chromoflex	21	20dev_ubuntu main	1/17,1/18	1
+3021	713	LinuxMCE VistaICM2 Support Source	lmce-src-vistaicm2	21	20dev_ubuntu main	1/17,N/18	1
+3022	713	LinuxMCE VistaICM2 Support Source	VistaICM2	8	pluto/trunk	1/17,N/18	1
+3023	714	LinuxMCE VistaICM2 Support	lmce-vistaicm2	21	20dev_ubuntu main	1/17,1/18	1
+3024	715	Stella Atari 2600 Emulator	stella	20	intrepid multiverse	1/17	NULL
+3025	716	MESS Source	lmce-src-sdlmess	21	20dev_ubuntu main	1/17,1/18	1
+3026	716	MESS Source	sdlmess	8	pluto/main	1/17,1/18	1
+3027	717	MESS	lmce-sdlmess	21	20dev_ubuntu main	1/17,1/18	1
+3028	718	LinuxMCE Skins Titanium	lmce-skins-titanium	21	20dev_ubuntu main	1/17,1/18	1
+3029	719	LinuxMCE Skins Slate	lmce-skins-slate	21	20dev_ubuntu main	1/17,1/18	1
+3030	720	OSD Support	gnome-osd	20	intrepid universe	1/17	NULL
+3031	721	LinuxMCE DPMS Monitor Source	lmce-src-dpms-monitor	21	20dev_ubuntu main	1/17,N/18	1
+3032	721	LinuxMCE DPMS Monitor Source	DPMS_Monitor	8	pluto/trunk	1/17,N/18	1
+3033	722	LinuxMCE DPMS Monitor	lmce-dpms-monitor	21	20dev_ubuntu main	1/17,1/18	1
+3034	723	obexftp	obexftp	20	intrepid universe	1/17	NULL
+3035	724	Perl 5 Compatible Regular Expression Library - C++ runtime files	libpcrecpp0	20	intrepid universe	1/17	NULL
+3036	725	Update Traversal	lmce-update-traversal	21	main	1/N	1
+3037	658	MPlayer	mplayer	20	main	N/17,N/18	NULL
+3038	726	Pluto MythTV Scripts	lmce-mythtv-scripts	21	20dev_ubuntu main	N/17,1/18	1
+3039	727	LinuxMCE Skins UIta	lmce-skins-uita	21	20dev_ubuntu main	1/17,1/18	1
+3040	728	Pluto HVR-1600	pluto-hvr-1600	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+3041	728	Pluto HVR-1600	pluto-hvr-1600	2	20dev_debian main	N/1	1
+3042	729	libavcodec-unstripped-51	libavcodec-unstripped-51	20	intrepid multiverse	1/17	NULL
+3044	731	Pluto CM15A Source	pluto-src-cm15a	2	20dev_debian main	N/1	1
+3045	731	Pluto CM15A Source	CM15A	8	pluto/trunk	N/N	1
+3049	731	Pluto CM15A Source	pluto-src-cm15a	21	20dev_ubuntu main	1/17,1/18	1
+3050	730	Pluto CM15A	pluto-cm15a	2	20dev_debian main	N/1	1
+3053	730	Pluto CM15A	pluto-cm15a	21	20dev_ubuntu main	1/17,1/18	1
+3054	732	v4l2 Modules (the driver package)	v4l2-modules	20	intrepid universe	1/17	NULL
+3055	733	v4l2 Firmware package	v4l2-firmware	20	intrepid universe	1/17	NULL
+3056	734	EXIF/IPTC metadata manipulation library	libexiv2-4	20	intrepid universe	1/17	NULL
+3057	735	EXIF/IPTC metadata manipulation library development	libexiv2-dev	20	intrepid universe	1/17	NULL
+3058	736	VDR Plugin Xineliboutput	vdr-plugin-xineliboutput	20	intrepid universe	1/17	582
+3059	737	VDR xineliboutput-sxfe	xineliboutput-sxfe	20	intrepid universe	1/17	582
+3060	738	VDR Plugin Control	vdr-plugin-control	21	20dev_ubuntu main	N/17,N/18	582
+3061	739	VDR Plugin Remotetimers	vdr-plugin-remotetimers	20	intrepid universe	1/17	582
+3062	740	VDR Plugin VOMPServer	vdr-plugin-vompserver	20	intrepid universe	1/N	582
+3063	741	Hulu Desktop	huludesktop	21	20dev_ubuntu main	1/17,1/18	1132
+3064	742	LinuxMCE Hulu PlugIn Source	Hulu_PlugIn	8	pluto/trunk	1/17,1/18	1
+3065	742	LinuxMCE Hulu PlugIn Source	lmce-src-hulu-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3066	743	LinuxMCE Hulu PlugIn	lmce-hulu-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3067	744	LinuxMCE Hulu Player Source	Hulu_Player	8	pluto/trunk	1/N	1
+3068	744	LinuxMCE Hulu Player Source	lmce-src-hulu-player	21	20dev_ubuntu main	1/N	1
+3069	745	LinuxMCE Hulu Player	lmce-hulu-player	21	20dev_ubuntu main	1/N	1
+3070	746	Insteon PLM Source	lmce-source-insteon	8	pluto/trunk	N/N	1
+3071	747	Insteon PLM	lmce-insteon	21	20dev_ubuntu main	N/14,N/15,1/16,1/17,1/18	1
+3072	748	LinuxMCE HAI Omni RS232 Panel Support Source	lmce-src-hai-omni-series-rs232	21	29dev_ubuntu main	1/17,1/18	1
+3073	748	LinuxMCE HAI Omni RS232 Panel Support Source	HAI_Omni_Series_RS232	8	pluto/trunk	1/17,1/18	1
+3074	749	LinuxMCE HAI Omni RS232 Panel Support	lmce-hai-omni-rs232	21	20dev_ubuntu main	1/17,1/18	1
+3075	750	HAI Control Program Source	hai-src	21	20dev_ubuntu main	1/N	1
+3076	750	HAI Control Program Source	hai	8	pluto/trunk	1/N	1
+3077	751	HAI Control Program	hai	21	20dev_ubuntu main	1/17,1/18	1
+3078	752	PHP Pear Image Graph	php-image-graph	20	intrepid universe	1/17	NULL
+3079	753	LinuxMCE DataLogger Database	lmce-datalog-database	21	20dev_ubuntu main	1/17,N/18	1
+3080	754	LinuxMCE Picture Viewer Source	lmce-src-picture-viewer	21	20dev_ubuntu main	1/N	1
+3081	754	LinuxMCE Picture Viewer Source	Picture_Viewer	8		1/N	1
+3082	755	LinuxMCE Picture Viewer	lmce-picture-viewer	21	20dev_ubuntu main	1/N	1
+3083	756	LinuxMCE Picture Plugin Source	lmce-src-picture-plugin	21	20dev_ubuntu main	1/N	1
+3084	756	LinuxMCE Picture Plugin Source	Picture_Plugin	8	pluto/trunk	1/N	1
+3085	757	LinuxMCE Picture Plugin	lmce-picture-plugin	21	20dev_ubuntu main	1/N	1
+3086	758	LinuxMCE Pandora Plugin Source	lmce-src-pandora-plugin	21	20dev_ubuntu main	1/17,N/18	1
+3087	759	LinuxMCE Pandora Plugin	lmce-pandora-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3088	758	LinuxMCE Pandora Plugin Source	pandora-plugin	8	pluto/trunk	1/17,N/18	1
+3089	760	MJProxy Source	mjproxy-src	21	20dev_ubuntu main	1/N	1
+3090	760	MJProxy Source	mjproxy	8	pluto/trunk	1/N	1
+3091	761	MjProxy	mjproxy	21	20dev_ubuntu main	1/17,1/18	1
+3092	762	LinuxMCE Squeezeslave	lmce-squeezeslave	21	20dev_ubuntu main	1/17,1/18	1
+3093	763	squeezeslave	squeezeslave	21	20dev_ubuntu main	1/17,1/18	NULL
+3094	764	UPnP Internet Gateway Device	linux-igd	20	intrepid universe	1/17	NULL
+3095	765	LinuxMCE UPnP Internet Gateway Device Support	lmce-linux-igd	21	20dev_ubuntu main	1/17,1/18	1
+3096	766	PHP IMAGE GRAPH	php-image-graph	20	intrepid universe	1/17	NULL
+3097	10	AAlib	libaa1	20	lucid main	1/18	NULL
+3098	11	AAlib development	libaa1-dev	20	lucid main	1/18	NULL
+3099	408	abcde	abcde	20	lucid universe	1/18	NULL
+3101	275	ALSA Base	alsa-base	20	lucid main	1/18	NULL
+3102	12	ALSA libraries	libasound2	20	lucid main	1/18	NULL
+3103	13	ALSA libraries development	libasound2-dev	20	lucid main	1/18	NULL
+3104	666	ALSA Plugins	libasound2-plugins	20	lucid main	1/18	NULL
+3105	293	ALSA utilities	alsa-utils	20	lucid main	1/18	NULL
+3106	518	Anacron	anacron	20	lucid main	1/18	NULL
+3107	223	Apache	apache2	20	lucid main	1/18	NULL
+3108	224	Apache PHP module	libapache2-mod-php5	20	lucid universe	1/18	NULL
+3109	606	arping	arping	20	lucid universe	1/18	NULL
+3111	438	asterisk-config	asterisk-config	20	lucid universe	1/18	NULL
+3112	667	asterisk-sounds-extra	asterisk-sounds-extra	20	lucid universe	1/18	NULL
+3113	534	Automount Daemon	autofs	20	lucid main	1/18	NULL
+3114	571	bc	bc	20	lucid main	1/18	NULL
+3115	604	beep	beep	20	lucid universe	1/18	NULL
+3116	262	BIND 9	bind9	20	lucid main	1/18	NULL
+3117	524	bind9-host	bind9-host	20	lucid main	1/18	NULL
+3118	2	BlueZ Linux Bluetooth Development	libbluetooth-dev	20	lucid main	1/18	NULL
+3119	1	BlueZ Linux Bluetooth Runtime	libbluetooth3	20	lucid main	1/18	NULL
+3120	221	BlueZ tools	bluez-utils	20	lucid main	1/18	NULL
+3121	263	bzip2	bzip2	20	lucid main	1/18	NULL
+3122	409	cd-discid	cd-discid	20	lucid universe	1/18	NULL
+3123	111	CDDB library	libcddb2	20	lucid universe	1/18	NULL
+3124	112	CDDB library development	libcddb2-dev	20	lucid universe	1/18	NULL
+3125	417	cdparanoia	cdparanoia	20	lucid main	1/18	NULL
+3126	251	cdrecord	cdrecord	20	lucid main	1/18	NULL
+3127	92	Color management library	liblcms1	20	lucid main	1/18	NULL
+3128	93	Color management library development	liblcms1-dev	20	lucid main	1/18	NULL
+3129	16	console SVGA libraries	libsvga1	20	lucid universe	1/18	NULL
+3130	17	console SVGA libraries development	libsvga1-dev	20	lucid universe	1/18	NULL
+3131	314	curl	curl	20	lucid main	1/18	NULL
+3132	246	CVS	cvs	20	lucid main	1/18	NULL
+3133	356	dc1394 library	libdc1394-13	20	lucid main	1/18	NULL
+3134	357	dc1394 library development	libdc1394-13-dev	20	lucid main	1/18	NULL
+3135	577	ddclient	ddclient	20	lucid universe	1/18	NULL
+3136	82	Debian Font Manager	defoma	20	lucid main	1/18	NULL
+3137	623	debootstrap	debootstrap	20	lucid universe	1/18	NULL
+3138	261	DHCP 3 Server	dhcp3-server	20	lucid main	1/18	NULL
+3139	273	Discover 1	discover	20	lucid main	1/18	NULL
+3140	439	djmount (upnp client)	djmount	20	replacements_debian main	1/18	NULL
+3141	317	eject	eject	20	lucid main	1/18	NULL
+3142	215	etherwake	etherwake	20	lucid universe	1/18	NULL
+3143	225	ethtool	ethtool	20	lucid main	1/18	NULL
+3144	734	EXIF/IPTC metadata manipulation library	libexiv2-6	20	lucid universe	1/18	NULL
+3145	735	EXIF/IPTC metadata manipulation library development	libexiv2-dev	20	lucid universe	1/18	NULL
+3146	402	Extended Attribute	attr	20	lucid main	1/18	NULL
+3147	49	Extended Attribute library development	libattr1-dev	20	lucid main	1/18	NULL
+3148	692	festival-2	festival	20	lucid universe	1/18	NULL
+3149	514	ffmpeg	ffmpeg	20	lucid universe	1/18	NULL
+3150	410	flac	flac	20	lucid main	1/18	NULL
+3151	282	flite	flite	20	lucid universe	1/18	NULL
+3153	36	FreeType 2 development	libfreetype6-dev	20	lucid main	1/18	NULL
+3154	35	FreeType 2 shared libraries	libfreetype6	20	lucid main	1/18	NULL
+3155	361	frox lightweight ftp proxy	frox	20	lucid universe	1/18	NULL
+3156	292	FTP upload	ftp-upload	20	lucid universe	1/18	NULL
+3157	603	gawk	gawk	20	lucid main	1/18	NULL
+3158	83	generic font config library	fontconfig	20	lucid main	1/18	NULL
+3159	87	generic font config shared library	libfontconfig1	20	lucid main	1/N	NULL
+3160	88	generic font config shared library development	libfontconfig1-dev	20	lucid main	1/18	NULL
+3161	91	GLib2 common files	libglib2.0-data	20	lucid main	1/18	NULL
+3162	90	GLib2 library	libglib2.0-0	20	lucid main	1/18	NULL
+3163	208	GNU C Compiler	gcc	20	lucid main	1/18	NULL
+3164	207	GNU C++ Compiler	g++	20	lucid main	1/18	NULL
+3165	350	GTK2.0 library	libgtk2.0-0	20	lucid main	1/18	NULL
+3166	351	GTK2.0 library development	libgtk2.0-dev	20	lucid main	1/18	NULL
+3167	531	Hal	hal	20	lucid main	1/18	NULL
+3168	52	ICE library	libice6	20	lucid main	1/18	NULL
+3169	53	ICE library development	libice-dev	20	lucid main	1/18	NULL
+3170	548	IceWM	icewm	20	lucid universe	1/18	NULL
+3171	641	id-my-disc	id-my-disc	20	lucid universe	1/18	NULL
+3172	451	imagemagick	imagemagick	20	lucid main	1/18	NULL
+3173	626	Inetd Internet Daemon	openbsd-inetd	20	lucid universe	1/18	NULL
+3174	295	iproute	iproute	20	lucid main	1/18	NULL
+3175	519	IVTV utils	ivtv-utils	20	lucid multiverse	1/18	NULL
+3176	39	JPEG runtime library	libjpeg62	20	lucid main	1/18	NULL
+3177	40	JPEG runtime library development	libjpeg62-dev	20	lucid main	1/18	NULL
+3178	670	LAME	lame	20	lucid multiverse	1/18	NULL
+3179	115	LAME library	libmp3lame0	20	lucid multiverse	1/18	NULL
+3180	276	less	less	20	lucid main	1/18	NULL
+3181	411	libao2	libao2	20	lucid main	1/18	NULL
+3182	729	libavcodec-unstripped-51	libavcodec-unstripped-52	20	lucid multiverse	1/18	NULL
+3183	418	libcdparanoia0	libcdparanoia0	20	lucid main	1/18	NULL
+3184	633	libcdparanoia0-dev	libcdparanoia0-dev	20	lucid main	1/18	NULL
+3185	637	libclass-dbi-sqlite-perl	libclass-dbi-sqlite-perl	20	lucid universe	1/18	NULL
+3186	593	libconfuse0	libconfuse0	20	lucid universe	1/18	NULL
+3187	362	libcrypt-smbhash-perl	libcrypt-smbhash-perl	20	lucid universe	1/18	NULL
+3188	635	libcurl3-dev	libcurl3-dev	20	lucid main	1/18	NULL
+3189	630	libdbus-glib-1-dev	libdbus-glib-1-dev	20	lucid main	1/18	NULL
+3190	521	libdc1394-examples	libdc1394-examples	20	lucid universe	1/18	NULL
+3191	389	libdigest-md4-perl	libdigest-md4-perl	20	lucid universe	1/18	NULL
+3192	565	libdvdnav4	libdvdnav4	20	lucid universe	1/18	NULL
+3193	566	libdvdnav4-dev	libdvdnav-dev	20	lucid universe	1/18	NULL
+3194	501	libdvdread	libdvdread4	20	lucid universe	1/18	NULL
+3195	634	libdvdread-dev	libdvdread-dev	20	lucid universe	1/18	NULL
+3196	412	libflac6	libflac8	20	lucid main	1/18	NULL
+3197	442	libgtk1.2	libgtk1.2	20	lucid main	1/18	NULL
+3198	441	libgtk1.2-common	libgtk1.2-common	20	lucid main	1/18	NULL
+3199	629	libhal-dev	libhal-dev	20	lucid main	1/18	NULL
+3200	596	libhid-dev	libhid-dev	20	lucid universe	1/18	NULL
+3201	597	libhid0	libhid0	20	lucid universe	1/18	NULL
+3202	494	libid3	libid3-3.8.3c2a	20	lucid main	1/18	NULL
+3203	609	libid3-3.8.3-dev	libid3-3.8.3-dev	20	lucid main	1/18	NULL
+3204	500	libid3tag-dev	libid3tag0-dev	20	lucid main	1/18	NULL
+3205	54	libogg0	libogg0	20	lucid main	1/18	NULL
+3206	608	libsoap-lite-perl	libsoap-lite-perl	20	lucid universe	1/18	NULL
+3207	437	libsqlite0	libsqlite0	20	lucid main	1/18	NULL
+3208	58	libvorbis0a	libvorbis0a	20	lucid main	1/18	NULL
+3209	414	libvorbisenc2	libvorbisenc2	20	lucid main	1/18	NULL
+3210	415	libvorbisfile3	libvorbisfile3	20	lucid main	1/18	NULL
+3211	552	libwww-perl	libwww-perl	20	lucid main	1/18	NULL
+3212	665	libxine1-pluto-ffmpeg	libxine1-ffmpeg	20	lucid main	1/18	NULL
+3213	587	libxml-simple-perl	libxml-simple-perl	20	lucid main	1/18	NULL
+3214	638	libxml2	libxml2	20	lucid main	1/18	NULL
+3215	631	libxml2-dev	libxml2-dev	20	lucid main	1/18	NULL
+3216	537	libxvmc1	libxvmc1	20	lucid main	1/18	NULL
+3217	230	Linphone common files	linphone-common	20	lucid universe	1/18	NULL
+3218	348	Linphone library	liblinphone3	20	lucid universe	1/18	NULL
+3219	349	Linphone library development	liblinphone1-lmce-dev	20	lucid universe	1/18	NULL
+3220	511	lshwd	lshwd	20	replacements_ubuntu main	1/18	NULL
+3221	108	lsscsi	lsscsi	20	lucid universe	1/18	NULL
+3222	345	Macromedia Flash Player plugin for Mozilla	flashplugin-installer	20	lucid multiverse	1/18	NULL
+3223	244	Make	make	20	lucid main	1/18	NULL
+3224	636	MCE Launcher	mce-launcher	20	lucid main	1/18	NULL
+3225	616	mdadm	mdadm	20	lucid main	1/18	NULL
+3226	29	Mesa 3D graphics library	xlibmesa-gl	20	lucid universe	1/18	NULL
+3227	30	Mesa 3D graphics library development	xlibmesa-gl-dev	20	lucid main	1/18	NULL
+3228	570	Mesa DRI Library	libgl1-mesa-dri	20	lucid main	1/18	NULL
+3229	31	Mesa OpenGL library	libglu1-xorg	20	lucid universe	1/18	NULL
+3230	32	Mesa OpenGL library development	libglu1-xorg-dev	20	lucid main	1/18	NULL
+3231	243	Microsoft TrueType core fonts	msttcorefonts	20	lucid multiverse	1/18	NULL
+3232	95	MNG library	libmng1	20	lucid main	1/18	NULL
+3233	94	MNG library development	libmng-dev	20	lucid main	1/18	NULL
+3234	325	motion	motion	20	lucid universe	1/18	NULL
+3235	296	Mozilla Firefox	firefox	20	lucid universe	1/18	NULL
+3237	435	mtx-pluto	mtx-pluto	20	lucid universe	1/18	NULL
+3238	249	MySQL 4.1 client	mysql-client	20	lucid main	1/18	NULL
+3239	3	MySQL client libraries	libmysqlclient16	20	lucid universe	1/18	NULL
+3240	5	MySQL 4.1 common	mysql-common	20	lucid main	1/18	NULL
+3241	156	MySQL 4.1 server	mysql-server	20	lucid main	1/18	NULL
+3242	575	Myth Web	mythweb	20	lucid multiverse	1/18	NULL
+3243	236	MythTV backend	mythtv-backend	20	lucid multiverse	1/18	NULL
+3244	267	MythTV database	mythtv-database	20	lucid multiverse	1/18	NULL
+3245	268	MythTV frontend	mythtv-frontend	20	lucid multiverse	1/18	NULL
+3246	113	MythTV library	libmyth-0.23-0	20	lucid multiverse	1/18	NULL
+3247	114	MythTV library development	libmyth-dev	20	lucid multiverse	1/18	NULL
+3248	615	nbd-client	nbd-client	20	lucid main	1/18	NULL
+3249	614	nbd-server	nbd-server	20	lucid main	1/18	NULL
+3250	594	nbtscan	nbtscan	20	lucid universe	1/18	NULL
+3251	14	nCurses development	libncurses5-dev	20	lucid main	1/18	NULL
+3252	235	NetCat	netcat	20	lucid main	1/18	NULL
+3253	85	Network Audio System lib development	libaudio-dev	20	lucid main	1/18	NULL
+3254	84	Network Audio System libraries	libaudio2	20	lucid main	1/18	NULL
+3255	252	NFS Kernel Server	nfs-kernel-server	20	lucid main	1/18	NULL
+3256	610	NIS	nis	20	lucid main	1/18	NULL
+3257	655	ntfs-3g	ntfs-3g	20	lucid main	1/18	NULL
+3258	264	NTP date	ntpdate	20	lucid main	1/18	NULL
+3259	324	NTP server (simple)	ntp	20	lucid main	1/18	NULL
+3260	723	obexftp	obexftp	20	lucid universe	1/18	NULL
+3261	312	ODBC MySQL Library	libmyodbc	20	lucid universe	1/18	NULL
+3262	217	OpenOBEX Applications	openobex-apps	20	lucid universe	1/18	NULL
+3263	218	OpenOBEX Library	libopenobex1	20	lucid main	1/18	NULL
+3264	720	OSD Support	gnome-osd	20	lucid universe	1/18	NULL
+3265	352	OSIP library	libosip2-3	20	lucid universe	1/18	NULL
+3266	353	OSIP library development	libosip2-dev	20	lucid universe	1/18	NULL
+3267	301	perl	perl	20	lucid main	1/18	NULL
+3268	724	Perl 5 Compatible Regular Expression Library - C++ runtime files	libpcrecpp0	20	lucid universe	1/18	NULL
+3269	89	Perl module for FT2	libft-perl	20	lucid universe	1/18	NULL
+3270	588	perlmagick	perlmagick	20	lucid universe	1/18	NULL
+3271	231	PHP  CURL	php5-curl	20	lucid universe	1/18	NULL
+3272	265	PHP GD	php5-gd	20	lucid universe	1/18	NULL
+3274	232	PHP MySQL	php5-mysql	20	lucid universe	1/18	NULL
+3275	752	PHP Pear Image Graph	php-image-graph	20	lucid universe	1/18	NULL
+3276	103	pkg-config	pkg-config	20	lucid main	1/18	NULL
+3277	41	PNG library	libpng12-0	20	lucid main	1/18	NULL
+3278	42	PNG library development	libpng12-dev	20	lucid main	1/17	NULL
+3279	360	polipo lightweight http proxy	polipo	20	lucid universe	1/18	NULL
+3280	80	Qt  GUI Library MT v3	libqt3-mt	20	lucid main	1/18	NULL
+3281	96	Qt 1.x 2.x compat includes	libqt3-compat-headers	20	lucid main	1/18	NULL
+3282	97	Qt development	libqt3-mt-dev	20	lucid main	1/18	NULL
+3283	104	Qt3 development tools	qt3-dev-tools	20	lucid main	1/18	NULL
+3284	81	Qt3 headers	libqt3-headers	20	lucid main	1/18	NULL
+3285	110	Qt3 MySQL driver	libqt3-mt-mysql	20	lucid universe	1/18	NULL
+3286	354	raw1394 library	libraw1394-8	20	lucid main	1/18	NULL
+3287	355	raw1394 library development	libraw1394-dev	20	lucid main	1/18	NULL
+3288	365	ruby1.8 development library	ruby1.8-dev	20	lucid main	1/18	NULL
+3289	390	ruby1.8 library	ruby1.8	20	lucid main	1/18	NULL
+3290	26	S-Lang programming library development	libslang1-dev	20	lucid universe	1/18	NULL
+3291	591	Samba Client	smbclient	20	lucid main	1/18	NULL
+3292	257	Samba Server	samba	20	lucid main	1/18	NULL
+3293	547	Samba Utils	smbfs	20	lucid main	1/18	NULL
+3294	228	screen	screen	20	lucid main	1/18	NULL
+3295	8	SDL (Simple DirectMedia Layer) library	libsdl1.2debian	20	lucid main	1/18	NULL
+3296	9	SDL (Simple DirectMedia Layer) library development	libsdl1.2-dev	20	lucid main	1/18	NULL
+3297	15	SDL ALSA support	libsdl1.2debian-all	20	lucid main	1/18	NULL
+3298	46	SDL image library development	libsdl-image1.2-dev	20	lucid main	1/18	NULL
+3299	43	SDL image library	libsdl-image1.2	20	lucid main	1/18	NULL
+3300	47	SDL SGE library	libsdl-sge	20	lucid universe	1/18	NULL
+3301	48	SDL SGE library development	libsdl-sge-dev	20	lucid universe	1/18	NULL
+3302	38	SDL TTF development	libsdl-ttf2.0-dev	20	lucid main	1/18	NULL
+3303	37	SDL TTF library w/ FT2	libsdl-ttf2.0-0	20	lucid main	1/18	NULL
+3304	288	SDL-gfx	libsdl-gfx1.2-dev	20	lucid universe	1/18	NULL
+3305	332	SDL-gfx Development	libsdl-gfx1.2-dev	20	lucid universe	1/18	NULL
+3306	592	smbclient	smbclient	20	lucid main	1/18	NULL
+3307	297	socat	socat	20	lucid universe	1/18	NULL
+3308	662	sox	sox	20	lucid universe	1/18	NULL
+3309	57	Speex Speach Codec	libspeex1	20	lucid main	1/18	NULL
+3310	250	SSH	ssh	20	lucid main	1/18	NULL
+3311	166	SSL shared libraries	libssl0.9.8	20	lucid universe	1/18	NULL
+3312	6	SSL shared libraries development	libssl-dev	20	lucid main	1/18	NULL
+3313	715	Stella Atari 2600 Emulator	stella	20	lucid multiverse	1/18	NULL
+3314	245	Subversion	subversion	20	lucid main	1/18	NULL
+3315	320	sudo	sudo	20	lucid main	1/18	NULL
+3317	366	swig	swig	20	lucid main	1/18	NULL
+3318	258	syslinux	syslinux	20	lucid main	1/18	NULL
+3319	367	tcltk-ruby1.8	libtcltk-ruby1.8	20	lucid main	1/18	NULL
+3320	44	TIFF library	libtiff4	20	lucid main	1/18	NULL
+3321	45	TIFF library development	libtiff4-dev	20	lucid main	1/18	NULL
+3323	560	TTF Kochi Gothic	ttf-kochi-gothic	20	lucid main	1/18	NULL
+3324	463	udev	udev	20	lucid main	1/18	NULL
+3325	311	unixODBC	unixodbc	20	lucid main	1/18	NULL
+3326	106	Update Configuration File (UCF)	ucf	20	lucid main	1/18	NULL
+3327	764	UPnP Internet Gateway Device	linux-igd	20	lucid universe	1/18	NULL
+3328	733	v4l2 Firmware package	v4l2-firmware	20	lucid universe	1/18	NULL
+3329	732	v4l2 Modules (the driver package)	v4l2-modules	20	lucid universe	1/18	NULL
+3330	253	Vi IMproved (VIM)	vim	20	lucid main	1/18	NULL
+3331	428	VLC	vlc	20	lucid universe	1/18	NULL
+3332	416	vorbis-tools	vorbis-tools	20	lucid main	1/18	NULL
+3333	705	WiiMote Input Driver	wminput	20	lucid main	1/18	NULL
+3334	660	Wine	wine	20	lucid main	1/18	NULL
+3335	646	wmctrl	wmctrl	20	lucid main	1/18	NULL
+3336	541	WxWidgets Library	libwxgtk2.6-0	20	lucid universe	1/18	NULL
+3337	33	X client data	xlibs-data	20	lucid universe	1/18	NULL
+3338	34	X client library development	xlibs-static-dev	20	lucid main	1/18	NULL
+3339	99	X cursor management library	libxcursor1	20	lucid main	1/18	NULL
+3340	100	X cursor management library development	libxcursor-dev	20	lucid main	1/18	NULL
+3341	75	X event record&test	libxtst6	20	lucid main	1/18	NULL
+3342	76	X event record&test development	libxtst-dev	20	lucid main	1/18	NULL
+3343	22	X input extension library	libxi6	20	lucid main	1/18	NULL
+3344	23	X input extension library development	libxi-dev	20	lucid main	1/18	NULL
+3345	62	X lightweight misc utils lib development	libxmuu-dev	20	lucid main	1/18	NULL
+3346	61	X lightweight misc utils library	libxmuu1	20	lucid main	1/18	NULL
+3347	20	X misc extensions library	libxext6	20	lucid main	1/18	NULL
+3348	21	X misc extensions library development	libxext-dev	20	lucid main	1/18	NULL
+3349	59	X misc utils library	libxmu6	20	lucid main	1/18	NULL
+3350	60	X misc utils library development	libxmu-dev	20	lucid main	1/18	NULL
+3351	65	X pixmap library	libxpm4	20	lucid main	1/18	NULL
+3352	66	X pixmap library development	libxpm-dev	20	lucid main	1/18	NULL
+3353	63	X printing extension library	libxp6	20	lucid main	1/18	NULL
+3354	64	X printing extension library development	libxp-dev	20	lucid main	1/18	NULL
+3355	18	X protocol client library	libx11-6	20	lucid main	1/18	NULL
+3356	19	X protocol client library development	libx11-dev	20	lucid main	1/18	NULL
+3357	27	X protocol development	x-dev	20	lucid main	1/18	NULL
+3359	74	X protocol trapping development	libxtrap-dev	20	lucid main	1/18	NULL
+3360	69	X Rendering client library	libxrender1	20	lucid main	1/18	NULL
+3361	70	X Rendering client library development	libxrender-dev	20	lucid main	1/18	NULL
+3362	78	X rendering headers&docs	render-dev	20	lucid main	1/18	NULL
+3363	67	X RR&R library	libxrandr2	20	lucid main	1/18	NULL
+3364	68	X RR&R library development	libxrandr-dev	20	lucid main	1/18	NULL
+3365	55	X Session Management library	libsm6	20	lucid main	1/18	NULL
+3366	56	X Session Management library development	libsm-dev	20	lucid main	1/18	NULL
+3367	71	X Toolkit Intrinsics	libxt6	20	lucid main	1/18	NULL
+3368	72	X Toolkit Intrinsics development	libxt-dev	20	lucid main	1/18	NULL
+3369	24	X video extension library	libxv1	20	lucid main	1/18	NULL
+3370	25	X video extension library development	libxv-dev	20	lucid main	1/18	NULL
+3371	222	X Window System Core	x-window-system-core	20	lucid universe	1/18	NULL
+3372	532	xcompmgr	xcompmgr	20	lucid universe	1/18	NULL
+3373	440	Xdialog	xdialog	20	lucid universe	1/18	NULL
+3374	612	xfce4-mcs-manager	xfce4-mcs-manager	20	lucid main	1/18	NULL
+3375	101	XFT2 FreeType-based font library for X	libxft2	20	lucid main	1/18	NULL
+3376	102	XFT2 FreeType-based font library for X development	libxft-dev	20	lucid main	1/18	NULL
+3377	611	xfwm4	xfwm4	20	lucid main	1/18	NULL
+3378	189	Xine Media Player User Interface	xine-ui	20	lucid main	1/18	NULL
+3379	50	Xine player library	libxine1	20	lucid main	1/18	NULL
+3380	51	Xine player library development	libxine-dev	20	lucid main	1/18	NULL
+3381	443	xloadimage	xloadimage	20	lucid universe	1/18	NULL
+3382	86	XML parsing library	libexpat1	20	lucid main	1/18	NULL
+3383	216	XMLTV Util	xmltv-util	20	lucid universe	1/18	NULL
+3384	663	xterm	xterm	20	lucid main	1/18	NULL
+3385	165	zlib	zlib1g	20	lucid main	1/18	NULL
+3386	7	zlib development	zlib1g-dev	20	lucid main	1/18	NULL
+3387	163	GNU Standard C++ Library v5	libstdc++6	20	lucid main	1/18	NULL
+3388	659	Sun Java 6	default-jre	20	lucid main	1/18	NULL
+3389	767	Pluto PLCBUS Source	PLCBUS	8	pluto/trunk	N/N	1
+3390	768	Pluto PLCBUS	pluto-plcbus	2	20dev_debian main	N/1	1
+3391	768	Pluto PLCBUS	pluto-plcbus	21	20dev_ubuntu main	N/14,N/15,N/16,N/17,N/18	1
+3392	291	SlimDevices Slim Server	logitechmediaserver	20	lucid main	1/18	6
+3393	600	VDR	vdr	20	lucid universe	1/18	582
+3395	740	VDR Plugin VOMPServer	vdr-plugin-vompserver	20	lucid universe	1/18	582
+3396	736	VDR Plugin Xineliboutput	vdr-plugin-xineliboutput	20	lucid universe	1/18	582
+3397	737	VDR xineliboutput-sxfe	xineliboutput-sxfe	20	lucid universe	1/18	582
+3398	739	VDR Plugin Remotetimers	vdr-plugin-remotetimers	20	lucid universe	N/N	582
+3400	699	VDR Plugin Streamdev Server	vdr-plugin-streamdev-server	20	lucid universe	1/18	582
+3401	769	LinuxMCE Hybrid	lmce-hybrid	21	20dev_ubuntu main	N/17,N/18	1
+3402	770	LinuxMCE Plymouth Theme	lmce-plymouth-theme	21	20dev_ubuntu main	1/18	1
+3403	771	v86d	v86d	20	lucid main	1/18	NULL
+3404	772	EIB eibd Source	lmce-src-eib-eibd	21	20dev_ubuntu main	N/17,N/18	1
+3405	773	EIB eibd	lmce-eib-eibd	21	20dev_ubuntu main	1/17,1/18	1
+3406	774	radvd - IPv6 Router Advertisement Daemon	radvd	20	main	N/17,N/18	NULL
+3407	700	VDR Plugin Streamdev Client	vdr-plugin-streamdev-client	20	lucid main	1/18	582
+3408	259	Advanced TFTP Daemon	atftpd	20	lucid universe	1/18	NULL
+3409	775	libowfs	libowfs27	2	20dev_ubuntu main	1/17,1/18	552
+3410	776	1-Wire Driver Source	lmce-src-onewire	8	pluto/trunk	1/N	1
+3411	777	1-Wire Driver	lmce-onewire	21	20dev_ubuntu main	N/17,N/18	1
+3412	778	nmap	nmap	20	lucid main	1/18	NULL
+3413	778	nmap	nmap	20	intrepid main	1/17	NULL
+3414	779	QT4 Development	libqt4-dev	20	lucid main	N/N	NULL
+3415	780	LinuxMCE-mediaTagging	lmce-autotagger	21	20dev_ubuntu main	N/17,N/18	1
+3416	781	LinuxMCE-mediaTagging source	lmce-src-autotagger	8	/pluto/trunk	1/N	1
+3417	782	LinuxMCE OpenLinuxArchitecture (DMX) Source	lmce-src-ola	8	pluto/trunk	1/N	1
+3418	783	libola	libola1	2	20dev_ubuntu main	1/17,1/18	NULL
+3419	784	ola daemon	olad	2	20dev_ubuntu main	1/17,1/18	NULL
+3420	785	LinuxMCE OpenLinuxArchitecture (DMX)	lmce-ola	21	20dev_ubuntu main	1/17,1/18	1
+3421	786	Rain8 Driver Source	lmce-src-rain8	8	pluto/trunk	1/N	1
+3422	787	Rain8 Driver	lmce-rain8	21	20dev_ubuntu main	1/17,1/18	1
+3423	788	Scrot Image Capture Utility	scrot	20	intrepid main	1/17	NULL
+3424	788	Scrot Image Capture Utility	scrot	20	lucid main	1/18	NULL
+3425	789	OWFS FUSE Driver	fuseowfs	2	20dev_ubuntu main	1/17	NULL
+3426	789	OWFS FUSE Driver	fuseowfs	2	20dev_ubuntu main	1/18	NULL
+3427	790	PHP Pear	php-pear	2	main	1/17,1/18	NULL
+3428	791	LinuxMCE AirPlay PlugIn Source	AirPlay_PlugIn	8	pluto/trunk	1/17,1/18	1
+3429	791	LinuxMCE AirPlay PlugIn Source	lmce-src-airplay-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3430	792	LinuxMCE AirPlay PlugIn	lmce-airplay-plugin	21	20dev_ubuntu main	1/17,1/18	1
+3431	793	LinuxMCE AirPlay Audio Player Source	AirPlay_Audio_Player	8	pluto/trunk	1/N	1
+3432	793	LinuxMCE AirPlay Audio Player Source	lmce-src-airplay-audio-player	21	20dev_ubuntu main	1/N	1
+3433	794	LinuxMCE AirPlay Audio Player	lmce-airplay-audio-player	21	20dev_ubuntu main	1/N	1
+3434	321	whois (mkpasswd)	whois	20	lucid main	1/18	NULL
+3435	624	makedev	makedev	1	intrepid main	1/17	NULL
+3436	766	PHP IMAGE GRAPH	php-image-graph	20	lucid universe	1/18	NULL
+3437	795	LinuxMCE USB GamePad Support Source	USB_Game_Pad	8	pluto/trunk	1/18	1
+3438	795	LinuxMCE USB GamePad Support Source	lmce-src-usb-game-pad	21	20dev_ubuntu main	1/18	1
+3439	796	LinuxMCE USB GamePad Support	lmce-usb-gamepad	21	20dev_ubuntu main	1/18	1
+3441	798	asterisk	asterisk	2	main	1/17,1/18	NULL
+3442	799	libavcodec52	libavcodec52	20	lucid multiverse	1/18	NULL
+3443	800	libdc1394-22	libdc1394-22	20	lucid universe	1/18	NULL
+3444	801	MD Meta Package	lmce-md-meta	21	main	N/17,N/18	1
+3445	624	makedev	makedev	1	lucid main	1/18	NULL
+3446	802	Tellstick SW package	telldus-core	2	20dev_ubuntu main	N/N	1145
+3447	803	MEncoder	mencoder	20	main	1/18	NULL
+3448	804	LinuxMCE Skins BlueCrystal	lmce-skins-bluecrystal	21	20dev_ubuntu main	1/17,1/18	1
+3449	805	bcusdk - KNX eibd package	bcusdk	20	main	N/17,N/18	NULL
+3450	772	EIB eibd Source	EIB	8	pluto/trunk	N/17,N/18	1
+3451	806	xl2tpd	xl2tpd	20	lucid universe	1/18	NULL
+3452	807	openswan	openswan	20	lucid universe	1/18	NULL
+3453	808	DHCP v6 client (wide)	wide-dhcpv6-client	20	lucid main	1/18	NULL
+3454	809	netatalk - AppleTalk Filing Protocol	netatalk	20	lucid universe	1/18	NULL
+3455	810	avahi - mDNS daemon	avahi-daemon	20	lucid universe	1/18	NULL
+3456	811	cups - CUPS printing system	cups	20	lucid universe	1/18	NULL
+3457	812	LinuxMCE Advanced IP Camera source	lmce-src-advanced-ip-camera	21	20dev_ubuntu main	1/N	1
+3458	812	LinuxMCE Advanced IP Camera source	Advanced_IP_Camera	8		1/N	1
+3459	813	LinuxMCE Advanced IP Camera	lmce-advanced-ip-camera	21	20dev_ubuntu main	1/N	1
+4071	814	libmath-basecnv-perl	libmath-basecnv-perl	20	main	N/18	NULL

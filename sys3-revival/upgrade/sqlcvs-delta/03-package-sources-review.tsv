@@ -1,0 +1,95 @@
+kind	PK_Package_Source	FK_Package	name	trusty_name	note
+mce_skipped	1599	444	asterisk-perl		not in 2016 trusty index
+mce_skipped	1668	486	av7110-dvb-cards		not in 2016 trusty index
+mce_skipped	1687	462	pluto-ati-video-drivers		not in 2016 trusty index
+mce_skipped	1688	607	pluto-src-ati-video-drivers		not in 2016 trusty index
+mce_skipped	1692	568	pluto-avwizard-skin-monster		not in 2016 trusty index
+mce_skipped	1728	319	pluto-src-eib		not in 2016 trusty index
+mce_skipped	1729	578	pluto-firewire2video4linux		not in 2016 trusty index
+mce_skipped	1744	331	pluto-src-utilities		not in 2016 trusty index
+mce_skipped	1756	502	pluto-monster-database		not in 2016 trusty index
+mce_skipped	1757	506	pluto-zwave-lighting		not in 2016 trusty index
+mce_skipped	1761	334	pluto-mythtv-includes		not in 2016 trusty index
+mce_skipped	1806	473	pluto-skins-bo		not in 2016 trusty index
+mce_skipped	1807	504	monster-skin		not in 2016 trusty index
+mce_skipped	1808	448	pluto-skins-rse		not in 2016 trusty index
+mce_skipped	1827	333	pluto-src-splitter		not in 2016 trusty index
+mce_skipped	1830	465	pluto-tira-wrapper		not in 2016 trusty index
+mce_skipped	1831	464	pluto-src-tira-wrapper		not in 2016 trusty index
+mce_skipped	1845	432	pluto-videolan-client		not in 2016 trusty index
+mce_skipped	1846	431	pluto-src-videolan-client		not in 2016 trusty index
+mce_skipped	1847	427	pluto-videolan-plugin		not in 2016 trusty index
+mce_skipped	1848	426	pluto-src-videolan-plugin		not in 2016 trusty index
+mce_skipped	1849	430	pluto-videolan-server		not in 2016 trusty index
+mce_skipped	1850	429	pluto-src-videolan-server		not in 2016 trusty index
+mce_skipped	1853	543	pluto-vloopback		not in 2016 trusty index
+mce_skipped	1854	542	pluto-src-vloopback		not in 2016 trusty index
+mce_skipped	1867	516	pluto-pwc-camera-drivers		not in 2016 trusty index
+mce_skipped	1869	509	monster-nucleus		not in 2016 trusty index
+mce_skipped	2284	664	spcp8x5		not in 2016 trusty index
+mce_skipped	3001	698	upnp-server-configuration		not in 2016 trusty index
+mce_skipped	3025	716	lmce-src-sdlmess		not in 2016 trusty index
+mce_skipped	3027	717	lmce-sdlmess		not in 2016 trusty index
+mce_skipped	3060	738	vdr-plugin-control		not in 2016 trusty index
+mce_skipped	3063	741	huludesktop		not in 2016 trusty index
+mce_skipped	3065	742	lmce-src-hulu-plugin		not in 2016 trusty index
+mce_skipped	3066	743	lmce-hulu-plugin		not in 2016 trusty index
+mce_skipped	3068	744	lmce-src-hulu-player		not in 2016 trusty index
+mce_skipped	3069	745	lmce-hulu-player		not in 2016 trusty index
+tp_renamed	3133	356	libdc1394-13	libdc1394-22	new source-24 row
+tp_renamed	3134	357	libdc1394-13-dev	libdc1394-22-dev	new source-24 row
+tp_renamed	3144	734	libexiv2-6	libexiv2-12	new source-24 row
+tp_renamed	3181	411	libao2	libao4	new source-24 row
+tp_renamed	3182	729	libavcodec-unstripped-52	libavcodec-extra-54	new source-24 row
+tp_renamed	3190	521	libdc1394-examples	libdc1394-utils	new source-24 row
+tp_renamed	3218	348	liblinphone3	liblinphone5	new source-24 row
+tp_renamed	3226	29	xlibmesa-gl	libgl1-mesa-glx	new source-24 row
+tp_renamed	3227	30	xlibmesa-gl-dev	libgl1-mesa-dev	new source-24 row
+tp_renamed	3229	31	libglu1-xorg	libglu1-mesa	new source-24 row
+tp_renamed	3230	32	libglu1-xorg-dev	libglu1-mesa-dev	new source-24 row
+tp_renamed	3232	95	libmng1	libmng2	new source-24 row
+tp_renamed	3239	3	libmysqlclient16	libmysqlclient18	new source-24 row
+tp_renamed	3246	113	libmyth-0.23-0	libmyth-0.27-0	new source-24 row
+tp_renamed	3265	352	libosip2-3	libosip2-10	new source-24 row
+tp_renamed	3286	354	libraw1394-8	libraw1394-11	new source-24 row
+tp_renamed	3290	26	libslang1-dev	libslang2-dev	new source-24 row
+tp_renamed	3293	547	smbfs	cifs-utils	new source-24 row
+tp_renamed	3297	15	libsdl1.2debian-all	libsdl1.2debian	new source-24 row
+tp_renamed	3320	44	libtiff4	libtiff5	new source-24 row
+tp_renamed	3336	541	libwxgtk2.6-0	libwxgtk2.8-0	new source-24 row
+tp_renamed	3337	33	xlibs-data	x11-common	new source-24 row
+tp_renamed	3357	27	x-dev	x11proto-core-dev	new source-24 row
+tp_renamed	3362	78	render-dev	x11proto-render-dev	new source-24 row
+tp_renamed	3409	775	libowfs27	libow-2.8-15	new source-24 row
+tp_renamed	3418	783	libola1	ola	new source-24 row
+tp_renamed	3419	784	olad	ola	new source-24 row
+tp_renamed	3426	789	fuseowfs	owfs-fuse	new source-24 row
+tp_renamed	3442	799	libavcodec52	libavcodec54	new source-24 row
+tp_renamed	3449	805	bcusdk	eibd-server	new source-24 row
+tp_no_equivalent	1106	602	lmcevdr		no trusty package found
+tp_no_equivalent	3112	667	asterisk-sounds-extra		no trusty package found
+tp_no_equivalent	3136	82	defoma		no trusty package found
+tp_no_equivalent	3155	361	frox		no trusty package found
+tp_no_equivalent	3197	442	libgtk1.2		no trusty package found
+tp_no_equivalent	3198	441	libgtk1.2-common		no trusty package found
+tp_no_equivalent	3200	596	libhid-dev		no trusty package found
+tp_no_equivalent	3201	597	libhid0		no trusty package found
+tp_no_equivalent	3219	349	liblinphone1-lmce-dev		no trusty package found
+tp_no_equivalent	3220	511	lshwd		no trusty package found
+tp_no_equivalent	3269	89	libft-perl		no trusty package found
+tp_no_equivalent	3275	752	php-image-graph		no trusty package found
+tp_no_equivalent	3280	80	libqt3-mt		no trusty package found
+tp_no_equivalent	3281	96	libqt3-compat-headers		no trusty package found
+tp_no_equivalent	3282	97	libqt3-mt-dev		no trusty package found
+tp_no_equivalent	3283	104	qt3-dev-tools		no trusty package found
+tp_no_equivalent	3284	81	libqt3-headers		no trusty package found
+tp_no_equivalent	3285	110	libqt3-mt-mysql		no trusty package found
+tp_no_equivalent	3319	367	libtcltk-ruby1.8		no trusty package found
+tp_no_equivalent	3328	733	v4l2-firmware		no trusty package found
+tp_no_equivalent	3329	732	v4l2-modules		no trusty package found
+tp_no_equivalent	3338	34	xlibs-static-dev		no trusty package found
+tp_no_equivalent	3359	74	libxtrap-dev		no trusty package found
+tp_no_equivalent	3373	440	xdialog		no trusty package found
+tp_no_equivalent	3374	612	xfce4-mcs-manager		no trusty package found
+tp_no_equivalent	3395	740	vdr-plugin-vompserver		no trusty package found
+tp_no_equivalent	3436	766	php-image-graph		no trusty package found

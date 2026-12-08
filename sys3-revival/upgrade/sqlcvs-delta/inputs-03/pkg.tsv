@@ -1,0 +1,727 @@
+1		0	BlueZ Linux Bluetooth Runtime
+2		0	BlueZ Linux Bluetooth Development
+3		0	MySQL client libraries
+4		0	MySQL 4.1 client libraries development
+5		0	MySQL 4.1 common
+6		0	SSL shared libraries development
+7		0	zlib development
+8		0	SDL (Simple DirectMedia Layer) library
+9		0	SDL (Simple DirectMedia Layer) library development
+10		0	AAlib
+11		0	AAlib development
+12		0	ALSA libraries
+13		0	ALSA libraries development
+14		0	nCurses development
+15		0	SDL ALSA support
+16		0	console SVGA libraries
+17		0	console SVGA libraries development
+18		0	X protocol client library
+19		0	X protocol client library development
+20		0	X misc extensions library
+21		0	X misc extensions library development
+22		0	X input extension library
+23		0	X input extension library development
+24		0	X video extension library
+25		0	X video extension library development
+26		0	S-Lang programming library development
+27		0	X protocol development
+28		1	Pluto Shift Key State Source
+29		0	Mesa 3D graphics library
+30		0	Mesa 3D graphics library development
+31		0	Mesa OpenGL library
+32		0	Mesa OpenGL library development
+33		0	X client data
+34		0	X client library development
+35		0	FreeType 2 shared libraries
+36		0	FreeType 2 development
+37		0	SDL TTF library w/ FT2
+38		0	SDL TTF development
+39		0	JPEG runtime library
+40		0	JPEG runtime library development
+41		0	PNG library
+42		0	PNG library development
+43		0	SDL image library
+44		0	TIFF library
+45		0	TIFF library development
+46		0	SDL image library development
+47		0	SDL SGE library
+48		0	SDL SGE library development
+49		0	Extended Attribute library development
+50		0	Xine player library
+51		0	Xine player library development
+52		0	ICE library
+53		0	ICE library development
+54		0	libogg0
+55		0	X Session Management library
+56		0	X Session Management library development
+57		0	Speex Speach Codec
+58		0	libvorbis0a
+59		0	X misc utils library
+60		0	X misc utils library development
+61		0	X lightweight misc utils library
+62		0	X lightweight misc utils lib development
+63		0	X printing extension library
+64		0	X printing extension library development
+65		0	X pixmap library
+66		0	X pixmap library development
+67		0	X RR&R library
+68		0	X RR&R library development
+69		0	X Rendering client library
+70		0	X Rendering client library development
+71		0	X Toolkit Intrinsics
+72		0	X Toolkit Intrinsics development
+73		0	X protocol trapping
+74		0	X protocol trapping development
+75		0	X event record&test
+76		0	X event record&test development
+77		0	**DISABLED** proxy management protocol development
+78		0	X rendering headers&docs
+79		0	**DISABLED** X client library development pseudopackage
+80		0	Qt  GUI Library MT v3
+81		0	Qt3 headers
+82		0	Debian Font Manager
+83		0	generic font config library
+84		0	Network Audio System libraries
+85		0	Network Audio System lib development
+86		0	XML parsing library
+87		0	generic font config shared library
+88		0	generic font config shared library development
+89		0	Perl module for FT2
+90		0	GLib2 library
+91		0	GLib2 common files
+92		0	Color management library
+93		0	Color management library development
+94		0	MNG library development
+95		0	MNG library
+96		0	Qt 1.x 2.x compat includes
+97		0	Qt development
+98		0	FreeType 1 library
+99		0	X cursor management library
+100		0	X cursor management library development
+101		0	XFT2 FreeType-based font library for X
+102		0	XFT2 FreeType-based font library for X development
+103		0	pkg-config
+104		0	Qt3 development tools
+105		0	TTF Bitstream Vera
+106		0	Update Configuration File (UCF)
+107		0	aRts C library
+108		0	lsscsi
+109		0	MySQL 3 client libraries
+110		0	Qt3 MySQL driver
+111		0	CDDB library
+112		0	CDDB library development
+113		0	MythTV library
+114		0	MythTV library development
+115		0	LAME library
+116	135	0	Pluto Standard Plugins
+117	136	0	Pluto Xine Player
+118	137	0	Pluto Xine Plugin
+119	138	0	Pluto Orbiter
+122	141	0	Pluto Disk Drive
+124	143	0	Pluto Bluetooth Dongle
+126	145	0	Pluto App Server
+133	152	0	Pluto MythTV Player
+134	153	0	Pluto MythTV Plugin
+135		1	Pluto Standard Plugins Source
+136		1	Pluto Xine Player Source
+137		1	Pluto Xine Plugin Source
+138		1	Pluto Orbiter Source
+141		1	Pluto Disk Drive Source
+143		1	Pluto Bluetooth Dongle Source
+145		1	Pluto App Server Source
+152		1	Pluto MythTV Player Source
+153		1	Pluto MythTV Plugin Source
+154	155	0	Pluto DCE Router
+155		1	Pluto DCE Router Source
+156		0	MySQL 4.1 server
+159	160	0	Pluto PlutoVIP
+160		1	Pluto PlutoVIP Source
+161		1	Pluto GC100 Source
+162	161	0	Pluto GC100
+163		0	GNU Standard C++ Library v5
+164		0	GNU Standard C++ Library v3 development
+165		0	zlib
+166		0	SSL shared libraries
+189		0	Xine Media Player User Interface
+190		1	Pluto Serial Class library Source
+191	190	0	Pluto Serial Class library
+192		1	Pluto DCE library Source
+193	192	0	Pluto DCE library
+194		1	Pluto IRBase library source
+195	194	0	Pluto IRBase library
+196		1	Pluto PlutoUtils library Source
+197	196	0	Pluto PlutoUtils library
+198		1	Pluto SerializeClass library Source
+199		1	Pluto VIPCommon library Source
+200	199	0	Pluto VIPCommon library
+201		1	Pluto pluto_main library Source
+202		1	Pluto sql2cpp Source
+203	202	0	Pluto sql2cpp
+204		0	Pluto Skins - Basic
+206		0	Pluto Development Dependencies
+207		0	GNU C++ Compiler
+208		0	GNU C Compiler
+209		1	** DISABLED ** ussp-push Source
+210	209	0	** DISABLED ** ussp-push
+211		0	Pluto System Database
+212		1	Pluto sqlCVS Source
+213	212	0	Pluto sqlCVS
+214		0	Pluto Local Database
+215		0	etherwake
+216		0	XMLTV Util
+217		0	OpenOBEX Applications
+218		0	OpenOBEX Library
+219		0	** DISABLED ** Pluto Web Site - Support
+220		0	Pluto Web Site - Admin
+221		0	BlueZ tools
+222		0	X Window System Core
+223		0	Apache
+224		0	Apache PHP module
+225		0	ethtool
+226	227	0	Pluto OrbiterGen
+227		1	Pluto OrbiterGen Source
+228		0	screen
+229	339	0	Pluto Voicemail Monitor
+230		0	Linphone common files
+231		0	PHP  CURL
+232		0	PHP MySQL
+233		0	Pluto Media Database
+234		0	Pluto Boot Scripts
+235		0	NetCat
+236		0	MythTV backend
+237	201	0	Pluto pluto_main library
+238	198	0	Pluto SerializeClass library
+239		1	Pluto Bi-Directional Comm library (BD) Source
+240	239	0	Pluto Bi-Directional Comm library (BD)
+241		1	Pluto MessageSend Source
+242	241	0	Pluto MessageSend
+243		0	Microsoft TrueType core fonts
+244		0	Make
+245		0	Subversion
+246		0	CVS
+247	248	0	Pluto Request Action (RA) Library
+248		1	Pluto Request Action (RA) Library Source
+249		0	MySQL 4.1 client
+250		0	SSH
+251		0	cdrecord
+252		0	NFS Kernel Server
+253		0	Vi IMproved (VIM)
+254		1	Pluto pluto_media library Source
+255	254	0	Pluto pluto_media library
+256		0	Pluto Security Database
+257		0	Samba Server
+258		0	syslinux
+259		0	Advanced TFTP Daemon
+260		0	Test Media
+261		0	DHCP 3 Server
+262		0	BIND 9
+263		0	bzip2
+264		0	NTP date
+265		0	PHP GD
+266		0	Pluto Diskless Base Filesystem Archive
+267		0	MythTV database
+268		0	MythTV frontend
+269		0	Asterisk-Pluto
+270	271	0	Pluto Asterisk
+271		1	Pluto Asterisk Source
+272	281	0	Pluto Confirm Dependencies
+273		0	Discover 1
+274	28	0	Pluto Shift Key State
+275		0	ALSA Base
+276		0	less
+277	278	0	Pluto pluto_security library
+278		1	Pluto pluto_security library Source
+279		1	Pluto CM11A Source
+280	279	0	Pluto CM11A
+281		1	Pluto Confirm Dependencies Source
+282		0	flite
+283	284	0	Pluto Text To Speech
+284		1	Pluto Text To Speech Source
+285		0	2nd Speech Center
+288		0	SDL-gfx
+289		1	Pluto Slim Server Streamer Source
+290	289	0	Pluto Slim Server Streamer
+291		0	SlimDevices Slim Server
+292		0	FTP upload
+293		0	ALSA utilities
+294		0	Pluto QoS
+295		0	iproute
+296		0	Mozilla Firefox
+297		0	socat
+298		1	LinuxMCE Launch Manager Source
+299	298	0	LinuxMCE Launch Manager
+301		0	perl
+302		0	Pluto Dhcpd Plugin
+303	304	0	Pluto CreateDevice
+304		1	Pluto CreateDevice Source
+305		0	PThread development
+306		0	PThread
+307	335	0	Pluto Generic Serial Device
+308		0	Pluto GenDevices Source
+309		1	SDL-gfx Source
+310		0	Windows .NET Dlls
+311		0	unixODBC
+312		0	ODBC MySQL Library
+314		0	curl
+315		1	Pluto Convert Mac Source
+316	315	0	Pluto Convert Mac
+317		0	eject
+318	319	0	Pluto EIB
+319		1	Pluto EIB Source
+320		0	sudo
+321		0	whois (mkpasswd)
+324		0	NTP server (simple)
+325		0	motion
+330		1	Pluto PlutoDHCP Source
+331		1	Pluto Linux Utility Sources
+332		0	SDL-gfx Development
+333		1	Pluto Text Splitter/Wrapper Source
+334		1	Pluto MythTV Includes
+335		1	Pluto Generic Serial Device Source
+336		1	IVTV Video Drivers Source
+337	336	0	IVTV Video Drivers
+338	339	0	** DISABLED ** Pluto CX88 Blackbird Drivers **DISABLED**
+339		1	Pluto Voicemail Monitor Source
+340	421	0	Pluto LIRC DCE Wrapper
+341	342	0	Pluto UpdateEntArea
+342		1	Pluto UpdateEntArea Source
+343		0	Linux Kernel
+344		0	Pluto Linux Kernel Upgrade
+345		0	Macromedia Flash Player plugin for Mozilla
+346	347	0	Pluto SDL Helpers
+347		1	Pluto SDL Helpers Source
+348		0	Linphone library
+349		0	Linphone library development
+350		0	GTK2.0 library
+351		0	GTK2.0 library development
+352		0	OSIP library
+353		0	OSIP library development
+354		0	raw1394 library
+355		0	raw1394 library development
+356		0	dc1394 library
+357		0	dc1394 library development
+358	359	0	Pluto Linphone
+359		1	Pluto Linphone Source
+360		0	polipo lightweight http proxy
+361		0	frox lightweight ftp proxy
+362		0	libcrypt-smbhash-perl
+363		0	Pluto OrbiterInstallers
+364		0	Pluto Windows CE Libraries
+365		0	ruby1.8 development library
+366		0	swig
+367		0	tcltk-ruby1.8
+389		0	libdigest-md4-perl
+390		0	ruby1.8 library
+391		0	Pluto Install Scripts
+392		1	Pluto RemoteAssistance Source
+393	392	0	Pluto RemoteAssistance
+394		0	intel8x0 sound card config
+396		1	Pluto DCEGen Source
+397	396	0	Pluto DCEGen
+398		1	Pluto MessageTranslation library source
+401	398	0	Pluto MessageTranslation library
+402		0	Extended Attribute
+403		1	ANSI to HTML Source
+404	403	0	ANSI to HTML
+405		1	Pluto UpdateMedia Source
+406	405	0	Pluto UpdateMedia
+407		0	Pluto Database Settings
+408		0	abcde
+409		0	cd-discid
+410		0	flac
+411		0	libao2
+412		0	libflac6
+413		0	liboggflac1
+414		0	libvorbisenc2
+415		0	libvorbisfile3
+416		0	vorbis-tools
+417		0	cdparanoia
+418		0	libcdparanoia0
+419		1	Pluto CDDB Identification Source
+420	419	0	Pluto CDDB Identification
+421		1	Pluto LIRC DCE Wrapper Source
+422		0	Pluto Sample Media
+424		1	Pluto SlimServer Plugin Source
+425	424	0	Pluto SlimServer Plugin
+426		1	Pluto VideoLan Plugin Source
+427	426	0	Pluto VideoLan Plugin
+428		0	VLC
+429		1	Pluto VideoLan Server Source
+430	429	0	Pluto VideoLan Server
+431		1	Pluto VideoLan Client Source
+432	431	0	Pluto VideoLan Client
+433		0	LIRC daemon, client library, headers and modules
+435		0	mtx-pluto
+436		0	Pluto Marbella Database
+437		0	libsqlite0
+438		0	asterisk-config
+439		0	djmount (upnp client)
+440		0	Xdialog
+441		0	libgtk1.2-common
+442		0	libgtk1.2
+443		0	xloadimage
+444		0	asterisk-perl
+445		0	fuppes (upnp server)
+446		1	Pluto MakeRelease Source
+447	446	0	Pluto MakeRelease
+448		0	Pluto Skins - RSE
+450		0	nis
+451		0	imagemagick
+452		1	Pluto IRTrans Wrapper Source
+453	452	0	Pluto IRTrans Wrapper
+454		0	Pluto Audi Database
+455		1	Pluto Motion Wrapper Source
+456	455	0	Pluto Motion Wrapper
+461		0	ATI Video Drivers (Radeon 8500 and later)
+462	607	0	Pluto ATI Video Drivers
+463		0	udev
+464		1	Pluto Tira Wrapper Source
+465	464	0	Pluto Tira Wrapper
+466		1	Pluto VDR Plugin Source
+467	466	0	Pluto VDR Plugin
+468		1	Pluto VDR Source
+469	468	0	Pluto VDR
+470		1	Pluto pluto_telecom library Source
+471	470	0	Pluto pluto_telecom library
+472		0	Pluto Telecom Database
+473		0	Pluto Skins - BO
+474		0	** DISABLED ** vdrdevel-xpmlogos
+475		0	** DISABLED ** vdrdevel-plugin-skinelchi
+476		0	** DISABLED ** vdrdevel-channellogos
+477		0	** DISABLED ** vdrdevel-addon-noad
+478		0	** DISABLED ** vdrdevel-dev
+479		0	** DISABLED ** vdrdevel
+480		0	** DISABLED ** vdrdevel-plugin-osdteletext
+481		0	*** DISABLED ***vdrdevel-plugin-streamdev-server
+482		0	** DISABLED ** vdrdevel-pluto
+483		0	** DISABLED ** vdrdevel-plugin-text2skin
+484		0	** DISABLED ** vdrdevel-plugin-tvonscreen
+485		0	** DISABLED ** vdrdevel-plugin-xine
+486		0	AV7110 DVB Cards
+487		1	Pluto Proxy Orbiter Source
+488	487	0	Pluto Proxy Orbiter
+489		0	nVidia GLX
+490		0	Pluto nVidia Video Drivers
+491	330	0	Pluto PlutoDHCP
+492		1	Pluto Powerfile C200 Source
+493	492	0	Pluto Powerfile C200
+494		0	libid3
+495		0	libhttpfetcher1
+496		1	Pluto Disk Drive Functions Source
+497	496	0	Pluto Disk Drive Functions
+498		1	Pluto SimplePhone Source
+499	498	0	Pluto SimplePhone
+500		0	libid3tag-dev
+501		0	libdvdread
+502		0	Pluto Monster Database
+503	508	0	Network Storage
+504		0	Pluto Skins - Monster
+505		1	Pluto ZWave Lighting Source
+506	505	0	Pluto ZWave Lighting
+507		0	nVidia kernel module - SMP
+508		1	Network Storage Source
+509		0	Monster Nucleus
+510		0	ifrename
+511		0	lshwd
+512		0	bootsplash
+513		0	bootsplash-theme-monster
+514		0	ffmpeg
+515		1	PWC Camera Drivers Source
+516	515	0	PWC Camera Drivers
+517		0	nVidia kernel module
+518		0	Anacron
+519		0	IVTV utils
+520	523	0	Pluto X Configuration Scripts and Programs
+521		0	libdc1394-examples
+522		0	Dummy - Pluto Console Utilities
+523		1	Pluto X Configuration Scripts and Programs Source
+524		0	bind9-host
+525		1	Pluto USB UIRT 0038 Source
+526	525	0	Pluto USB UIRT 0038
+528		0	Media Player Only
+529		1	Pluto Hal Daemon Source
+530	529	0	Pluto Hal Daemon
+531		0	Hal
+532		0	xcompmgr
+533		0	Pluto Storage Devices
+534		0	Automount Daemon
+535	536	0	Pluto HAL Device Finder
+536		1	Pluto HAL Device Finder Source
+537		0	libxvmc1
+538		1	Pluto NewMD Interactor Server Source
+539	538	0	Pluto NewMD Interactor Server
+540		0	**OBSOLETE** Pluto Diskless Default Boot Files
+541		0	WxWidgets Library
+542		1	Pluto vloopback Kernel Module Source
+543	542	0	Pluto vloopback Kernel Module
+544		1	Pluto libresolution Source
+545	544	0	Pluto libresolution
+546		0	IVTV Firmware
+547		0	Samba Utils
+548		0	IceWM
+549		0	** DISABLED ** Pluto IceWM Configuration
+550		0	gksu
+551		0	VIA Unichrome proprietary drivers
+552		0	libwww-perl
+553		0	Pluto Diskless Utils
+554		0	Pluto Disk Monitor
+555		1	Pluto AV Wizard Source
+556	555	0	Pluto AV Wizard
+557		0	wmv codecs
+558		0	cisco 7970 firmware 1
+559		0	cisco 7970 firmware 2
+560		0	TTF Kochi Gothic
+561		0	Pluto AV Wizard Sounds
+562		0	Pluto PNP Detection Scripts
+563		1	Pluto Test Serial Port Source
+564	563	0	Pluto Test Serial Port
+565		0	libdvdnav4
+566		0	libdvdnav4-dev
+567		0	Pluto AV Wizard Skin Basic
+568		0	Pluto AV Wizard Skin Monster
+569		0	Pluto Upgrade Helper
+570		0	Mesa DRI Library
+571		0	bc
+572		1	Pluto Add Software Source
+573	572	0	Pluto Add Software
+574		0	**not used--Pluto GSD Security***
+575		0	Myth Web
+576		0	Pluto Dynamic DNS
+577		0	ddclient
+578		0	Pluto Firewire2Video4Linux
+579		0	Pluto Sound Card Setup Scripts
+580		0	Pluto Capture Card Setup Scripts
+581		1	Pluto Photo Screen Saver Source
+582	581	0	Pluto Photo Screen Saver
+583		1	Pluto Wavetrend Reader Source
+584	583	0	Pluto Wavetrend Reader
+585		0	libflickr-api-perl
+586		0	libxml-parser-lite-tree-perl
+587		0	libxml-simple-perl
+588		0	perlmagick
+589		1	ALSA Sound Drivers Source
+590	589	0	ALSA Sound Drivers
+591		0	Samba Client
+592		0	smbclient
+593		0	libconfuse0
+594		0	nbtscan
+595		0	Pluto Mysql2Outlook Installer
+596		0	libhid-dev
+597		0	libhid0
+598		1	Pluto TribuneTV Source
+599	598	0	Pluto TribuneTV
+600		0	VDR
+601		0	** DISABLED ** VDR-plugin-xine
+602		0	lmcevdr
+603		0	gawk
+604		0	beep
+605		0	** DISABLED ** Pluto Jack Wrapper
+606		0	arping
+607		1	Pluto ATI Video Drivers Source
+608		0	libsoap-lite-perl
+609		0	libid3-3.8.3-dev
+610		0	NIS
+611		0	xfwm4
+612		0	xfce4-mcs-manager
+613		0	libhttpfetcher-dev
+614		0	nbd-server
+615		0	nbd-client
+616		0	mdadm
+617		0	Pluto Raid Tools
+618		1	Pluto MSI Media Live Display Source
+619	618	0	Pluto MSI Media Live Display
+620		1	Pluto HDHomeRun Source
+621	620	0	Pluto HDHomeRun
+622		0	Pluto FUSE SMB
+623		0	debootstrap
+624		0	makedev
+625		0	tee-pluto
+626		0	Inetd Internet Daemon
+627		1	MCE Diskless Tools Source
+628	627	0	MCE Diskless Tools
+629		0	libhal-dev
+630		0	libdbus-glib-1-dev
+631		0	libxml2-dev
+632		0	x11proto-xf86vidmode-dev
+633		0	libcdparanoia0-dev
+634		0	libdvdread-dev
+635		0	libcurl3-dev
+636		0	MCE Launcher
+637		0	libclass-dbi-sqlite-perl
+638		0	libxml2
+639		1	Pluto XML Data Plugin Source
+640	639	0	Pluto XML Data Plugin
+641		0	id-my-disc
+642		1	**delete** PVR USB2 Drivers Source
+643	642	0	***delete*** PVR USB2 Drivers
+644	645	0	** DISABLED *** Pluto AMG Media Identifier
+645		1	*** DISABLED *** Pluto AMG Media Identifier Source
+646		0	wmctrl
+647		0	Mozilla Mplayer Plugin
+648		1	Pluto MySQL Wrapper Source
+649	648	0	Pluto MySQL Wrapper
+650		1	LMCE Update System Source
+651	650	0	LMCE Update System
+652		0	Fiire Drivers
+653		1	Pluto MCR Remote Source
+654	653	0	Pluto MCR Remote
+655		0	ntfs-3g
+656		1	Pluto MPlayer Player Source
+657	656	0	Pluto MPlayer Player
+658		0	MPlayer
+659		0	Sun Java 6
+660		0	Wine
+661		0	ffmpeg (pluto)
+662		0	sox
+663		0	xterm
+664		0	spcp8x5 from LMCE SVN
+665		0	libxine1-pluto-ffmpeg
+666		0	ALSA Plugins
+667		0	asterisk-sounds-extra
+668		0	Alsa Kernet Modules
+669		0	3ware 3dm2
+670		0	LAME
+671		1	LinuxMCE Game Plugin Source
+672	671	0	LinuxMCE Game Plugin
+673		1	LinuxMCE Game Player Source
+674	673	0	LinuxMCE Game Player
+675		1	LinuxMCE lmce_game Library Source
+676	675	0	LinuxMCE lmce_game Library
+677		1	LinuxMCE WindowUtils Library Source
+678	677	0	LinuxMCE WindowUtils Library
+679		0	LinuxMCE Game Database
+680		0	LinuxMCE MAME Metadata
+681		0	LinuxMCE MAME Snaps
+682		1	MAME Source
+683	682	0	MAME
+684		1	LinuxMCE EnOcean_TCM120 Source
+685	684	0	LinuxMCE EnOcean_TCM120
+686		1	LinuxMCE DataLogger Plugin Source
+687	686	0	LinuxMCE DataLogger Plugin
+688		1	LinuxMCE lmce_datalog Library Source
+689	688	0	LinuxMCE lmce_datalog Library
+690	691	0	LinuxMCE Generic PC Workstation
+691		1	LinuxMCE Generic PC Workstation Source
+692		0	festival-2
+693		0	festival-voices
+694		0	**DISABLED** UPnP Server
+695		0	Phoenix Solo USB Microphone Configuration
+696	697	0	LinuxMCE Screen Capture Camera
+697		1	LinuxMCE Screen Capture Camera Source
+698		0	(DISABLED) UPnP Server Configuration
+699		0	VDR Plugin Streamdev Server
+700		0	VDR Plugin Streamdev Client
+701		0	MediaTomb UPNP Server
+702		0	LinuxMCE MediaTomb Support
+703		1	LinuxMCE Shoutcast Radio Plugin Source
+704	703	0	LinuxMCE Shoutcast Radio Plugin
+705		0	WiiMote Input Driver
+706		0	LinuxMCE WiiMote Support
+707		1	LinuxMCE Activate Orbiter Plasmoid Source
+708	707	0	LinuxMCE Activate Orbiter Plasmoid
+709		1	IRTrans Ethernet Source
+710	709	0	IRTrans Ethernet
+711		1	Chromoflex LED Stripe Source
+712	711	0	Chromoflex LED Stripe
+713		1	LinuxMCE VistaICM2 Support Source
+714	713	0	LinuxMCE VistaICM2 Support
+715		0	Stella Atari 2600 Emulator
+716		1	MESS Source
+717	716	0	MESS
+718		0	LinuxMCE Skins Titanium
+719		0	LinuxMCE Skins Slate
+720		0	OSD Support
+721		1	LinuxMCE DPMS Monitor Source
+722	721	0	LinuxMCE DPMS Monitor
+723		0	obexftp
+724		0	Perl 5 Compatible Regular Expression Library - C++ runtime files
+725		0	Update Traversal
+726		0	Pluto MythTV Scripts
+727		0	LinuxMCE Skins UIta
+728		0	Pluto HVR-1600
+729		0	libavcodec-unstripped-51
+730	731	0	Pluto CM15A
+731		1	Pluto CM15A Source
+732		0	v4l2 Modules (the driver package)
+733		0	v4l2 Firmware package
+734		0	EXIF/IPTC metadata manipulation library
+735		0	EXIF/IPTC metadata manipulation library development
+736		0	VDR Plugin Xineliboutput
+737		0	VDR xineliboutput-sxfe
+738		0	VDR Plugin Control
+739		0	VDR Plugin Remotetimers
+740		0	VDR Plugin VOMPServer
+741		0	Hulu Desktop
+742		1	LinuxMCE Hulu PlugIn Source
+743	742	0	LinuxMCE Hulu PlugIn
+744		1	LinuxMCE Hulu Player Source
+745	744	0	LinuxMCE Hulu Player
+746		1	Insteon PLM Source
+747	746	0	Insteon PLM
+748		1	LinuxMCE HAI Omni RS232 Panel Support Source
+749	748	0	LinuxMCE HAI Omni RS232 Panel Support
+750		1	HAI Control Program Source
+751	750	0	HAI Control Program
+752		0	PHP Pear Image Graph
+753		0	LinuxMCE DataLogger Database
+754		1	LinuxMCE Picture Viewer Source
+755	754	0	LinuxMCE Picture Viewer
+756		1	LinuxMCE Picture Plugin Source
+757	756	0	LinuxMCE Picture Plugin
+758		1	LinuxMCE Pandora Plugin Source
+759	758	0	LinuxMCE Pandora Plugin
+760		1	MJProxy Source
+761	760	0	MjProxy
+762		0	LinuxMCE Squeezeslave
+763		0	squeezeslave
+764		0	UPnP Internet Gateway Device
+765		0	LinuxMCE UPnP Internet Gateway Device Support
+766		0	PHP IMAGE GRAPH
+767		1	Pluto PLCBUS Source
+768	767	0	Pluto PLCBUS
+769		0	LinuxMCE Hybrid
+770		0	LinuxMCE Plymouth Theme
+771		0	v86d
+772		1	EIB eibd Source
+773	772	0	EIB eibd
+774		0	radvd - IPv6 Router Advertisement Daemon
+775		0	libowfs
+776		1	1-Wire Driver Source
+777	776	0	1-Wire Driver
+778		0	nmap
+779		0	QT4 Development
+780	781	0	LinuxMCE-mediaTagging
+781		1	LinuxMCE-mediaTagging source
+782		1	LinuxMCE OpenLinuxArchitecture (DMX) Source
+783		0	libola
+784		0	ola daemon
+785	782	0	LinuxMCE OpenLinuxArchitecture (DMX)
+786		1	Rain8 Driver Source
+787	786	0	Rain8 Driver
+788		0	Scrot Image Capture Utility
+789		0	OWFS FUSE Driver
+790		0	PHP Pear
+791		1	LinuxMCE AirPlay PlugIn Source
+792	791	0	LinuxMCE AirPlay PlugIn
+793		1	LinuxMCE AirPlay Audio Player Source
+794	793	0	LinuxMCE AirPlay Audio Player
+795		1	LinuxMCE USB GamePad Support Source
+796	795	0	LinuxMCE USB GamePad Support
+797		0	freepbx
+798		0	asterisk
+799		0	libavcodec52
+800		0	libdc1394-22
+801		0	MD Meta Package
+802		0	Tellstick SW package
+803		0	MEncoder
+804		0	LinuxMCE Skins BlueCrystal
+805		0	bcusdk - KNX eibd package
+806		0	xl2tpd
+807		0	openswan
+808		0	DHCP v6 client (wide)
+809		0	netatalk - AppleTalk Filing Protocol
+810		0	avahi - mDNS daemon
+811		0	cups - CUPS printing system
+812		1	LinuxMCE Advanced IP Camera source
+813	812	0	LinuxMCE Advanced IP Camera
+814		0	libmath-basecnv-perl
