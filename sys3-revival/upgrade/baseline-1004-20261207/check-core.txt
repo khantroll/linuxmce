@@ -1,0 +1,63 @@
+== LinuxMCE SYS-3 fix check on dcerouter at 2026-12-07 23:37:41 CST ==
+PASS  S1-sudo   linuxmce passwordless sudo (TEST VM ONLY)
+PASS  S1-fw     Firewall table: core_input tcp 22 from 10.0.2.0/24
+PASS  S1-fw     iptables INPUT accepts ssh from 10.0.2.0/24
+PASS  S1-apt    sources.list uses old-releases for lucid
+PASS  S1-apt    sources.list keeps local deb-cache
+PASS  MythTV    pluto-mythtv-plugin is the +sys3 rebuild (2.0.0.45.13030100000+sys3.cfbaf7bb.14)
+PASS  MythTV    lmce-mythtv-scripts is the +sys3 rebuild (2.0.0.45.13030100000+sys3.cfbaf7bb)
+PASS  MythTV    lmce-windowutils is the +sys3 rebuild (2.0.0.45.13030100000+sys3.cfbaf7bb)
+PASS  MythTV    pluto-mythtv-player is +sys3.2 (2.0.0.45.13030100000+sys3.cfbaf7bb+sys3.2)
+PASS  MythTV    pluto_myth.Picture table exists (reconstructed)
+PASS  Item17    core MythTV Player device 32 enabled
+PASS  Item17    MythTV_Player -d 32 process running
+PASS  Item18    pluto-boot-scripts is +sys3.10 = sys3.4 fixes + F13 postinst + F18 sambahelper + F19 passdb (2.0.0.45.13021827205+sys3.10)
+PASS  Item18    pluto-website-admin is +sys3.4 (2.0.0.45.13022227209+sys3.4)
+PASS  Item18    Timezone_Detect.sh keeps stored location (SYS-3.4 fix)
+PASS  Item18    web admin location save writes Installation.FK_City
+PASS  Item14    lmce-launch-manager is +sys3.3 (2.0.0.45.12081326353+sys3.3)
+PASS  Item14    pluto-boot-scripts files match dpkg md5sums
+PASS  Item14    lmce-launch-manager files match dpkg md5sums
+PASS  Item14    pluto-website-admin files match dpkg md5sums
+PASS  Item2     Restart_MythBackend.sh has restart||start (Upstart) fix
+PASS  Item11    SetupUsers_Homes.sh restores shadow 640 after rewrite
+PASS  Item11    core /etc/shadow is 640 root:shadow
+PASS  Item5     LMCE_Launch_Manager is the DBResult NULL-fix build
+PASS  Item14    pluto.conf PlutoVersion (info) = 2.0.0.45.13021827205+sys3.10
+PASS  Item15    /bin/sh -> bash
+PASS  Item15    debconf dash/sh = false
+PASS  F13       /bin/sh diverted by bash (bash/dash updates do not collide on /bin/sh)
+PASS  F18       sambahelper is a system account (UID < 1000): sambahelper:999
+PASS  F18       smbpasswd sambahelper UID = its Unix UID (Samba can map it; no 'smbpasswd database is corrupt')
+PASS  F19       Samba reads /etc/samba/smbpasswd (passdb backend = smbpasswd)
+PASS  F20       pluto-storage-devices is +sys3.11: StorageDevices_DVD.sh remounts a shared disc when its ID is empty or the dir is unmounted (2.0.0.45.12100126516+sys3.11)
+PASS  F21       pluto-std-plugins is +sys3.12: Media_Plugin ignores Media Inserted from a device the router does not know instead of crashing DCERouter (2.0.0.45.13011127065+sys3.12)
+PASS  Item4     NEED_IDMAPD is yes or empty (empty = Lucid autodetect; /etc/exports present -> idmapd starts)
+PASS  Item4     idmapd running
+PASS  Item3     ntpd has a selected peer
+PASS  Item16    Installation City/State/FK_Country/FK_City all set (Van Buren/AR/840/6998)
+PASS  Item16    Timezone_Detect.sh last boot found location set (no reset)
+PASS  F22       files.d/nis-client uses 'sed -r -i' (upstream 'sed -ir' never deleted 4-digit-UID accounts and left passwd.<pid>r files)
+PASS  F23       MythTvCommon.sh: nightly guide update does not wait forever when the initial guide download never ran (2.0.0.45.13030100000+sys3.cfbaf7bb.14)
+PASS  Repo      deb-cache index carries pluto-mythtv-player 2.0.0.45.13030100000+sys3.cfbaf7bb+sys3.2
+PASS  Repo      deb-cache index carries pluto-boot-scripts 2.0.0.45.13021827205+sys3.10
+PASS  Repo      deb-cache index carries lmce-launch-manager 2.0.0.45.12081326353+sys3.3
+PASS  Repo      deb-cache index carries pluto-mythtv-plugin 2.0.0.45.13030100000+sys3.cfbaf7bb.14
+PASS  Repo      deb-cache index carries pluto-website-admin 2.0.0.45.13022227209+sys3.4
+PASS  Repo      deb-cache index carries pluto-storage-devices 2.0.0.45.12100126516+sys3.11
+PASS  Repo      deb-cache index carries pluto-std-plugins 2.0.0.45.13011127065+sys3.12
+PASS  Repo      deb-cache index carries mce-diskless-tools 2.0.0.45.13020527164+sys3.13
+PASS  MD-UID    MD image mythtv UID:GID matches core (118:123)
+PASS  F17       MD image: no local account below the NIS include line (+...) except pluto_* (SetupUsers_Homes.sh re-adds those; NIS serves them too)
+PASS  F22       MD image /etc has no stray passwd.<pid>r files from the old nis-client
+PASS  Item2     MD image /etc/shadow is 640 root:shadow
+PASS  MD-pkg    MD image pluto-mythtv-player 2.0.0.45.13030100000+sys3.cfbaf7bb+sys3.2 has +sys3.2
+PASS  MD-pkg    MD image pluto-boot-scripts 2.0.0.45.13021827205+sys3.10 has +sys3.10
+PASS  MD-pkg    MD image lmce-launch-manager 2.0.0.45.12081326353+sys3.3 has +sys3.3
+PASS  MD-pkg    MD image pluto-storage-devices 2.0.0.45.12100126516+sys3.11 has +sys3.11
+PASS  Item15    MD image /bin/sh -> bash
+PASS  F13       MD image /bin/sh diverted by bash, debconf dash/sh = false
+PASS  F11       MD image will start idmapd (NEED_IDMAPD not 'no' and nfs4 mounts in fstab -> Lucid autodetect)
+PASS  F18       MD image sambahelper is a system account (UID < 1000; 1000+ belong to core users via NIS): sambahelper:999
+PASS  F19       MD image smb.conf sets passdb backend = smbpasswd (else Samba 3.4 defaults to tdbsam and ignores smbpasswd; the core cannot mount the MD's Optical_*$ share)
+== 0 failure(s) ==

@@ -1,0 +1,10 @@
+information_schema
+asterisk
+mysql
+mythconverg
+pluto_main
+pluto_media
+pluto_mediatomb
+pluto_myth
+pluto_security
+pluto_telecom

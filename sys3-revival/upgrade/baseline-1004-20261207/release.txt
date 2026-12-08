@@ -1,0 +1,8 @@
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 10.04.4 LTS
+Release:	10.04
+Codename:	lucid
+Linux dcerouter 2.6.32-45-generic #104-Ubuntu SMP Tue Feb 19 21:21:41 UTC 2013 i686 GNU/Linux
+VERSION()
+5.1.73-0ubuntu0.10.04.1

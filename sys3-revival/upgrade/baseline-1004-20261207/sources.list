@@ -1,0 +1,20 @@
+deb file:/usr/pluto/deb-cache ./
+
+## 2026-12-06 SYS-3: Ubuntu lucid is EOL; repointed to old-releases.ubuntu.com. Original backed up in /root/sysfixes-bak/apt-20261206/
+## DEAD (checked 2026-12-06): deb.linuxmce.org serves 404 for dists/lucid and dists/20dev_ubuntu (host alive, 10.04 repo removed)
+#deb http://deb.linuxmce.org/ubuntu/ lucid beta2
+#deb http://deb.linuxmce.org/ubuntu/ 20dev_ubuntu  main
+## DEAD: packages.medibuntu.org no longer resolves in DNS
+#deb http://packages.medibuntu.org/  lucid free non-free
+## DEAD: debian.slimdevices.com no longer resolves in DNS
+#deb http://debian.slimdevices.com/ stable  main
+## DEAD: archive.canonical.com has only IPv6 reachable-by-name; no IPv4 connectivity from this VM (partner repo for lucid not on old-releases)
+#deb http://archive.canonical.com/ubuntu lucid partner
+## Replaced: mirror://mirrors.ubuntu.com lucid entries (mirrors list no longer carries lucid)
+#deb mirror://mirrors.ubuntu.com/mirrors.txt  lucid main restricted universe multiverse
+#deb mirror://mirrors.ubuntu.com/mirrors.txt  lucid-updates main restricted universe multiverse
+#deb mirror://mirrors.ubuntu.com/mirrors.txt  lucid-security main restricted universe multiverse
+deb http://old-releases.ubuntu.com/ubuntu lucid main restricted universe multiverse
+deb http://old-releases.ubuntu.com/ubuntu lucid-updates main restricted universe multiverse
+deb http://old-releases.ubuntu.com/ubuntu lucid-security main restricted universe multiverse
+## Fallback if old-releases fails (not active): http://ftp.au.debian.org/ubuntu  -- tested 404 for lucid dists on 2026-12-06
