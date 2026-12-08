@@ -14,6 +14,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | `upgrade/OWNER-TEST-CHECKLIST.md` | Hands-on test list to run on the frozen 10.04 reference and after every upgrade step. |
 | `upgrade/ROUTE-TO-1404-RESEARCH.md` | What the wiki, repo and package servers say about getting from 10.04 to 14.04, the options, and a first view of which fixes carry over. |
 | `upgrade/baseline-1004-20261207/` | Package lists and checker output of the frozen 10.04 reference (the database dumps are on Drive only). |
+| `upgrade/LMCE-1404-BUILD-PLAN.md` | Plan for rebuilding the 14.04 (trusty i386) LinuxMCE packages from source commit ad6fca0e0c: build VM, dead servers and workarounds, build order, how to check against the recovered index. |
 | `test-aids/iptv/` | A software IPTV tuner (MythTV 0.23 Network Recorder fed by a looped UDP stream on the core) for testing recording and Live TV without a capture card. Not part of a normal install. |
 | `patches/sys3.2-mythtv-player/` | `MythTV_Player.cpp/.h` changes: reconnect with backoff, a clean Stop, no "Reset the backend?" loop. |
 | `patches/sys3.3-boot-scripts/` | `Restart_MythBackend.sh` (falls back from Upstart `restart` to `start`) and `SetupUsers_Homes.sh` (resets `/etc/shadow` to 640 root:shadow after the rewrite). |
