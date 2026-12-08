@@ -3,8 +3,10 @@
 -- Back up first: mysqldump mythconverg videosource capturecard cardinput channel record > pre.sql
 INSERT INTO videosource (name,xmltvgrabber,freqtable,useeit) VALUES ('IPTV-Test','tv_grab_lmce_test','default',0);
 SET @src=LAST_INSERT_ID();
+-- Playlist as a local file (2026-12-07, Revival Log item 42): an http:// URL raced Apache at boot
+-- (backend starts first under Upstart; "Loaded 0 channels"). MythTV 0.23 reads file:// URLs directly.
 INSERT INTO capturecard (videodevice,cardtype,hostname,defaultinput,signal_timeout,channel_timeout)
-  VALUES ('http://127.0.0.1/lmce-iptv-test/test.m3u','FREEBOX','dcerouter','MPEG2TS',1000,3000);
+  VALUES ('file:///var/www/lmce-iptv-test/test.m3u','FREEBOX','dcerouter','MPEG2TS',1000,3000);
 SET @card=LAST_INSERT_ID();
 INSERT INTO cardinput (cardid,sourceid,inputname,externalcommand,tunechan,startchan,displayname,dishnet_eit,recpriority,quicktune)
   VALUES (@card,@src,'MPEG2TS','','','1','IPTV-Test',0,0,0);

@@ -8,13 +8,18 @@ Set up on the core 2026-12-07 (Revival Log item 36). Not part of a normal instal
 
 - The core's MythTV is 0.23 (`0.23.0+fixes24158`, built `using_iptv`). Its IPTV
   card type is `FREEBOX`, shown in mythtv-setup as "Network Recorder". The card's
-  `videodevice` is the URL of an M3U playlist, downloaded over HTTP when the
-  backend starts. Entries are `#EXTINF:0,<channum> - <name>` followed by a
+  `videodevice` is the URL of an M3U playlist, read when the backend starts
+  (`http://` or `file://`). The test tuner uses
+  `file:///var/www/lmce-iptv-test/test.m3u`: with an `http://` URL the backend,
+  which Upstart starts before Apache, got "Connection refused" at boot and
+  logged `Loaded 0 channels` (seen 2026-12-07, Revival Log item 42). Entries are `#EXTINF:0,<channum> - <name>` followed by a
   `udp://`, `rtp://`, `rtsp://` or file stream URL. HTTP/HLS stream URLs are not
   supported before MythTV 0.27.
 - `lmce-iptv-teststream.sh` loops an MPEG-2/MP2 transport stream to
   `udp://127.0.0.1:1234` with ffmpeg `-re` (real-time rate).
-- `test.m3u` is served from `/var/www/lmce-iptv-test/test.m3u`.
+- `test.m3u` lives at `/var/www/lmce-iptv-test/test.m3u`.
+- `lmce-iptv-teststream.conf` is an Upstart 0.6.5 job that starts the streamer
+  at boot as `nobody` (same start condition as `mythtv-backend`).
 - `iptv-test-tuner.sql` adds the video source, card, input and one channel,
   and has the removal statements.
 - `tv_grab_lmce_test` is an XMLTV grabber that makes up guide listings for the
@@ -31,7 +36,8 @@ Set up on the core 2026-12-07 (Revival Log item 36). Not part of a normal instal
       -ar 48000 -ac 2 -f mpegts /var/lib/lmce-iptv-test/test.ts
     install -m755 lmce-iptv-teststream.sh /usr/local/sbin/
     cp test.m3u /var/www/lmce-iptv-test/
-    setsid /usr/local/sbin/lmce-iptv-teststream.sh </dev/null >/dev/null 2>&1 &
+    install -m644 lmce-iptv-teststream.conf /etc/init/
+    start lmce-iptv-teststream
     install -m755 tv_grab_lmce_test /usr/local/bin/
     mysql mythconverg < iptv-test-tuner.sql
     restart mythtv-backend
@@ -42,12 +48,20 @@ the backend between 02:00 and 05:00) refreshes the test guide. It needs F23
 (`pluto-mythtv-plugin` +sys3.cfbaf7bb.14); before that fix the nightly update
 never ran on a core whose setup wizard never did an initial guide download.
 
-The streamer is not started at boot. Start it again after a reboot with the
-`setsid` line. Stop it: `pkill -f lmce-iptv-teststream; pkill -f 'ffmpeg -re'`.
+The streamer starts at boot (Upstart job `lmce-iptv-teststream`, added
+2026-12-07, Revival Log item 42). `status|stop|start lmce-iptv-teststream`.
+Remove: `stop lmce-iptv-teststream; rm /etc/init/lmce-iptv-teststream.conf`.
+A tuner set up earlier with the `http://` playlist URL is switched with
+`UPDATE capturecard SET videodevice='file:///var/www/lmce-iptv-test/test.m3u'
+WHERE cardtype='FREEBOX';` then `restart mythtv-backend`.
 
 ## Check
 
-- `/var/log/mythtv/mythbackend.log` shows `IPTVChan(N): Loaded 1 channels from http://127.0.0.1/lmce-iptv-test/test.m3u`.
+- `/var/log/mythtv/mythbackend.log` shows `IPTVChan(N): Loaded 1 channels from file:///var/www/lmce-iptv-test/test.m3u`
+  after every backend start, including right after a reboot.
+- Boot check 2026-12-07: two reboots; job `start/running` as `nobody`, valid TS
+  packets on `udp://127.0.0.1:1234`, channel loaded, and a 2-minute recording
+  ("SYS-3 boot test", 22:34-22:36) made a 10 MB file.
 - A manual recording rule (`record.type=1`, `search=5`) on chanid 2001, then
   `mythbackend --resched`, gives `Started recording` / `Finished recording`,
   a `recorded` row and a file in `/home/public/data/pvr/`, jobqueue
