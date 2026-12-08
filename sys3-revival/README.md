@@ -16,6 +16,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | `upgrade/baseline-1004-20261207/` | Package lists and checker output of the frozen 10.04 reference (the database dumps are on Drive only). |
 | `upgrade/LMCE-1404-BUILD-PLAN.md` | Plan for rebuilding the 14.04 (trusty i386) LinuxMCE packages from source commit ad6fca0e0c: build VM, dead servers and workarounds, build order, how to check against the recovered index. |
 | `upgrade/SQLCVS-SUBSTITUTE.md` | How to replace the dead sqlCVS schema server with a local one seeded from the 10.04 core and the repo, and the 2013-2016 gap to fill. |
+| `upgrade/sqlcvs-delta/` | Measured gap between the 10.04 seed and the 2016 schema (GAP-REPORT-2016.md, 2016 header IDs/columns and the 631 missing IDs as TSV); the delta SQL will go here too. |
 | `upgrade/notes/` | Notes from outside sources to consider when planning upgrades (e.g. the 2008 CocoonTech LinuxMCE thread). |
 | `test-aids/iptv/` | A software IPTV tuner (MythTV 0.23 Network Recorder fed by a looped UDP stream on the core) for testing recording and Live TV without a capture card. Not part of a normal install. |
 | `patches/sys3.2-mythtv-player/` | `MythTV_Player.cpp/.h` changes: reconnect with backoff, a clean Stop, no "Reset the backend?" loop. |
