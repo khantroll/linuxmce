@@ -1,0 +1,2517 @@
+Array	0	PK_Array	long int		0	false
+Array	1	Description	string	30	""	false
+Array	2	Define	string	30	""	false
+Array	3	CommandGroup	short int		0	false
+Array	4	FK_Array_Parent	long int		0	true
+Array	5	psc_id	long int		0	true
+Array	6	psc_batch	long int		0	true
+Array	7	psc_user	long int		0	true
+Array	8	psc_frozen	short int		0	false
+Array	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Array	10	psc_restrict	long int		0	true
+Broadcast	0	PK_Broadcast	long int		0	false
+Broadcast	1	Description	string	50	""	false
+Broadcast	2	Extensions	string	20		true
+Broadcast	3	psc_id	long int		0	true
+Broadcast	4	psc_batch	long int		0	true
+Broadcast	5	psc_user	long int		0	true
+Broadcast	6	psc_frozen	short int		0	false
+Broadcast	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Broadcast	8	psc_restrict	long int		0	true
+Button	0	PK_Button	long int		0	false
+Button	1	Description	string	25	""	false
+Button	2	Define	string	25	""	false
+Button	3	psc_id	long int		0	true
+Button	4	psc_batch	long int		0	true
+Button	5	psc_user	long int		0	true
+Button	6	psc_frozen	short int		0	false
+Button	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Button	8	psc_restrict	long int		0	true
+CachedScreens	0	FK_Orbiter	long int		0	false
+CachedScreens	1	FK_DesignObj	long int		0	false
+CachedScreens	2	Version	long int		0	false
+CachedScreens	3	Modification_LastGen	string	19	"0000-00-00 00:00:00"	false
+CachedScreens	4	ContainsArrays	short int		0	false
+CachedScreens	5	Schema	long int		1	false
+CachedScreens	6	psc_id	long int		0	true
+CachedScreens	7	psc_batch	long int		0	true
+CachedScreens	8	psc_user	long int		0	true
+CachedScreens	9	psc_frozen	short int		0	false
+CachedScreens	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CachedScreens	11	psc_restrict	long int		0	true
+CannedEvents	0	PK_CannedEvents	long int		0	false
+CannedEvents	1	Description	string	100	""	false
+CannedEvents	2	FK_Event	long int		0	false
+CannedEvents	3	bIsAnd	short int		0	false
+CannedEvents	4	bIsNot	short int		0	false
+CannedEvents	5	psc_id	long int		0	true
+CannedEvents	6	psc_batch	long int		0	true
+CannedEvents	7	psc_user	long int		0	true
+CannedEvents	8	psc_frozen	short int		0	false
+CannedEvents	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CannedEvents	10	psc_restrict	long int		0	true
+CannedEvents_CriteriaParmList	0	PK_CannedEvents_CriteriaParmList	long int		0	false
+CannedEvents_CriteriaParmList	1	FK_CannedEvents	long int		0	false
+CannedEvents_CriteriaParmList	2	FK_CriteriaParmList	long int		0	false
+CannedEvents_CriteriaParmList	3	Description	string	100	""	false
+CannedEvents_CriteriaParmList	4	Comments	string	100		true
+CannedEvents_CriteriaParmList	5	Operator	short int		0	false
+CannedEvents_CriteriaParmList	6	Parm	string	20		true
+CannedEvents_CriteriaParmList	7	DefaultValue	string	50		true
+CannedEvents_CriteriaParmList	8	ExtraInfo	string	65535		true
+CannedEvents_CriteriaParmList	9	Required	short int		0	false
+CannedEvents_CriteriaParmList	10	psc_id	long int		0	true
+CannedEvents_CriteriaParmList	11	psc_batch	long int		0	true
+CannedEvents_CriteriaParmList	12	psc_user	long int		0	true
+CannedEvents_CriteriaParmList	13	psc_frozen	short int		0	false
+CannedEvents_CriteriaParmList	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CannedEvents_CriteriaParmList	15	psc_restrict	long int		0	true
+City	0	PK_City	long int		0	false
+City	1	FK_Country	long int		0	false
+City	2	FK_Region	long int		0	true
+City	3	City	string	45		true
+City	4	Latitude	float		0	true
+City	5	Longitude	float		0	true
+City	6	DmaId	short int		0	true
+City	7	County	string	25		true
+City	8	Code	string	4		true
+City	9	FK_TimeZone	long int		0	true
+CommMethod	0	PK_CommMethod	long int		0	false
+CommMethod	1	Description	string	20		true
+CommMethod	2	Define	string	20		true
+CommMethod	3	psc_id	long int		0	true
+CommMethod	4	psc_batch	long int		0	true
+CommMethod	5	psc_user	long int		0	true
+CommMethod	6	psc_frozen	short int		0	false
+CommMethod	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommMethod	8	psc_restrict	long int		0	true
+Command	0	PK_Command	long int		0	false
+Command	1	Description	string	50	""	false
+Command	2	Define	string	50		true
+Command	3	FK_CommandCategory	long int		0	false
+Command	4	AVCommand	short int		0	false
+Command	5	Comments	string	65535		true
+Command	6	Log	short int		1	false
+Command	7	psc_id	long int		0	true
+Command	8	psc_batch	long int		0	true
+Command	9	psc_user	long int		0	true
+Command	10	psc_frozen	short int		0	false
+Command	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Command	12	psc_restrict	long int		0	true
+CommandCategory	0	PK_CommandCategory	long int		0	false
+CommandCategory	1	FK_CommandCategory_Parent	long int		0	true
+CommandCategory	2	Description	string	20		true
+CommandCategory	3	psc_id	long int		0	true
+CommandCategory	4	psc_batch	long int		0	true
+CommandCategory	5	psc_user	long int		0	true
+CommandCategory	6	psc_frozen	short int		0	false
+CommandCategory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandCategory	8	psc_restrict	long int		0	true
+CommandGroup	0	PK_CommandGroup	long int		0	false
+CommandGroup	1	FK_Array	long int		0	true
+CommandGroup	2	FK_Installation	long int		0	true
+CommandGroup	3	Description	string	50	""	false
+CommandGroup	4	Hint	string	30		true
+CommandGroup	5	CanTurnOff	short int		0	false
+CommandGroup	6	AlwaysShow	short int		0	false
+CommandGroup	7	CanBeHidden	short int		0	false
+CommandGroup	8	FK_Criteria_Orbiter	long int		0	true
+CommandGroup	9	FK_DesignObj	long int		0	true
+CommandGroup	10	FK_Template	long int		0	true
+CommandGroup	11	AltID	long int		0	true
+CommandGroup	12	FK_Icon	long int		0	true
+CommandGroup	13	AutoGeneratedDate	string	19	"0000-00-00 00:00:00"	false
+CommandGroup	14	Disabled	short int		0	false
+CommandGroup	15	TemplateParm1	long int		0	true
+CommandGroup	16	TemplateParm2	long int		0	true
+CommandGroup	17	FK_Text	long int		0	true
+CommandGroup	18	psc_id	long int		0	true
+CommandGroup	19	psc_batch	long int		0	true
+CommandGroup	20	psc_user	long int		0	true
+CommandGroup	21	psc_frozen	short int		0	false
+CommandGroup	22	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup	23	psc_restrict	long int		0	true
+CommandGroup_Command	0	PK_CommandGroup_Command	long int		0	false
+CommandGroup_Command	1	FK_CommandGroup	long int		0	false
+CommandGroup_Command	2	FK_Command	long int		0	false
+CommandGroup_Command	3	FK_Device	long int		0	true
+CommandGroup_Command	4	FK_DeviceGroup	long int		0	true
+CommandGroup_Command	5	TurnOff	short int		0	false
+CommandGroup_Command	6	OrderNum	long int		0	true
+CommandGroup_Command	7	DeliveryConfirmation	short int		0	false
+CommandGroup_Command	8	psc_id	long int		0	true
+CommandGroup_Command	9	psc_batch	long int		0	true
+CommandGroup_Command	10	psc_user	long int		0	true
+CommandGroup_Command	11	psc_frozen	short int		0	false
+CommandGroup_Command	12	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_Command	13	psc_restrict	long int		0	true
+CommandGroup_Command_CommandParameter	0	FK_CommandGroup_Command	long int		0	false
+CommandGroup_Command_CommandParameter	1	FK_CommandParameter	long int		0	false
+CommandGroup_Command_CommandParameter	2	IK_CommandParameter	string	65535		true
+CommandGroup_Command_CommandParameter	3	psc_id	long int		0	true
+CommandGroup_Command_CommandParameter	4	psc_batch	long int		0	true
+CommandGroup_Command_CommandParameter	5	psc_user	long int		0	true
+CommandGroup_Command_CommandParameter	6	psc_frozen	short int		0	false
+CommandGroup_Command_CommandParameter	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_Command_CommandParameter	8	psc_restrict	long int		0	true
+CommandGroup_D	0	PK_CommandGroup_D	long int		0	false
+CommandGroup_D	1	FK_Criteria_Orbiter	long int		0	true
+CommandGroup_D	2	psc_id	long int		0	true
+CommandGroup_D	3	psc_batch	long int		0	true
+CommandGroup_D	4	psc_user	long int		0	true
+CommandGroup_D	5	psc_frozen	short int		0	false
+CommandGroup_D	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_D	7	psc_restrict	long int		0	true
+CommandGroup_D_Command	0	PK_CommandGroup_D_Command	long int		0	false
+CommandGroup_D_Command	1	FK_CommandGroup_D	long int		0	false
+CommandGroup_D_Command	2	FK_Command	long int		0	false
+CommandGroup_D_Command	3	FK_DeviceTemplate	long int		0	true
+CommandGroup_D_Command	4	FK_DeviceCategory	long int		0	true
+CommandGroup_D_Command	5	BroadcastLevel	short int		0	true
+CommandGroup_D_Command	6	RelativeToSender	short int		0	true
+CommandGroup_D_Command	7	OrderNum	long int		0	true
+CommandGroup_D_Command	8	DeliveryConfirmation	short int		0	false
+CommandGroup_D_Command	9	psc_id	long int		0	true
+CommandGroup_D_Command	10	psc_batch	long int		0	true
+CommandGroup_D_Command	11	psc_user	long int		0	true
+CommandGroup_D_Command	12	psc_frozen	short int		0	false
+CommandGroup_D_Command	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_D_Command	14	psc_restrict	long int		0	true
+CommandGroup_D_Command_CommandParameter	0	FK_CommandGroup_D_Command	long int		0	false
+CommandGroup_D_Command_CommandParameter	1	FK_CommandParameter	long int		0	false
+CommandGroup_D_Command_CommandParameter	2	IK_CommandParameter	string	65535		true
+CommandGroup_D_Command_CommandParameter	3	psc_id	long int		0	true
+CommandGroup_D_Command_CommandParameter	4	psc_batch	long int		0	true
+CommandGroup_D_Command_CommandParameter	5	psc_user	long int		0	true
+CommandGroup_D_Command_CommandParameter	6	psc_frozen	short int		0	false
+CommandGroup_D_Command_CommandParameter	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_D_Command_CommandParameter	8	psc_restrict	long int		0	true
+CommandGroup_EntertainArea	0	FK_CommandGroup	long int		0	false
+CommandGroup_EntertainArea	1	FK_EntertainArea	long int		0	false
+CommandGroup_EntertainArea	2	Sort	long int		0	false
+CommandGroup_EntertainArea	3	psc_id	long int		0	true
+CommandGroup_EntertainArea	4	psc_batch	long int		0	true
+CommandGroup_EntertainArea	5	psc_user	long int		0	true
+CommandGroup_EntertainArea	6	psc_frozen	short int		0	false
+CommandGroup_EntertainArea	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_EntertainArea	8	psc_restrict	long int		0	true
+CommandGroup_Room	0	FK_CommandGroup	long int		0	false
+CommandGroup_Room	1	FK_Room	long int		0	false
+CommandGroup_Room	2	Sort	long int		0	false
+CommandGroup_Room	3	psc_id	long int		0	true
+CommandGroup_Room	4	psc_batch	long int		0	true
+CommandGroup_Room	5	psc_user	long int		0	true
+CommandGroup_Room	6	psc_frozen	short int		0	false
+CommandGroup_Room	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandGroup_Room	8	psc_restrict	long int		0	true
+CommandParameter	0	PK_CommandParameter	long int		0	false
+CommandParameter	1	Description	string	30	""	false
+CommandParameter	2	Define	string	30	""	false
+CommandParameter	3	Comments	string	255		true
+CommandParameter	4	FK_ParameterType	long int		0	false
+CommandParameter	5	psc_id	long int		0	true
+CommandParameter	6	psc_batch	long int		0	true
+CommandParameter	7	psc_user	long int		0	true
+CommandParameter	8	psc_frozen	short int		0	false
+CommandParameter	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CommandParameter	10	psc_restrict	long int		0	true
+Command_CommandParameter	0	FK_Command	long int		0	false
+Command_CommandParameter	1	FK_CommandParameter	long int		0	false
+Command_CommandParameter	2	Description	string	255		true
+Command_CommandParameter	3	IsOut	short int		0	false
+Command_CommandParameter	4	psc_id	long int		0	true
+Command_CommandParameter	5	psc_batch	long int		0	true
+Command_CommandParameter	6	psc_user	long int		0	true
+Command_CommandParameter	7	psc_frozen	short int		0	false
+Command_CommandParameter	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Command_CommandParameter	9	psc_restrict	long int		0	true
+Command_Pipe	0	FK_Command	long int		0	false
+Command_Pipe	1	FK_Pipe	long int		0	false
+Command_Pipe	2	psc_id	long int		0	true
+Command_Pipe	3	psc_batch	long int		0	true
+Command_Pipe	4	psc_user	long int		0	true
+Command_Pipe	5	psc_frozen	short int		0	false
+Command_Pipe	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Command_Pipe	7	psc_restrict	long int		0	true
+ConfigType	0	PK_ConfigType	long int		0	false
+ConfigType	1	Description	string	65535	""	false
+ConfigType	2	Define	string	65535	""	false
+ConfigType	3	FK_DeviceTemplate	long int		0	true
+ConfigType	4	FK_DeviceCategory	long int		0	true
+ConfigType	5	psc_id	long int		0	true
+ConfigType	6	psc_batch	long int		0	true
+ConfigType	7	psc_user	long int		0	true
+ConfigType	8	psc_frozen	short int		0	false
+ConfigType	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ConfigType	10	psc_restrict	long int		0	true
+ConfigType_File	0	PK_ConfigType_File	long int		0	false
+ConfigType_File	1	FK_ConfigType	long int		0	false
+ConfigType_File	2	InputFile	string	65535	""	false
+ConfigType_File	3	OutputFile	string	65535	""	false
+ConfigType_File	4	EFS	short int		0	false
+ConfigType_File	5	psc_id	long int		0	true
+ConfigType_File	6	psc_batch	long int		0	true
+ConfigType_File	7	psc_user	long int		0	true
+ConfigType_File	8	psc_frozen	short int		0	false
+ConfigType_File	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ConfigType_File	10	psc_restrict	long int		0	true
+ConfigType_Setting	0	PK_ConfigType_Setting	long int		0	false
+ConfigType_Setting	1	FK_ConfigType	long int		0	false
+ConfigType_Setting	2	Description	string	65535	""	false
+ConfigType_Setting	3	psc_id	long int		0	true
+ConfigType_Setting	4	psc_batch	long int		0	true
+ConfigType_Setting	5	psc_user	long int		0	true
+ConfigType_Setting	6	psc_frozen	short int		0	false
+ConfigType_Setting	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ConfigType_Setting	8	psc_restrict	long int		0	true
+ConfigType_Token	0	FK_ConfigType_Setting	long int		0	false
+ConfigType_Token	1	FK_ConfigType_File	long int		0	false
+ConfigType_Token	2	FindStr	string	30	""	false
+ConfigType_Token	3	ReplaceStr	string	65535	""	false
+ConfigType_Token	4	psc_id	long int		0	true
+ConfigType_Token	5	psc_batch	long int		0	true
+ConfigType_Token	6	psc_user	long int		0	true
+ConfigType_Token	7	psc_frozen	short int		0	false
+ConfigType_Token	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ConfigType_Token	9	psc_restrict	long int		0	true
+ConnectorType	0	PK_ConnectorType	long int		0	false
+ConnectorType	1	Description	string	25	""	false
+ConnectorType	2	Define	string	25	""	false
+ConnectorType	3	psc_id	long int		0	true
+ConnectorType	4	psc_batch	long int		0	true
+ConnectorType	5	psc_user	long int		0	true
+ConnectorType	6	psc_frozen	short int		0	false
+ConnectorType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ConnectorType	8	psc_restrict	long int		0	true
+Country	0	PK_Country	long int		0	false
+Country	1	Description	string	30	""	false
+Country	2	Define	string	30	""	false
+Country	3	UsePostalCode	short int		0	false
+Country	4	country_code	string	5		true
+Criteria	0	PK_Criteria	long int		0	false
+Criteria	1	FK_CriteriaParmNesting	long int		0	false
+Criteria	2	FK_CriteriaList	long int		0	false
+Criteria	3	FK_Installation	long int		0	false
+Criteria	4	Description	string	25	""	false
+Criteria	5	Define	string	25	""	false
+Criteria	6	psc_id	long int		0	true
+Criteria	7	psc_batch	long int		0	true
+Criteria	8	psc_user	long int		0	true
+Criteria	9	psc_frozen	short int		0	false
+Criteria	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Criteria	11	psc_restrict	long int		0	true
+CriteriaList	0	PK_CriteriaList	long int		0	false
+CriteriaList	1	Description	string	25	""	false
+CriteriaList	2	Define	string	25	""	false
+CriteriaList	3	psc_id	long int		0	true
+CriteriaList	4	psc_batch	long int		0	true
+CriteriaList	5	psc_user	long int		0	true
+CriteriaList	6	psc_frozen	short int		0	false
+CriteriaList	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CriteriaList	8	psc_restrict	long int		0	true
+CriteriaList_CriteriaParmList	0	FK_CriteriaList	long int		0	false
+CriteriaList_CriteriaParmList	1	FK_CriteriaParmList	long int		0	false
+CriteriaList_CriteriaParmList	2	psc_id	long int		0	true
+CriteriaList_CriteriaParmList	3	psc_batch	long int		0	true
+CriteriaList_CriteriaParmList	4	psc_user	long int		0	true
+CriteriaList_CriteriaParmList	5	psc_frozen	short int		0	false
+CriteriaList_CriteriaParmList	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CriteriaList_CriteriaParmList	7	psc_restrict	long int		0	true
+CriteriaParm	0	PK_CriteriaParm	long int		0	false
+CriteriaParm	1	FK_CriteriaParmNesting	long int		0	false
+CriteriaParm	2	FK_CriteriaParmList	long int		0	false
+CriteriaParm	3	Parm	string	20		true
+CriteriaParm	4	Operator	long int		0	false
+CriteriaParm	5	Value	string	50	""	false
+CriteriaParm	6	FK_CannedEvents_CriteriaParmList	long int		0	true
+CriteriaParm	7	psc_id	long int		0	true
+CriteriaParm	8	psc_batch	long int		0	true
+CriteriaParm	9	psc_user	long int		0	true
+CriteriaParm	10	psc_frozen	short int		0	false
+CriteriaParm	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CriteriaParm	12	psc_restrict	long int		0	true
+CriteriaParmList	0	PK_CriteriaParmList	long int		0	false
+CriteriaParmList	1	FK_ParameterType	long int		0	false
+CriteriaParmList	2	Description	string	25	""	false
+CriteriaParmList	3	Define	string	25	""	false
+CriteriaParmList	4	psc_id	long int		0	true
+CriteriaParmList	5	psc_batch	long int		0	true
+CriteriaParmList	6	psc_user	long int		0	true
+CriteriaParmList	7	psc_frozen	short int		0	false
+CriteriaParmList	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CriteriaParmList	9	psc_restrict	long int		0	true
+CriteriaParmNesting	0	PK_CriteriaParmNesting	long int		0	false
+CriteriaParmNesting	1	FK_CriteriaParmNesting_Parent	long int		0	true
+CriteriaParmNesting	2	IsAnd	short int		0	false
+CriteriaParmNesting	3	IsNot	short int		0	false
+CriteriaParmNesting	4	psc_id	long int		0	true
+CriteriaParmNesting	5	psc_batch	long int		0	true
+CriteriaParmNesting	6	psc_user	long int		0	true
+CriteriaParmNesting	7	psc_frozen	short int		0	false
+CriteriaParmNesting	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+CriteriaParmNesting	9	psc_restrict	long int		0	true
+DHCPDevice	0	PK_DHCPDevice	long int		0	false
+DHCPDevice	1	FK_DeviceTemplate	long int		0	true
+DHCPDevice	2	Mac_Range_Low	unsigned long long		0	false
+DHCPDevice	3	Mac_Range_High	unsigned long long		0	false
+DHCPDevice	4	VendorModelID	string	50		true
+DHCPDevice	5	SerialNumber	string	50		true
+DHCPDevice	6	Parms	string	50		true
+DHCPDevice	7	Category	string	20		true
+DHCPDevice	8	FK_PnpProtocol	long int		0	true
+DHCPDevice	9	PnpDetectionScript	string	25		true
+DHCPDevice	10	FK_DeviceCategory	long int		0	true
+DHCPDevice	11	FK_Manufacturer	long int		0	true
+DHCPDevice	12	Description	string	30		true
+DHCPDevice	13	psc_id	long int		0	true
+DHCPDevice	14	psc_batch	long int		0	true
+DHCPDevice	15	psc_user	long int		0	true
+DHCPDevice	16	psc_frozen	short int		0	false
+DHCPDevice	17	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DHCPDevice	18	psc_restrict	long int		0	true
+DHCPDevice_DeviceData	0	FK_DHCPDevice	long int		0	false
+DHCPDevice_DeviceData	1	FK_DeviceData	long int		0	false
+DHCPDevice_DeviceData	2	IK_DeviceData	string	65535		true
+DHCPDevice_DeviceData	3	psc_id	long int		0	true
+DHCPDevice_DeviceData	4	psc_batch	long int		0	true
+DHCPDevice_DeviceData	5	psc_user	long int		0	true
+DHCPDevice_DeviceData	6	psc_frozen	short int		0	false
+DHCPDevice_DeviceData	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DHCPDevice_DeviceData	8	psc_restrict	long int		0	true
+DataGrid	0	PK_DataGrid	long int		0	false
+DataGrid	1	Description	string	25	""	false
+DataGrid	2	Define	string	25		true
+DataGrid	3	Comments	string	16777215		true
+DataGrid	4	psc_id	long int		0	true
+DataGrid	5	psc_batch	long int		0	true
+DataGrid	6	psc_user	long int		0	true
+DataGrid	7	psc_frozen	short int		0	false
+DataGrid	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DataGrid	9	psc_restrict	long int		0	true
+DesignObj	0	PK_DesignObj	long int		0	false
+DesignObj	1	Description	string	30	""	false
+DesignObj	2	Define	string	30		true
+DesignObj	3	FK_DesignObjType	long int		0	false
+DesignObj	4	FK_DesignObjCategory	long int		0	false
+DesignObj	5	FK_DesignObj_IncludeIfOtherIncluded	long int		0	true
+DesignObj	6	Priority	short int		0	false
+DesignObj	7	KeepGraphicInCache	short int		0	false
+DesignObj	8	AlwaysInclude	short int		0	false
+DesignObj	9	CantGoBack	short int		0	false
+DesignObj	10	CommandsProcessedAtServer	short int		0	false
+DesignObj	11	TimeoutSeconds	short int		0	true
+DesignObj	12	Animate	short int		0	false
+DesignObj	13	FK_StabilityStatus	long int		1	false
+DesignObj	14	CanGoBackToSameScreen	short int		0	false
+DesignObj	15	ScreenType	string	1		true
+DesignObj	16	FK_DesignObj_SubstForSkin	long int		0	true
+DesignObj	17	FK_Skin_SubstForSkin	long int		0	true
+DesignObj	18	psc_id	long int		0	true
+DesignObj	19	psc_batch	long int		0	true
+DesignObj	20	psc_user	long int		0	true
+DesignObj	21	psc_frozen	short int		0	false
+DesignObj	22	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObj	23	psc_restrict	long int		0	true
+DesignObjCategory	0	PK_DesignObjCategory	long int		0	false
+DesignObjCategory	1	FK_DesignObjCategory_Parent	long int		0	true
+DesignObjCategory	2	Description	string	20		true
+DesignObjCategory	3	psc_id	long int		0	true
+DesignObjCategory	4	psc_batch	long int		0	true
+DesignObjCategory	5	psc_user	long int		0	true
+DesignObjCategory	6	psc_frozen	short int		0	false
+DesignObjCategory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjCategory	8	psc_restrict	long int		0	true
+DesignObjParameter	0	PK_DesignObjParameter	long int		0	false
+DesignObjParameter	1	Define	string	20	""	false
+DesignObjParameter	2	Comments	string	255		true
+DesignObjParameter	3	Description	string	20	""	false
+DesignObjParameter	4	FK_ParameterType	long int		0	false
+DesignObjParameter	5	psc_id	long int		0	true
+DesignObjParameter	6	psc_batch	long int		0	true
+DesignObjParameter	7	psc_user	long int		0	true
+DesignObjParameter	8	psc_frozen	short int		0	false
+DesignObjParameter	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjParameter	10	psc_restrict	long int		0	true
+DesignObjType	0	PK_DesignObjType	long int		0	false
+DesignObjType	1	Description	string	30	""	false
+DesignObjType	2	Define	string	30		true
+DesignObjType	3	CanClick	short int		0	false
+DesignObjType	4	ContainsText	short int		0	false
+DesignObjType	5	psc_id	long int		0	true
+DesignObjType	6	psc_batch	long int		0	true
+DesignObjType	7	psc_user	long int		0	true
+DesignObjType	8	psc_frozen	short int		0	false
+DesignObjType	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjType	10	psc_restrict	long int		0	true
+DesignObjType_DesignObjParameter	0	FK_DesignObjType	long int		0	false
+DesignObjType_DesignObjParameter	1	FK_DesignObjParameter	long int		0	false
+DesignObjType_DesignObjParameter	2	Comments	string	65535		true
+DesignObjType_DesignObjParameter	3	psc_id	long int		0	true
+DesignObjType_DesignObjParameter	4	psc_batch	long int		0	true
+DesignObjType_DesignObjParameter	5	psc_user	long int		0	true
+DesignObjType_DesignObjParameter	6	psc_frozen	short int		0	false
+DesignObjType_DesignObjParameter	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjType_DesignObjParameter	8	psc_restrict	long int		0	true
+DesignObjVariation	0	PK_DesignObjVariation	long int		0	false
+DesignObjVariation	1	FK_DesignObj	long int		0	false
+DesignObjVariation	2	FK_UI	long int		0	true
+DesignObjVariation	3	FK_DesignObj_Goto	long int		0	true
+DesignObjVariation	4	FK_CommandGroup_D_OnActivate	long int		0	true
+DesignObjVariation	5	FK_CommandGroup_D_OnLoad	long int		0	true
+DesignObjVariation	6	FK_CommandGroup_D_OnUnload	long int		0	true
+DesignObjVariation	7	FK_CommandGroup_D_OnTimeout	long int		0	true
+DesignObjVariation	8	FK_CommandGroup_D_OnStartup	long int		0	true
+DesignObjVariation	9	FK_CommandGroup_D_OnHighlight	long int		0	true
+DesignObjVariation	10	FK_CommandGroup_D_OnUnhighlight	long int		0	true
+DesignObjVariation	11	FK_EffectType_Selected_WithChange	long int		0	true
+DesignObjVariation	12	FK_EffectType_Selected_NoChange	long int		0	true
+DesignObjVariation	13	FK_EffectType_Highlighted	long int		0	true
+DesignObjVariation	14	FK_Button	long int		0	true
+DesignObjVariation	15	FK_Criteria_Orbiter	long int		0	true
+DesignObjVariation	16	DontResetSelectedState	short int		0	false
+DesignObjVariation	17	FK_StabilityStatus	long int		1	false
+DesignObjVariation	18	RepeatMS	long int		0	false
+DesignObjVariation	19	RepeatParm	short int		0	false
+DesignObjVariation	20	PreserveTransparencies	short int		0	false
+DesignObjVariation	21	psc_id	long int		0	true
+DesignObjVariation	22	psc_batch	long int		0	true
+DesignObjVariation	23	psc_user	long int		0	true
+DesignObjVariation	24	psc_frozen	short int		0	false
+DesignObjVariation	25	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation	26	psc_restrict	long int		0	true
+DesignObjVariation_DesignObj	0	PK_DesignObjVariation_DesignObj	long int		0	false
+DesignObjVariation_DesignObj	1	FK_DesignObjVariation_Parent	long int		0	true
+DesignObjVariation_DesignObj	2	FK_DesignObj_Child	long int		0	true
+DesignObjVariation_DesignObj	3	psc_id	long int		0	true
+DesignObjVariation_DesignObj	4	psc_batch	long int		0	true
+DesignObjVariation_DesignObj	5	psc_user	long int		0	true
+DesignObjVariation_DesignObj	6	psc_frozen	short int		0	false
+DesignObjVariation_DesignObj	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_DesignObj	8	psc_restrict	long int		0	true
+DesignObjVariation_DesignObjParameter	0	FK_DesignObjVariation	long int		0	false
+DesignObjVariation_DesignObjParameter	1	FK_DesignObjParameter	long int		0	false
+DesignObjVariation_DesignObjParameter	2	Value	string	65535		true
+DesignObjVariation_DesignObjParameter	3	FK_Skin	long int		0	true
+DesignObjVariation_DesignObjParameter	4	FK_Language	long int		0	true
+DesignObjVariation_DesignObjParameter	5	Ignore	short int		0	false
+DesignObjVariation_DesignObjParameter	6	psc_id	long int		0	true
+DesignObjVariation_DesignObjParameter	7	psc_batch	long int		0	true
+DesignObjVariation_DesignObjParameter	8	psc_user	long int		0	true
+DesignObjVariation_DesignObjParameter	9	psc_frozen	short int		0	false
+DesignObjVariation_DesignObjParameter	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_DesignObjParameter	11	psc_restrict	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	0	PK_DesignObjVariation_DesignObj_Skin_Language	long int		0	false
+DesignObjVariation_DesignObj_Skin_Language	1	FK_DesignObjVariation_DesignObj	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	2	FK_Skin	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	3	FK_Language	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	4	DisplayOrder	long int		0	false
+DesignObjVariation_DesignObj_Skin_Language	5	X	long int		0	false
+DesignObjVariation_DesignObj_Skin_Language	6	Y	long int		0	false
+DesignObjVariation_DesignObj_Skin_Language	7	Width	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	8	Height	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	9	FK_DesignObj_InsteadOf	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	10	CanBeHidden	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	11	HideByDefault	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	12	RegenerateForEachScreen	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	13	DisplayChildrenBeforeText	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	14	DisplayChildrenBehindBackground	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	15	DontMergeBackground	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	16	IsTabStop	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	17	FK_DesignObj_Up	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	18	FK_DesignObj_Down	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	19	FK_DesignObj_Left	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	20	FK_DesignObj_Right	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	21	sFK_DesignObj_TiedTo	string	14		true
+DesignObjVariation_DesignObj_Skin_Language	22	VisibleStates	string	10		true
+DesignObjVariation_DesignObj_Skin_Language	23	Ignore	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	24	psc_id	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	25	psc_batch	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	26	psc_user	long int		0	true
+DesignObjVariation_DesignObj_Skin_Language	27	psc_frozen	short int		0	false
+DesignObjVariation_DesignObj_Skin_Language	28	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_DesignObj_Skin_Language	29	psc_restrict	long int		0	true
+DesignObjVariation_Text	0	PK_DesignObjVariation_Text	long int		0	false
+DesignObjVariation_Text	1	FK_DesignObjVariation	long int		0	false
+DesignObjVariation_Text	2	FK_Text	long int		0	false
+DesignObjVariation_Text	3	FK_Text_OverrideFromHeader	long int		0	true
+DesignObjVariation_Text	4	psc_id	long int		0	true
+DesignObjVariation_Text	5	psc_batch	long int		0	true
+DesignObjVariation_Text	6	psc_user	long int		0	true
+DesignObjVariation_Text	7	psc_frozen	short int		0	false
+DesignObjVariation_Text	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_Text	9	psc_restrict	long int		0	true
+DesignObjVariation_Text_Skin_Language	0	PK_DesignObjVariation_Text_Skin_Language	long int		0	false
+DesignObjVariation_Text_Skin_Language	1	FK_DesignObjVariation_Text	long int		0	false
+DesignObjVariation_Text_Skin_Language	2	FK_Skin	long int		0	true
+DesignObjVariation_Text_Skin_Language	3	FK_Language	long int		0	true
+DesignObjVariation_Text_Skin_Language	4	X	long int		0	false
+DesignObjVariation_Text_Skin_Language	5	Y	long int		0	false
+DesignObjVariation_Text_Skin_Language	6	Width	long int		0	false
+DesignObjVariation_Text_Skin_Language	7	Height	long int		0	false
+DesignObjVariation_Text_Skin_Language	8	Rotate	long int		0	true
+DesignObjVariation_Text_Skin_Language	9	Opacity	long int		0	true
+DesignObjVariation_Text_Skin_Language	10	FK_HorizAlignment	long int		0	true
+DesignObjVariation_Text_Skin_Language	11	FK_VertAlignment	long int		0	true
+DesignObjVariation_Text_Skin_Language	12	FK_Style	long int		0	true
+DesignObjVariation_Text_Skin_Language	13	PlainBackgroundColor	long int		0	true
+DesignObjVariation_Text_Skin_Language	14	psc_id	long int		0	true
+DesignObjVariation_Text_Skin_Language	15	psc_batch	long int		0	true
+DesignObjVariation_Text_Skin_Language	16	psc_user	long int		0	true
+DesignObjVariation_Text_Skin_Language	17	psc_frozen	short int		0	false
+DesignObjVariation_Text_Skin_Language	18	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_Text_Skin_Language	19	psc_restrict	long int		0	true
+DesignObjVariation_Zone	0	PK_DesignObjVariation_Zone	long int		0	false
+DesignObjVariation_Zone	1	FK_DesignObjVariation	long int		0	true
+DesignObjVariation_Zone	2	FK_Button	long int		0	true
+DesignObjVariation_Zone	3	FK_CommandGroup_D	long int		0	false
+DesignObjVariation_Zone	4	FK_DesignObj_Goto	long int		0	true
+DesignObjVariation_Zone	5	Description	string	20	""	false
+DesignObjVariation_Zone	6	X	long int		0	false
+DesignObjVariation_Zone	7	Y	long int		0	false
+DesignObjVariation_Zone	8	Width	long int		0	false
+DesignObjVariation_Zone	9	Height	long int		0	false
+DesignObjVariation_Zone	10	psc_id	long int		0	true
+DesignObjVariation_Zone	11	psc_batch	long int		0	true
+DesignObjVariation_Zone	12	psc_user	long int		0	true
+DesignObjVariation_Zone	13	psc_frozen	short int		0	false
+DesignObjVariation_Zone	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DesignObjVariation_Zone	15	psc_restrict	long int		0	true
+Device	0	PK_Device	long int		0	false
+Device	1	Disabled	short int		0	false
+Device	2	FK_Room	long int		0	true
+Device	3	FK_Installation	long int		0	true
+Device	4	FK_DesignObj	long int		0	true
+Device	5	Description	string	30	""	false
+Device	6	FK_DeviceTemplate	long int		0	false
+Device	7	FK_Device_ControlledVia	long int		0	true
+Device	8	IPaddress	string	15	""	false
+Device	9	MACaddress	string	17		true
+Device	10	IgnoreOnOff	short int		0	false
+Device	11	FK_Device_RouteTo	long int		0	true
+Device	12	NeedConfigure	short int		1	false
+Device	13	State	string	40	""	false
+Device	14	Status	string	40	""	false
+Device	15	PingTest	short int		0	true
+Device	16	EK_LicensedDevice	long int		0	true
+Device	17	IsNewDevice	short int		1	false
+Device	18	ManuallyConfigureEA	short int		0	false
+Device	19	Registered	short int		0	false
+Device	20	psc_id	long int		0	true
+Device	21	psc_batch	long int		0	true
+Device	22	psc_user	long int		0	true
+Device	23	psc_frozen	short int		0	false
+Device	24	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device	25	psc_restrict	long int		0	true
+DeviceCategory	0	PK_DeviceCategory	long int		0	false
+DeviceCategory	1	FK_DeviceCategory_Parent	long int		0	true
+DeviceCategory	2	Description	string	30		true
+DeviceCategory	3	Define	string	30		true
+DeviceCategory	4	IsAV	short int		0	false
+DeviceCategory	5	psc_id	long int		0	true
+DeviceCategory	6	psc_batch	long int		0	true
+DeviceCategory	7	psc_user	long int		0	true
+DeviceCategory	8	psc_frozen	short int		0	false
+DeviceCategory	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCategory	10	psc_restrict	long int		0	true
+DeviceCategory_DeviceData	0	FK_DeviceCategory	long int		0	false
+DeviceCategory_DeviceData	1	FK_DeviceData	long int		0	false
+DeviceCategory_DeviceData	2	IK_DeviceData	string	65535		true
+DeviceCategory_DeviceData	3	Required	short int		0	false
+DeviceCategory_DeviceData	4	SetByDevice	short int		0	false
+DeviceCategory_DeviceData	5	AllowedToModify	short int		0	false
+DeviceCategory_DeviceData	6	Description	string	65535		true
+DeviceCategory_DeviceData	7	ShowInWizard	short int		1	false
+DeviceCategory_DeviceData	8	ShortDescription	short int		1	false
+DeviceCategory_DeviceData	9	UseDeviceCategoryDefault	short int		0	false
+DeviceCategory_DeviceData	10	psc_id	long int		0	true
+DeviceCategory_DeviceData	11	psc_batch	long int		0	true
+DeviceCategory_DeviceData	12	psc_user	long int		0	true
+DeviceCategory_DeviceData	13	psc_frozen	short int		0	false
+DeviceCategory_DeviceData	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCategory_DeviceData	15	psc_restrict	long int		0	true
+DeviceCategory_Event	0	FK_DeviceCategory	long int		0	false
+DeviceCategory_Event	1	FK_Event	long int		0	false
+DeviceCategory_Event	2	psc_id	long int		0	true
+DeviceCategory_Event	3	psc_batch	long int		0	true
+DeviceCategory_Event	4	psc_user	long int		0	true
+DeviceCategory_Event	5	psc_frozen	short int		0	false
+DeviceCategory_Event	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCategory_Event	7	psc_restrict	long int		0	true
+DeviceCommandGroup	0	PK_DeviceCommandGroup	long int		0	false
+DeviceCommandGroup	1	FK_DeviceCategory	long int		0	true
+DeviceCommandGroup	2	Description	string	35	""	false
+DeviceCommandGroup	3	psc_id	long int		0	true
+DeviceCommandGroup	4	psc_batch	long int		0	true
+DeviceCommandGroup	5	psc_user	long int		0	true
+DeviceCommandGroup	6	psc_frozen	short int		0	false
+DeviceCommandGroup	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCommandGroup	8	psc_restrict	long int		0	true
+DeviceCommandGroup_Command	0	FK_DeviceCommandGroup	long int		0	false
+DeviceCommandGroup_Command	1	FK_Command	long int		0	false
+DeviceCommandGroup_Command	2	Description	string	255		true
+DeviceCommandGroup_Command	3	psc_id	long int		0	true
+DeviceCommandGroup_Command	4	psc_batch	long int		0	true
+DeviceCommandGroup_Command	5	psc_user	long int		0	true
+DeviceCommandGroup_Command	6	psc_frozen	short int		0	false
+DeviceCommandGroup_Command	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCommandGroup_Command	8	psc_restrict	long int		0	true
+DeviceCommandGroup_DeviceCommandGroup_Parent	0	FK_DeviceCommandGroup	long int		0	false
+DeviceCommandGroup_DeviceCommandGroup_Parent	1	FK_DeviceCommandGroup_Parent	long int		0	false
+DeviceCommandGroup_DeviceCommandGroup_Parent	2	psc_id	long int		0	true
+DeviceCommandGroup_DeviceCommandGroup_Parent	3	psc_batch	long int		0	true
+DeviceCommandGroup_DeviceCommandGroup_Parent	4	psc_user	long int		0	true
+DeviceCommandGroup_DeviceCommandGroup_Parent	5	psc_frozen	short int		0	false
+DeviceCommandGroup_DeviceCommandGroup_Parent	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceCommandGroup_DeviceCommandGroup_Parent	7	psc_restrict	long int		0	true
+DeviceData	0	PK_DeviceData	long int		0	false
+DeviceData	1	Description	string	30	""	false
+DeviceData	2	Define	string	30	""	false
+DeviceData	3	FK_ParameterType	long int		0	false
+DeviceData	4	psc_id	long int		0	true
+DeviceData	5	psc_batch	long int		0	true
+DeviceData	6	psc_user	long int		0	true
+DeviceData	7	psc_frozen	short int		0	false
+DeviceData	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceData	9	psc_restrict	long int		0	true
+DeviceGroup	0	PK_DeviceGroup	long int		0	false
+DeviceGroup	1	FK_DeviceGroup_Parent	long int		0	true
+DeviceGroup	2	FK_Installation	long int		0	true
+DeviceGroup	3	Description	string	50	""	false
+DeviceGroup	4	Type	long int		0	true
+DeviceGroup	5	psc_id	long int		0	true
+DeviceGroup	6	psc_batch	long int		0	true
+DeviceGroup	7	psc_user	long int		0	true
+DeviceGroup	8	psc_frozen	short int		0	false
+DeviceGroup	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceGroup	10	psc_restrict	long int		0	true
+DeviceTemplate	0	PK_DeviceTemplate	long int		0	false
+DeviceTemplate	1	Description	string	30	""	false
+DeviceTemplate	2	Comments	string			true
+DeviceTemplate	3	FK_DeviceCategory	long int		0	false
+DeviceTemplate	4	FK_Manufacturer	long int		0	true
+DeviceTemplate	5	Define	string	30	""	false
+DeviceTemplate	6	ImplementsDCE	short int		0	false
+DeviceTemplate	7	IsEmbedded	short int		0	false
+DeviceTemplate	8	CommandLine	string	100		true
+DeviceTemplate	9	IsPlugAndPlay	short int		0	false
+DeviceTemplate	10	IsIPBased	short int		0	false
+DeviceTemplate	11	IsPlugIn	short int		0	false
+DeviceTemplate	12	IRFrequency	long int		0	true
+DeviceTemplate	13	FK_StabilityStatus	long int		0	true
+DeviceTemplate	14	FK_Package	long int		0	true
+DeviceTemplate	15	DestinationDir	string	50		true
+DeviceTemplate	16	FK_Users_Maintainer	long int		1	false
+DeviceTemplate	17	FK_OperatingSystem	long int		0	true
+DeviceTemplate	18	FK_Distro	long int		0	true
+DeviceTemplate	19	InheritsMacFromPC	short int		0	false
+DeviceTemplate	20	ConfigureScript	string	100		true
+DeviceTemplate	21	ManufacturerURL	string	100		true
+DeviceTemplate	22	InternalURLSuffix	string	50		true
+DeviceTemplate	23	WizardURL	string	50		true
+DeviceTemplate	24	FK_Licensing	long int		0	true
+DeviceTemplate	25	FK_InfraredGroup	long int		0	true
+DeviceTemplate	26	FK_CommMethod	long int		0	true
+DeviceTemplate	27	FK_PnpLevel	long int		0	true
+DeviceTemplate	28	HelpURL	string	255		true
+DeviceTemplate	29	psc_id	long int		0	true
+DeviceTemplate	30	psc_batch	long int		0	true
+DeviceTemplate	31	psc_user	long int		0	true
+DeviceTemplate	32	psc_frozen	short int		0	false
+DeviceTemplate	33	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate	34	psc_restrict	long int		0	true
+DeviceTemplate_AV	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_AV	1	IR_PowerDelay	long int		0	false
+DeviceTemplate_AV	2	IR_ModeDelay	long int		0	false
+DeviceTemplate_AV	3	DigitDelay	long int		0	false
+DeviceTemplate_AV	4	TogglePower	long int		0	false
+DeviceTemplate_AV	5	ToggleDSP	long int		0	false
+DeviceTemplate_AV	6	ToggleInput	long int		0	false
+DeviceTemplate_AV	7	ToggleOutput	long int		0	false
+DeviceTemplate_AV	8	NumericEntry	string	4		true
+DeviceTemplate_AV	9	MonitorInputChanges	short int		0	false
+DeviceTemplate_AV	10	RepeatIR	long int		4	false
+DeviceTemplate_AV	11	RepeatVolume	long int		2	false
+DeviceTemplate_AV	12	psc_id	long int		0	true
+DeviceTemplate_AV	13	psc_batch	long int		0	true
+DeviceTemplate_AV	14	psc_user	long int		0	true
+DeviceTemplate_AV	15	psc_frozen	short int		0	false
+DeviceTemplate_AV	16	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_AV	17	psc_restrict	long int		0	true
+DeviceTemplate_DSPMode	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DSPMode	1	FK_Command	long int		0	false
+DeviceTemplate_DSPMode	2	OrderNo	short int		0	false
+DeviceTemplate_DSPMode	3	psc_id	long int		0	true
+DeviceTemplate_DSPMode	4	psc_batch	long int		0	true
+DeviceTemplate_DSPMode	5	psc_user	long int		0	true
+DeviceTemplate_DSPMode	6	psc_frozen	short int		0	false
+DeviceTemplate_DSPMode	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DSPMode	8	psc_restrict	long int		0	true
+DeviceTemplate_DesignObj	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DesignObj	1	FK_DesignObj	long int		0	false
+DeviceTemplate_DesignObj	2	psc_id	long int		0	true
+DeviceTemplate_DesignObj	3	psc_batch	long int		0	true
+DeviceTemplate_DesignObj	4	psc_user	long int		0	true
+DeviceTemplate_DesignObj	5	psc_frozen	short int		0	false
+DeviceTemplate_DesignObj	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DesignObj	7	psc_restrict	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia	0	PK_DeviceTemplate_DeviceCategory_ControlledVia	long int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	1	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	2	FK_DeviceCategory	long int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	3	Description	string	25		true
+DeviceTemplate_DeviceCategory_ControlledVia	4	RerouteMessagesToParent	short int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	5	AutoCreateChildren	short int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	6	psc_id	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia	7	psc_batch	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia	8	psc_user	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia	9	psc_frozen	short int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceCategory_ControlledVia	11	psc_restrict	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	0	FK_DeviceTemplate_DeviceCategory_ControlledVia	long int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	1	FK_Pipe	long int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	2	FK_Command_Input	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	3	FK_Command_Output	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	4	ToChild	short int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	5	psc_id	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	6	psc_batch	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	7	psc_user	long int		0	true
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	8	psc_frozen	short int		0	false
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceCategory_ControlledVia_Pipe	10	psc_restrict	long int		0	true
+DeviceTemplate_DeviceCommandGroup	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DeviceCommandGroup	1	FK_DeviceCommandGroup	long int		0	false
+DeviceTemplate_DeviceCommandGroup	2	psc_id	long int		0	true
+DeviceTemplate_DeviceCommandGroup	3	psc_batch	long int		0	true
+DeviceTemplate_DeviceCommandGroup	4	psc_user	long int		0	true
+DeviceTemplate_DeviceCommandGroup	5	psc_frozen	short int		0	false
+DeviceTemplate_DeviceCommandGroup	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceCommandGroup	7	psc_restrict	long int		0	true
+DeviceTemplate_DeviceData	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DeviceData	1	FK_DeviceData	long int		0	false
+DeviceTemplate_DeviceData	2	IK_DeviceData	string	65535		true
+DeviceTemplate_DeviceData	3	Required	short int		0	true
+DeviceTemplate_DeviceData	4	AllowedToModify	short int		0	true
+DeviceTemplate_DeviceData	5	SetByDevice	short int		0	false
+DeviceTemplate_DeviceData	6	Description	string	65535		true
+DeviceTemplate_DeviceData	7	UseDeviceTemplateDefault	short int		0	false
+DeviceTemplate_DeviceData	8	ShowInWizard	short int		1	false
+DeviceTemplate_DeviceData	9	ShortDescription	string	25		true
+DeviceTemplate_DeviceData	10	psc_id	long int		0	true
+DeviceTemplate_DeviceData	11	psc_batch	long int		0	true
+DeviceTemplate_DeviceData	12	psc_user	long int		0	true
+DeviceTemplate_DeviceData	13	psc_frozen	short int		0	false
+DeviceTemplate_DeviceData	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceData	15	psc_restrict	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia	0	PK_DeviceTemplate_DeviceTemplate_ControlledVia	long int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	1	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	2	FK_DeviceTemplate_ControlledVia	long int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	3	Description	string	25		true
+DeviceTemplate_DeviceTemplate_ControlledVia	4	RerouteMessagesToParent	short int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	5	AutoCreateChildren	short int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	6	psc_id	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia	7	psc_batch	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia	8	psc_user	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia	9	psc_frozen	short int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceTemplate_ControlledVia	11	psc_restrict	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	0	FK_DeviceTemplate_DeviceTemplate_ControlledVia	long int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	1	FK_Pipe	long int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	2	FK_Command_Input	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	3	FK_Command_Output	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	4	ToChild	short int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	5	psc_id	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	6	psc_batch	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	7	psc_user	long int		0	true
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	8	psc_frozen	short int		0	false
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceTemplate_ControlledVia_Pipe	10	psc_restrict	long int		0	true
+DeviceTemplate_DeviceTemplate_Related	0	PK_DeviceTemplate_DeviceTemplate_Related	long int		0	false
+DeviceTemplate_DeviceTemplate_Related	1	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_DeviceTemplate_Related	2	FK_DeviceTemplate_Related	long int		0	false
+DeviceTemplate_DeviceTemplate_Related	3	Value	string	65535		true
+DeviceTemplate_DeviceTemplate_Related	4	psc_id	long int		0	true
+DeviceTemplate_DeviceTemplate_Related	5	psc_batch	long int		0	true
+DeviceTemplate_DeviceTemplate_Related	6	psc_user	long int		0	true
+DeviceTemplate_DeviceTemplate_Related	7	psc_frozen	short int		0	false
+DeviceTemplate_DeviceTemplate_Related	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_DeviceTemplate_Related	9	psc_restrict	long int		0	true
+DeviceTemplate_Event	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_Event	1	FK_Event	long int		0	false
+DeviceTemplate_Event	2	Description	string	255		true
+DeviceTemplate_Event	3	Code	string	65535		true
+DeviceTemplate_Event	4	psc_id	long int		0	true
+DeviceTemplate_Event	5	psc_batch	long int		0	true
+DeviceTemplate_Event	6	psc_user	long int		0	true
+DeviceTemplate_Event	7	psc_frozen	short int		0	false
+DeviceTemplate_Event	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_Event	9	psc_restrict	long int		0	true
+DeviceTemplate_InfraredGroup	0	PK_DeviceTemplate_InfraredGroup	long int		0	false
+DeviceTemplate_InfraredGroup	1	FK_InfraredGroup	long int		0	false
+DeviceTemplate_InfraredGroup	2	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_InfraredGroup	3	psc_id	long int		0	true
+DeviceTemplate_InfraredGroup	4	psc_batch	long int		0	true
+DeviceTemplate_InfraredGroup	5	psc_user	long int		0	true
+DeviceTemplate_InfraredGroup	6	psc_frozen	short int		0	false
+DeviceTemplate_InfraredGroup	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_InfraredGroup	8	psc_restrict	long int		0	true
+DeviceTemplate_Input	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_Input	1	FK_Command	long int		0	false
+DeviceTemplate_Input	2	FK_ConnectorType	long int		0	true
+DeviceTemplate_Input	3	OrderNo	short int		0	false
+DeviceTemplate_Input	4	psc_id	long int		0	true
+DeviceTemplate_Input	5	psc_batch	long int		0	true
+DeviceTemplate_Input	6	psc_user	long int		0	true
+DeviceTemplate_Input	7	psc_frozen	short int		0	false
+DeviceTemplate_Input	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_Input	9	psc_restrict	long int		0	true
+DeviceTemplate_MediaType	0	PK_DeviceTemplate_MediaType	long int		0	false
+DeviceTemplate_MediaType	1	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_MediaType	2	FK_MediaType	long int		0	false
+DeviceTemplate_MediaType	3	CanPlayFromDiskDrive	short int		0	false
+DeviceTemplate_MediaType	4	CanStoreOnServer	short int		0	false
+DeviceTemplate_MediaType	5	CanSetPosition	short int		0	false
+DeviceTemplate_MediaType	6	CanPlayInMultipleAreas	short int		0	false
+DeviceTemplate_MediaType	7	StopOtherMediaInEntArea	short int		0	false
+DeviceTemplate_MediaType	8	Extensions	string	40		true
+DeviceTemplate_MediaType	9	psc_id	long int		0	true
+DeviceTemplate_MediaType	10	psc_batch	long int		0	true
+DeviceTemplate_MediaType	11	psc_user	long int		0	true
+DeviceTemplate_MediaType	12	psc_frozen	short int		0	false
+DeviceTemplate_MediaType	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_MediaType	14	psc_restrict	long int		0	true
+DeviceTemplate_MediaType_DesignObj	0	PK_DeviceTemplate_MediaType_DesignObj	long int		0	false
+DeviceTemplate_MediaType_DesignObj	1	FK_DeviceTemplate_MediaType	long int		0	false
+DeviceTemplate_MediaType_DesignObj	2	FK_Screen	long int		0	false
+DeviceTemplate_MediaType_DesignObj	3	FK_DesignObj_Popup	long int		0	true
+DeviceTemplate_MediaType_DesignObj	4	FK_Screen_FileList	long int		0	true
+DeviceTemplate_MediaType_DesignObj	5	FK_Screen_OSD	long int		0	true
+DeviceTemplate_MediaType_DesignObj	6	FK_Screen_Alt	long int		0	true
+DeviceTemplate_MediaType_DesignObj	7	FK_Screen_Alt_OSD	long int		0	true
+DeviceTemplate_MediaType_DesignObj	8	FK_Screen_OSD_Speed	long int		0	true
+DeviceTemplate_MediaType_DesignObj	9	FK_Screen_OSD_Track	long int		0	true
+DeviceTemplate_MediaType_DesignObj	10	FK_Skin	long int		0	true
+DeviceTemplate_MediaType_DesignObj	11	UIVersion	long int		0	true
+DeviceTemplate_MediaType_DesignObj	12	Description	string	255		true
+DeviceTemplate_MediaType_DesignObj	13	psc_id	long int		0	true
+DeviceTemplate_MediaType_DesignObj	14	psc_batch	long int		0	true
+DeviceTemplate_MediaType_DesignObj	15	psc_user	long int		0	true
+DeviceTemplate_MediaType_DesignObj	16	psc_frozen	short int		0	false
+DeviceTemplate_MediaType_DesignObj	17	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_MediaType_DesignObj	18	psc_restrict	long int		0	true
+DeviceTemplate_Output	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_Output	1	FK_Command	long int		0	false
+DeviceTemplate_Output	2	FK_ConnectorType	long int		0	true
+DeviceTemplate_Output	3	OrderNo	short int		0	false
+DeviceTemplate_Output	4	psc_id	long int		0	true
+DeviceTemplate_Output	5	psc_batch	long int		0	true
+DeviceTemplate_Output	6	psc_user	long int		0	true
+DeviceTemplate_Output	7	psc_frozen	short int		0	false
+DeviceTemplate_Output	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_Output	9	psc_restrict	long int		0	true
+DeviceTemplate_PageSetup	0	FK_DeviceTemplate	long int		0	false
+DeviceTemplate_PageSetup	1	FK_PageSetup	long int		0	false
+DeviceTemplate_PageSetup	2	psc_id	long int		0	true
+DeviceTemplate_PageSetup	3	psc_batch	long int		0	true
+DeviceTemplate_PageSetup	4	psc_user	long int		0	true
+DeviceTemplate_PageSetup	5	psc_frozen	short int		0	false
+DeviceTemplate_PageSetup	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+DeviceTemplate_PageSetup	7	psc_restrict	long int		0	true
+Device_Command	0	FK_Device	long int		0	false
+Device_Command	1	FK_Command	long int		0	false
+Device_Command	2	Sort	short int		0	false
+Device_Command	3	psc_id	long int		0	true
+Device_Command	4	psc_batch	long int		0	true
+Device_Command	5	psc_user	long int		0	true
+Device_Command	6	psc_frozen	short int		0	false
+Device_Command	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_Command	8	psc_restrict	long int		0	true
+Device_CommandGroup	0	FK_Device	long int		0	false
+Device_CommandGroup	1	FK_CommandGroup	long int		0	false
+Device_CommandGroup	2	Sort	long int		0	true
+Device_CommandGroup	3	psc_id	long int		0	true
+Device_CommandGroup	4	psc_batch	long int		0	true
+Device_CommandGroup	5	psc_user	long int		0	true
+Device_CommandGroup	6	psc_frozen	short int		0	false
+Device_CommandGroup	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_CommandGroup	8	psc_restrict	long int		0	true
+Device_DeviceData	0	FK_Device	long int		0	false
+Device_DeviceData	1	FK_DeviceData	long int		0	false
+Device_DeviceData	2	IK_DeviceData	string	65535	""	false
+Device_DeviceData	3	psc_id	long int		0	true
+Device_DeviceData	4	psc_batch	long int		0	true
+Device_DeviceData	5	psc_user	long int		0	true
+Device_DeviceData	6	psc_frozen	short int		0	false
+Device_DeviceData	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_DeviceData	8	psc_restrict	long int		0	true
+Device_DeviceGroup	0	FK_Device	long int		0	false
+Device_DeviceGroup	1	FK_DeviceGroup	long int		0	false
+Device_DeviceGroup	2	psc_id	long int		0	true
+Device_DeviceGroup	3	psc_batch	long int		0	true
+Device_DeviceGroup	4	psc_user	long int		0	true
+Device_DeviceGroup	5	psc_frozen	short int		0	false
+Device_DeviceGroup	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_DeviceGroup	7	psc_restrict	long int		0	true
+Device_Device_Pipe	0	FK_Device_From	long int		0	false
+Device_Device_Pipe	1	FK_Device_To	long int		0	false
+Device_Device_Pipe	2	FK_Pipe	long int		0	false
+Device_Device_Pipe	3	FK_Command_Input	long int		0	true
+Device_Device_Pipe	4	FK_Command_Output	long int		0	true
+Device_Device_Pipe	5	psc_id	long int		0	true
+Device_Device_Pipe	6	psc_batch	long int		0	true
+Device_Device_Pipe	7	psc_user	long int		0	true
+Device_Device_Pipe	8	psc_frozen	short int		0	false
+Device_Device_Pipe	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_Device_Pipe	10	psc_restrict	long int		0	true
+Device_Device_Related	0	FK_Device	long int		0	false
+Device_Device_Related	1	FK_Device_Related	long int		0	false
+Device_Device_Related	2	Value	string	65535		true
+Device_Device_Related	3	psc_id	long int		0	true
+Device_Device_Related	4	psc_batch	long int		0	true
+Device_Device_Related	5	psc_user	long int		0	true
+Device_Device_Related	6	psc_frozen	short int		0	false
+Device_Device_Related	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_Device_Related	8	psc_restrict	long int		0	true
+Device_EntertainArea	0	FK_Device	long int		0	false
+Device_EntertainArea	1	FK_EntertainArea	long int		0	false
+Device_EntertainArea	2	psc_id	long int		0	true
+Device_EntertainArea	3	psc_batch	long int		0	true
+Device_EntertainArea	4	psc_user	long int		0	true
+Device_EntertainArea	5	psc_frozen	short int		0	false
+Device_EntertainArea	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_EntertainArea	7	psc_restrict	long int		0	true
+Device_HouseMode	0	FK_Device	long int		0	false
+Device_HouseMode	1	FK_HouseMode	long int		0	false
+Device_HouseMode	2	FK_Event	long int		0	false
+Device_HouseMode	3	psc_id	long int		0	true
+Device_HouseMode	4	psc_batch	long int		0	true
+Device_HouseMode	5	psc_user	long int		0	true
+Device_HouseMode	6	psc_frozen	short int		0	false
+Device_HouseMode	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_HouseMode	8	psc_restrict	long int		0	true
+Device_MRU	0	PK_Device_MRU	long int		0	false
+Device_MRU	1	FK_Device	long int		0	false
+Device_MRU	2	Filename	string	255		true
+Device_MRU	3	LastUsed	string	19		true
+Device_MRU	4	psc_id	long int		0	true
+Device_MRU	5	psc_batch	long int		0	true
+Device_MRU	6	psc_user	long int		0	true
+Device_MRU	7	psc_frozen	short int		0	false
+Device_MRU	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_MRU	9	psc_restrict	long int		0	true
+Device_Orbiter	0	FK_Device	long int		0	false
+Device_Orbiter	1	FK_Orbiter	long int		0	false
+Device_Orbiter	2	psc_id	long int		0	true
+Device_Orbiter	3	psc_batch	long int		0	true
+Device_Orbiter	4	psc_user	long int		0	true
+Device_Orbiter	5	psc_frozen	short int		0	false
+Device_Orbiter	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_Orbiter	7	psc_restrict	long int		0	true
+Device_QuickStart	0	PK_Device_QuickStart	long int		0	false
+Device_QuickStart	1	FK_Device	long int		0	false
+Device_QuickStart	2	Description	string	50		true
+Device_QuickStart	3	SortOrder	long int		0	true
+Device_QuickStart	4	EK_Picture	long int		0	true
+Device_QuickStart	5	FK_QuickStartTemplate	long int		0	true
+Device_QuickStart	6	psc_id	long int		0	true
+Device_QuickStart	7	psc_batch	long int		0	true
+Device_QuickStart	8	psc_user	long int		0	true
+Device_QuickStart	9	psc_frozen	short int		0	false
+Device_QuickStart	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_QuickStart	11	psc_restrict	long int		0	true
+Device_StartupScript	0	FK_Device	long int		0	false
+Device_StartupScript	1	FK_StartupScript	long int		0	false
+Device_StartupScript	2	Boot_Order	long int		99	false
+Device_StartupScript	3	Background	short int		0	false
+Device_StartupScript	4	Enabled	short int		0	false
+Device_StartupScript	5	Parameter	string	50		true
+Device_StartupScript	6	psc_id	long int		0	true
+Device_StartupScript	7	psc_batch	long int		0	true
+Device_StartupScript	8	psc_user	long int		0	true
+Device_StartupScript	9	psc_frozen	short int		0	false
+Device_StartupScript	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_StartupScript	11	psc_restrict	long int		0	true
+Device_Users	0	FK_Device	long int		0	false
+Device_Users	1	FK_Users	long int		0	false
+Device_Users	2	psc_id	long int		0	true
+Device_Users	3	psc_batch	long int		0	true
+Device_Users	4	psc_user	long int		0	true
+Device_Users	5	psc_frozen	short int		0	false
+Device_Users	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Device_Users	7	psc_restrict	long int		0	true
+Direction	0	PK_Direction	long int		0	false
+Direction	1	Description	string	25	""	false
+Direction	2	Define	string	25	""	false
+Direction	3	psc_id	long int		0	true
+Direction	4	psc_batch	long int		0	true
+Direction	5	psc_user	long int		0	true
+Direction	6	psc_frozen	short int		0	false
+Direction	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Direction	8	psc_restrict	long int		0	true
+Directory	0	PK_Directory	long int		0	false
+Directory	1	Description	string	30	""	false
+Directory	2	Define	string	30		true
+Directory	3	psc_id	long int		0	true
+Directory	4	psc_batch	long int		0	true
+Directory	5	psc_user	long int		0	true
+Directory	6	psc_frozen	short int		0	false
+Directory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Directory	8	psc_restrict	long int		0	true
+Distro	0	PK_Distro	long int		0	false
+Distro	1	Description	string	30	""	false
+Distro	2	Define	string	30		true
+Distro	3	FK_OperatingSystem	long int		0	false
+Distro	4	Installer	string	100		true
+Distro	5	KickStartCD	string	100		true
+Distro	6	Binaries	string	100		true
+Distro	7	SourceCode	string	100		true
+Distro	8	Confirmed	short int		0	false
+Distro	9	Core	short int		0	false
+Distro	10	MediaDirector	short int		0	false
+Distro	11	Orbiter	short int		0	false
+Distro	12	InstallerURL	string	100		true
+Distro	13	psc_id	long int		0	true
+Distro	14	psc_batch	long int		0	true
+Distro	15	psc_user	long int		0	true
+Distro	16	psc_frozen	short int		0	false
+Distro	17	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Distro	18	psc_restrict	long int		0	true
+Document	0	PK_Document	long int		0	false
+Document	1	FK_Document_Parent	long int		0	true
+Document	2	Hidden	short int		0	false
+Document	3	Order	long int		0	false
+Document	4	Title	string	60	""	false
+Document	5	Contents	string			true
+Document	6	psc_id	long int		0	true
+Document	7	psc_batch	long int		0	true
+Document	8	psc_user	long int		0	true
+Document	9	psc_frozen	short int		0	false
+Document	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Document	11	psc_restrict	long int		0	true
+Document_Comment	0	PK_Document_Comment	long int		0	false
+Document_Comment	1	FK_Document	long int		0	false
+Document_Comment	2	FK_Users	long int		0	false
+Document_Comment	3	Comment	string	16777215	""	false
+Document_Comment	4	Date	string	19	"0000-00-00 00:00:00"	false
+Document_Comment	5	psc_id	long int		0	true
+Document_Comment	6	psc_batch	long int		0	true
+Document_Comment	7	psc_user	long int		0	true
+Document_Comment	8	psc_frozen	short int		0	false
+Document_Comment	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Document_Comment	10	psc_restrict	long int		0	true
+Effect	0	PK_Effect	long int		0	false
+Effect	1	Description	string	30	""	false
+Effect	2	Define	string	30		true
+Effect	3	psc_id	long int		0	true
+Effect	4	psc_batch	long int		0	true
+Effect	5	psc_user	long int		0	true
+Effect	6	psc_frozen	short int		0	false
+Effect	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Effect	8	psc_restrict	long int		0	true
+EffectType	0	PK_EffectType	long int		0	false
+EffectType	1	Description	string	30	""	false
+EffectType	2	Define	string	30		true
+EffectType	3	psc_id	long int		0	true
+EffectType	4	psc_batch	long int		0	true
+EffectType	5	psc_user	long int		0	true
+EffectType	6	psc_frozen	short int		0	false
+EffectType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EffectType	8	psc_restrict	long int		0	true
+EffectType_Effect_Skin	0	FK_EffectType	long int		0	false
+EffectType_Effect_Skin	1	FK_Effect	long int		0	false
+EffectType_Effect_Skin	2	FK_Skin	long int		0	false
+EffectType_Effect_Skin	3	psc_id	long int		0	true
+EffectType_Effect_Skin	4	psc_batch	long int		0	true
+EffectType_Effect_Skin	5	psc_user	long int		0	true
+EffectType_Effect_Skin	6	psc_frozen	short int		0	false
+EffectType_Effect_Skin	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EffectType_Effect_Skin	8	psc_restrict	long int		0	true
+EntertainArea	0	PK_EntertainArea	long int		0	false
+EntertainArea	1	FK_Room	long int		0	false
+EntertainArea	2	Only1Stream	short int		0	false
+EntertainArea	3	Description	string	50	""	false
+EntertainArea	4	Private	short int		0	false
+EntertainArea	5	FK_FloorplanObjectType	long int		0	true
+EntertainArea	6	FloorplanInfo	string	65535		true
+EntertainArea	7	psc_id	long int		0	true
+EntertainArea	8	psc_batch	long int		0	true
+EntertainArea	9	psc_user	long int		0	true
+EntertainArea	10	psc_frozen	short int		0	false
+EntertainArea	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EntertainArea	12	psc_restrict	long int		0	true
+Event	0	PK_Event	long int		0	false
+Event	1	FK_EventCategory	long int		0	false
+Event	2	Description	string	25		true
+Event	3	Define	string	25		true
+Event	4	Log	short int		1	false
+Event	5	psc_id	long int		0	true
+Event	6	psc_batch	long int		0	true
+Event	7	psc_user	long int		0	true
+Event	8	psc_frozen	short int		0	false
+Event	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Event	10	psc_restrict	long int		0	true
+EventCategory	0	PK_EventCategory	long int		0	false
+EventCategory	1	FK_EventCategory_Parent	long int		0	true
+EventCategory	2	Description	string	25		true
+EventCategory	3	psc_id	long int		0	true
+EventCategory	4	psc_batch	long int		0	true
+EventCategory	5	psc_user	long int		0	true
+EventCategory	6	psc_frozen	short int		0	false
+EventCategory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EventCategory	8	psc_restrict	long int		0	true
+EventHandler	0	PK_EventHandler	long int		0	false
+EventHandler	1	FK_Event	long int		0	true
+EventHandler	2	TimedEvent	long int		0	true
+EventHandler	3	Description	string	40	""	false
+EventHandler	4	FK_Criteria	long int		0	true
+EventHandler	5	FK_Installation	long int		0	true
+EventHandler	6	FK_CommandGroup	long int		0	true
+EventHandler	7	UserCreated	short int		0	false
+EventHandler	8	FK_CannedEvents	long int		0	true
+EventHandler	9	Disabled	short int		0	false
+EventHandler	10	FK_Template	long int		0	true
+EventHandler	11	TemplateParm1	long int		0	true
+EventHandler	12	TemplateParm2	long int		0	true
+EventHandler	13	OncePerSeconds	long int		0	true
+EventHandler	14	psc_id	long int		0	true
+EventHandler	15	psc_batch	long int		0	true
+EventHandler	16	psc_user	long int		0	true
+EventHandler	17	psc_frozen	short int		0	false
+EventHandler	18	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EventHandler	19	psc_restrict	long int		0	true
+EventParameter	0	PK_EventParameter	long int		0	false
+EventParameter	1	Description	string	25	""	false
+EventParameter	2	Define	string	25	""	false
+EventParameter	3	Comments	string	255		true
+EventParameter	4	FK_ParameterType	long int		0	false
+EventParameter	5	psc_id	long int		0	true
+EventParameter	6	psc_batch	long int		0	true
+EventParameter	7	psc_user	long int		0	true
+EventParameter	8	psc_frozen	short int		0	false
+EventParameter	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+EventParameter	10	psc_restrict	long int		0	true
+Event_EventParameter	0	FK_Event	long int		0	false
+Event_EventParameter	1	FK_EventParameter	long int		0	false
+Event_EventParameter	2	Description	string	255		true
+Event_EventParameter	3	psc_id	long int		0	true
+Event_EventParameter	4	psc_batch	long int		0	true
+Event_EventParameter	5	psc_user	long int		0	true
+Event_EventParameter	6	psc_frozen	short int		0	false
+Event_EventParameter	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Event_EventParameter	8	psc_restrict	long int		0	true
+FAQ	0	PK_FAQ	long int		0	false
+FAQ	1	FK_Package	long int		0	true
+FAQ	2	Summary	string	100		true
+FAQ	3	Content	string	65535		true
+FAQ	4	psc_id	long int		0	true
+FAQ	5	psc_batch	long int		0	true
+FAQ	6	psc_user	long int		0	true
+FAQ	7	psc_frozen	short int		0	false
+FAQ	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+FAQ	9	psc_restrict	long int		0	true
+Firewall	0	PK_Firewall	long int		0	false
+Firewall	1	Place	long int		0	false
+Firewall	2	Matchname	string	65535		true
+Firewall	3	IntIF	string	8		true
+Firewall	4	ExtIF	string	8		true
+Firewall	5	Protocol	string	10	"tcp"	false
+Firewall	6	SourcePort	string	10		true
+Firewall	7	SourcePortEnd	long int		0	false
+Firewall	8	DestinationPort	string	25	"0"	false
+Firewall	9	SourceIP	string	50	""	false
+Firewall	10	DestinationIP	string	50	""	false
+Firewall	11	RuleType	string	50	""	false
+Firewall	12	Disabled	long int		0	false
+Firewall	13	Offline	long int		0	false
+Firewall	14	RPolicy	string	65535		true
+Firewall	15	Description	string	65535		true
+Firewall	16	Bantime	long int		0	false
+Firewall	17	psc_id	long int		0	true
+Firewall	18	psc_batch	long int		0	true
+Firewall	19	psc_user	long int		0	true
+Firewall	20	psc_frozen	short int		0	false
+Firewall	21	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Firewall	22	psc_restrict	long int		0	true
+Floorplan	0	FK_Installation	long int		0	false
+Floorplan	1	Page	long int		0	false
+Floorplan	2	Description	string	50	""	false
+Floorplan	3	FK_Icon	long int		0	true
+Floorplan	4	psc_id	long int		0	true
+Floorplan	5	psc_batch	long int		0	true
+Floorplan	6	psc_user	long int		0	true
+Floorplan	7	psc_frozen	short int		0	false
+Floorplan	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Floorplan	9	psc_restrict	long int		0	true
+FloorplanObjectType	0	PK_FloorplanObjectType	long int		0	false
+FloorplanObjectType	1	FK_FloorplanType	long int		0	false
+FloorplanObjectType	2	Description	string	50	""	false
+FloorplanObjectType	3	Define	string	50	""	false
+FloorplanObjectType	4	Direction	string	4	""	false
+FloorplanObjectType	5	FK_DesignObj_Control	long int		0	true
+FloorplanObjectType	6	Filename	string	200		true
+FloorplanObjectType	7	FillX	long int		0	false
+FloorplanObjectType	8	FillY	long int		0	false
+FloorplanObjectType	9	psc_id	long int		0	true
+FloorplanObjectType	10	psc_batch	long int		0	true
+FloorplanObjectType	11	psc_user	long int		0	true
+FloorplanObjectType	12	psc_frozen	short int		0	false
+FloorplanObjectType	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+FloorplanObjectType	14	psc_restrict	long int		0	true
+FloorplanObjectType_Color	0	PK_FloorplanObjectType_Color	long int		0	false
+FloorplanObjectType_Color	1	FK_FloorplanObjectType	long int		0	false
+FloorplanObjectType_Color	2	Description	string	50	""	false
+FloorplanObjectType_Color	3	Define	string	50	""	false
+FloorplanObjectType_Color	4	Color	long int		0	false
+FloorplanObjectType_Color	5	psc_id	long int		0	true
+FloorplanObjectType_Color	6	psc_batch	long int		0	true
+FloorplanObjectType_Color	7	psc_user	long int		0	true
+FloorplanObjectType_Color	8	psc_frozen	short int		0	false
+FloorplanObjectType_Color	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+FloorplanObjectType_Color	10	psc_restrict	long int		0	true
+FloorplanType	0	PK_FloorplanType	long int		0	false
+FloorplanType	1	Description	string	20	""	false
+FloorplanType	2	Define	string	20	""	false
+FloorplanType	3	psc_id	long int		0	true
+FloorplanType	4	psc_batch	long int		0	true
+FloorplanType	5	psc_user	long int		0	true
+FloorplanType	6	psc_frozen	short int		0	false
+FloorplanType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+FloorplanType	8	psc_restrict	long int		0	true
+HorizAlignment	0	PK_HorizAlignment	long int		0	false
+HorizAlignment	1	Description	string	20	""	false
+HorizAlignment	2	Define	string	20	""	false
+HorizAlignment	3	psc_id	long int		0	true
+HorizAlignment	4	psc_batch	long int		0	true
+HorizAlignment	5	psc_user	long int		0	true
+HorizAlignment	6	psc_frozen	short int		0	false
+HorizAlignment	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+HorizAlignment	8	psc_restrict	long int		0	true
+HouseMode	0	PK_HouseMode	long int		0	false
+HouseMode	1	Description	string	25	""	false
+HouseMode	2	Define	string	25	""	false
+HouseMode	3	psc_id	long int		0	true
+HouseMode	4	psc_batch	long int		0	true
+HouseMode	5	psc_user	long int		0	true
+HouseMode	6	psc_frozen	short int		0	false
+HouseMode	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+HouseMode	8	psc_restrict	long int		0	true
+Household	0	PK_Household	long int		0	false
+Household	1	psc_id	long int		0	true
+Household	2	psc_batch	long int		0	true
+Household	3	psc_user	long int		0	true
+Household	4	psc_frozen	short int		0	false
+Household	5	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Household	6	psc_restrict	long int		0	true
+Household_Installation	0	FK_Household	long int		0	false
+Household_Installation	1	FK_Installation	long int		0	false
+Household_Installation	2	psc_id	long int		0	true
+Household_Installation	3	psc_batch	long int		0	true
+Household_Installation	4	psc_user	long int		0	true
+Household_Installation	5	psc_frozen	short int		0	false
+Household_Installation	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Household_Installation	7	psc_restrict	long int		0	true
+Icon	0	PK_Icon	long int		0	false
+Icon	1	Define	string	25	""	false
+Icon	2	Description	string	25	""	false
+Icon	3	TransparentColor	long int		0	true
+Icon	4	MainFileName	string	50	""	false
+Icon	5	SelectedFileName	string	50		true
+Icon	6	AltFileNames	string	200		true
+Icon	7	BackgroundFileName	string	50		true
+Icon	8	psc_id	long int		0	true
+Icon	9	psc_batch	long int		0	true
+Icon	10	psc_user	long int		0	true
+Icon	11	psc_frozen	short int		0	false
+Icon	12	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Icon	13	psc_restrict	long int		0	true
+Image	0	PK_Image	string	100	""	false
+Image	1	Date	string	19		true
+Image	2	Width	long int		0	false
+Image	3	Height	long int		0	false
+Image	4	psc_id	long int		0	true
+Image	5	psc_batch	long int		0	true
+Image	6	psc_user	long int		0	true
+Image	7	psc_frozen	short int		0	false
+Image	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Image	9	psc_restrict	long int		0	true
+InfraredGroup	0	PK_InfraredGroup	long int		0	false
+InfraredGroup	1	FK_DeviceCategory	long int		0	false
+InfraredGroup	2	FK_Manufacturer	long int		0	false
+InfraredGroup	3	Description	string	50		true
+InfraredGroup	4	FK_CommMethod	long int		1	false
+InfraredGroup	5	psc_id	long int		0	true
+InfraredGroup	6	psc_batch	long int		0	true
+InfraredGroup	7	psc_user	long int		0	true
+InfraredGroup	8	psc_frozen	short int		0	false
+InfraredGroup	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+InfraredGroup	10	psc_restrict	long int		0	true
+InfraredGroup_Command	0	PK_InfraredGroup_Command	long int		0	false
+InfraredGroup_Command	1	FK_InfraredGroup	long int		0	true
+InfraredGroup_Command	2	FK_Command	long int		0	false
+InfraredGroup_Command	3	FK_DeviceTemplate	long int		0	true
+InfraredGroup_Command	4	IRData	string			true
+InfraredGroup_Command	5	OriginalKey	string	20		true
+InfraredGroup_Command	6	psc_id	long int		0	true
+InfraredGroup_Command	7	psc_batch	long int		0	true
+InfraredGroup_Command	8	psc_user	long int		0	true
+InfraredGroup_Command	9	psc_frozen	short int		0	false
+InfraredGroup_Command	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+InfraredGroup_Command	11	psc_restrict	long int		0	true
+InfraredGroup_Command_Preferred	0	FK_InfraredGroup_Command	long int		0	false
+InfraredGroup_Command_Preferred	1	FK_Installation	long int		0	false
+InfraredGroup_Command_Preferred	2	psc_id	long int		0	true
+InfraredGroup_Command_Preferred	3	psc_batch	long int		0	true
+InfraredGroup_Command_Preferred	4	psc_user	long int		0	true
+InfraredGroup_Command_Preferred	5	psc_frozen	short int		0	false
+InfraredGroup_Command_Preferred	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+InfraredGroup_Command_Preferred	7	psc_restrict	long int		0	true
+InstallWizard	0	PK_InstallWizard	long int		0	false
+InstallWizard	1	FK_DeviceTemplate	long int		0	false
+InstallWizard	2	Step	long int		0	false
+InstallWizard	3	Default	short int		0	false
+InstallWizard	4	Comments	string	255		true
+InstallWizard	5	psc_id	long int		0	true
+InstallWizard	6	psc_batch	long int		0	true
+InstallWizard	7	psc_user	long int		0	true
+InstallWizard	8	psc_frozen	short int		0	false
+InstallWizard	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+InstallWizard	10	psc_restrict	long int		0	true
+InstallWizard_Distro	0	PK_InstallWizard_Distro	long int		0	false
+InstallWizard_Distro	1	FK_InstallWizard	long int		0	true
+InstallWizard_Distro	2	FK_OperatingSystem	long int		0	true
+InstallWizard_Distro	3	FK_Distro	long int		0	true
+InstallWizard_Distro	4	FK_DeviceTemplate_Required	long int		0	true
+InstallWizard_Distro	5	Comments	string	16777215	""	false
+InstallWizard_Distro	6	psc_id	long int		0	true
+InstallWizard_Distro	7	psc_batch	long int		0	true
+InstallWizard_Distro	8	psc_user	long int		0	true
+InstallWizard_Distro	9	psc_frozen	short int		0	false
+InstallWizard_Distro	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+InstallWizard_Distro	11	psc_restrict	long int		0	true
+Installation	0	PK_Installation	long int		0	false
+Installation	1	Description	string	20	""	false
+Installation	2	Name	string	30		true
+Installation	3	Address	string	50		true
+Installation	4	City	string	20		true
+Installation	5	State	string	10		true
+Installation	6	Zip	string	10		true
+Installation	7	FK_Country	long int		0	true
+Installation	8	FK_City	long int		0	true
+Installation	9	FK_PostalCode	long int		0	true
+Installation	10	ActivationCode	string	50		true
+Installation	11	LastStatus	string	65535		true
+Installation	12	LastAlive	string	19		true
+Installation	13	isActive	short int		0	false
+Installation	14	FK_Version	long int		0	true
+Installation	15	isMonitored	short int		0	true
+Installation	16	FK_RepositoryType_Source	long int		4	false
+Installation	17	FK_RepositoryType_Binaries	long int		1	false
+Installation	18	psc_id	long int		0	true
+Installation	19	psc_batch	long int		0	true
+Installation	20	psc_user	long int		0	true
+Installation	21	psc_frozen	short int		0	false
+Installation	22	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Installation	23	psc_restrict	long int		0	true
+Installation_RepositorySource_URL	0	FK_Installation	long int		0	false
+Installation_RepositorySource_URL	1	FK_RepositorySource_URL	long int		0	false
+Installation_RepositorySource_URL	2	psc_id	long int		0	true
+Installation_RepositorySource_URL	3	psc_batch	long int		0	true
+Installation_RepositorySource_URL	4	psc_user	long int		0	true
+Installation_RepositorySource_URL	5	psc_frozen	short int		0	false
+Installation_RepositorySource_URL	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Installation_RepositorySource_URL	7	psc_restrict	long int		0	true
+Installation_Users	0	FK_Installation	long int		0	false
+Installation_Users	1	FK_Users	long int		0	false
+Installation_Users	2	userCanModifyInstallation	short int		0	false
+Installation_Users	3	userCanChangeHouseMode	short int		0	true
+Installation_Users	4	psc_id	long int		0	true
+Installation_Users	5	psc_batch	long int		0	true
+Installation_Users	6	psc_user	long int		0	true
+Installation_Users	7	psc_frozen	short int		0	false
+Installation_Users	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Installation_Users	9	psc_restrict	long int		0	true
+Language	0	PK_Language	long int		0	false
+Language	1	Description	string	30	""	false
+Language	2	FK_Language_TextPlacement	long int		0	true
+Language	3	psc_id	long int		0	true
+Language	4	psc_batch	long int		0	true
+Language	5	psc_user	long int		0	true
+Language	6	psc_frozen	short int		0	false
+Language	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Language	8	psc_restrict	long int		0	true
+License	0	PK_License	long int		0	false
+License	1	Description	string	30	""	false
+License	2	Define	string	30	""	false
+License	3	Summary	string	16777215		true
+License	4	URL	string	100		true
+License	5	RequiresPayment	short int		0	false
+License	6	psc_id	long int		0	true
+License	7	psc_batch	long int		0	true
+License	8	psc_user	long int		0	true
+License	9	psc_frozen	short int		0	false
+License	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+License	11	psc_restrict	long int		0	true
+Licensing	0	PK_Licensing	long int		0	false
+Licensing	1	Description	string	60		true
+Licensing	2	RequiresPayment	short int		0	false
+Licensing	3	RecommendsPayment	short int		0	false
+Licensing	4	FreeTrial	short int		0	false
+Licensing	5	psc_id	long int		0	true
+Licensing	6	psc_batch	long int		0	true
+Licensing	7	psc_user	long int		0	true
+Licensing	8	psc_frozen	short int		0	false
+Licensing	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Licensing	10	psc_restrict	long int		0	true
+Manufacturer	0	PK_Manufacturer	long int		0	false
+Manufacturer	1	Description	string	50	""	false
+Manufacturer	2	IRFrequency	long int		0	true
+Manufacturer	3	psc_id	long int		0	true
+Manufacturer	4	psc_batch	long int		0	true
+Manufacturer	5	psc_user	long int		0	true
+Manufacturer	6	psc_frozen	short int		0	false
+Manufacturer	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Manufacturer	8	psc_restrict	long int		0	true
+MediaType	0	PK_MediaType	long int		0	false
+MediaType	1	Define	string	50		true
+MediaType	2	Description	string	50		true
+MediaType	3	FK_DesignObj	long int		0	true
+MediaType	4	DCEAware	short int		0	false
+MediaType	5	Extensions	string	1024		true
+MediaType	6	Subdirectory	string	25	""	false
+MediaType	7	IsExternalTransmission	short int		0	false
+MediaType	8	FK_Pipe	long int		0	true
+MediaType	9	CanBookmark	short int		0	false
+MediaType	10	EK_AttributeType_DefaultSort	long int		0	true
+MediaType	11	psc_id	long int		0	true
+MediaType	12	psc_batch	long int		0	true
+MediaType	13	psc_user	long int		0	true
+MediaType	14	psc_frozen	short int		0	false
+MediaType	15	psc_mod	string	19	"0000-00-00 00:00:00"	false
+MediaType	16	psc_restrict	long int		0	true
+MediaType_Broadcast	0	FK_MediaType	long int		0	false
+MediaType_Broadcast	1	FK_Broadcast	long int		0	false
+MediaType_Broadcast	2	psc_id	long int		0	true
+MediaType_Broadcast	3	psc_batch	long int		0	true
+MediaType_Broadcast	4	psc_user	long int		0	true
+MediaType_Broadcast	5	psc_frozen	short int		0	false
+MediaType_Broadcast	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+MediaType_Broadcast	7	psc_restrict	long int		0	true
+MediaType_DesignObj	0	PK_MediaType_DesignObj	long int		0	false
+MediaType_DesignObj	1	FK_MediaType	long int		0	false
+MediaType_DesignObj	2	FK_Screen	long int		0	false
+MediaType_DesignObj	3	FK_DesignObj_Popup	long int		0	true
+MediaType_DesignObj	4	FK_Screen_FileList	long int		0	true
+MediaType_DesignObj	5	FK_Screen_OSD	long int		0	true
+MediaType_DesignObj	6	FK_Screen_Alt	long int		0	true
+MediaType_DesignObj	7	FK_Screen_Alt_OSD	long int		0	true
+MediaType_DesignObj	8	FK_Screen_OSD_Speed	long int		0	true
+MediaType_DesignObj	9	FK_Screen_OSD_Track	long int		0	true
+MediaType_DesignObj	10	Description	string	50		true
+MediaType_DesignObj	11	FK_Skin	long int		0	true
+MediaType_DesignObj	12	UIVersion	long int		0	true
+MediaType_DesignObj	13	psc_id	long int		0	true
+MediaType_DesignObj	14	psc_batch	long int		0	true
+MediaType_DesignObj	15	psc_user	long int		0	true
+MediaType_DesignObj	16	psc_frozen	short int		0	false
+MediaType_DesignObj	17	psc_mod	string	19	"0000-00-00 00:00:00"	false
+MediaType_DesignObj	18	psc_restrict	long int		0	true
+News	0	PK_News	long int		0	false
+News	1	Date	string	10		true
+News	2	FK_Package	long int		0	true
+News	3	Title	string	40		true
+News	4	ShortSummary	string	255		true
+News	5	FullText	string	16777215		true
+News	6	psc_id	long int		0	true
+News	7	psc_batch	long int		0	true
+News	8	psc_user	long int		0	true
+News	9	psc_frozen	short int		0	false
+News	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+News	11	psc_restrict	long int		0	true
+OperatingSystem	0	PK_OperatingSystem	long int		0	false
+OperatingSystem	1	Description	string	30	""	false
+OperatingSystem	2	Define	string	30		true
+OperatingSystem	3	psc_id	long int		0	true
+OperatingSystem	4	psc_batch	long int		0	true
+OperatingSystem	5	psc_user	long int		0	true
+OperatingSystem	6	psc_frozen	short int		0	false
+OperatingSystem	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+OperatingSystem	8	psc_restrict	long int		0	true
+Orbiter	0	PK_Orbiter	long int		0	false
+Orbiter	1	FloorplanInfo	string	16777215		true
+Orbiter	2	Modification_LastGen	string	19		true
+Orbiter	3	Regen	short int		1	false
+Orbiter	4	Size	string	50		true
+Orbiter	5	RegenInProgress	short int		0	false
+Orbiter	6	RegenStatus	string	50		true
+Orbiter	7	RegenPercent	long int		0	true
+Orbiter	8	ScenariosFloorplans	string	255		true
+Orbiter	9	FirstRegen	short int		0	true
+Orbiter	10	psc_id	long int		0	true
+Orbiter	11	psc_batch	long int		0	true
+Orbiter	12	psc_user	long int		0	true
+Orbiter	13	psc_frozen	short int		0	false
+Orbiter	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Orbiter	15	psc_restrict	long int		0	true
+Orbiter_Users_PasswordReq	0	FK_Orbiter	long int		0	false
+Orbiter_Users_PasswordReq	1	FK_Users	long int		0	false
+Orbiter_Users_PasswordReq	2	psc_id	long int		0	true
+Orbiter_Users_PasswordReq	3	psc_batch	long int		0	true
+Orbiter_Users_PasswordReq	4	psc_user	long int		0	true
+Orbiter_Users_PasswordReq	5	psc_frozen	short int		0	false
+Orbiter_Users_PasswordReq	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Orbiter_Users_PasswordReq	7	psc_restrict	long int		0	true
+Orbiter_Variable	0	FK_Orbiter	long int		0	false
+Orbiter_Variable	1	FK_Variable	long int		0	false
+Orbiter_Variable	2	Value	string	50		true
+Orbiter_Variable	3	psc_id	long int		0	true
+Orbiter_Variable	4	psc_batch	long int		0	true
+Orbiter_Variable	5	psc_user	long int		0	true
+Orbiter_Variable	6	psc_frozen	short int		0	false
+Orbiter_Variable	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Orbiter_Variable	8	psc_restrict	long int		0	true
+Package	0	PK_Package	long int		0	false
+Package	1	Description	string	255	""	false
+Package	2	FK_PackageType	long int		0	true
+Package	3	FK_Package_Sourcecode	long int		0	true
+Package	4	IsSource	short int		0	false
+Package	5	NonExecutable	short int		0	false
+Package	6	HomePage	string	100		true
+Package	7	FK_License	long int		0	true
+Package	8	FK_Manufacturer	long int		0	true
+Package	9	HelpURL	string	255		true
+Package	10	HelpURL_UsersManual	string	255		true
+Package	11	HelpURL_ProgrammersGuide	string	255		true
+Package	12	Comments	string	65535		true
+Package	13	psc_id	long int		0	true
+Package	14	psc_batch	long int		0	true
+Package	15	psc_user	long int		0	true
+Package	16	psc_frozen	short int		0	false
+Package	17	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package	18	psc_restrict	long int		0	true
+PackageType	0	PK_PackageType	long int		0	false
+PackageType	1	Description	string	30	""	false
+PackageType	2	Define	string	30		true
+PackageType	3	psc_id	long int		0	true
+PackageType	4	psc_batch	long int		0	true
+PackageType	5	psc_user	long int		0	true
+PackageType	6	psc_frozen	short int		0	false
+PackageType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PackageType	8	psc_restrict	long int		0	true
+Package_Compat	0	PK_Package_Compat	long int		0	false
+Package_Compat	1	FK_Package	long int		0	false
+Package_Compat	2	FK_Distro	long int		0	true
+Package_Compat	3	FK_OperatingSystem	long int		0	true
+Package_Compat	4	psc_id	long int		0	true
+Package_Compat	5	psc_batch	long int		0	true
+Package_Compat	6	psc_user	long int		0	true
+Package_Compat	7	psc_frozen	short int		0	false
+Package_Compat	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Compat	9	psc_restrict	long int		0	true
+Package_Device	0	FK_Package	long int		0	false
+Package_Device	1	FK_Device	long int		0	false
+Package_Device	2	Version	string	30		true
+Package_Device	3	InstallDate	string	19		true
+Package_Device	4	psc_id	long int		0	true
+Package_Device	5	psc_batch	long int		0	true
+Package_Device	6	psc_user	long int		0	true
+Package_Device	7	psc_frozen	short int		0	false
+Package_Device	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Device	9	psc_restrict	long int		0	true
+Package_Directory	0	PK_Package_Directory	long int		0	false
+Package_Directory	1	FK_Package	long int		0	false
+Package_Directory	2	FK_Directory	long int		0	false
+Package_Directory	3	FK_OperatingSystem	long int		0	true
+Package_Directory	4	FK_Distro	long int		0	true
+Package_Directory	5	Path	string	255	""	false
+Package_Directory	6	InputPath	string	255		true
+Package_Directory	7	FlipSource	short int		0	false
+Package_Directory	8	GenerateDoxygen	short int		0	false
+Package_Directory	9	psc_id	long int		0	true
+Package_Directory	10	psc_batch	long int		0	true
+Package_Directory	11	psc_user	long int		0	true
+Package_Directory	12	psc_frozen	short int		0	false
+Package_Directory	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Directory	14	psc_restrict	long int		0	true
+Package_Directory_File	0	PK_Package_Directory_File	long int		0	false
+Package_Directory_File	1	FK_Package_Directory	long int		0	false
+Package_Directory_File	2	FK_OperatingSystem	long int		0	true
+Package_Directory_File	3	FK_Distro	long int		0	true
+Package_Directory_File	4	File	string	255	""	false
+Package_Directory_File	5	Search	string	255		true
+Package_Directory_File	6	MakeCommand	string	255		true
+Package_Directory_File	7	psc_id	long int		0	true
+Package_Directory_File	8	psc_batch	long int		0	true
+Package_Directory_File	9	psc_user	long int		0	true
+Package_Directory_File	10	psc_frozen	short int		0	false
+Package_Directory_File	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Directory_File	12	psc_restrict	long int		0	true
+Package_Package	0	FK_Package	long int		0	false
+Package_Package	1	FK_Package_DependsOn	long int		0	false
+Package_Package	2	OnlyToBuild	short int		0	false
+Package_Package	3	PreDependency	short int		0	false
+Package_Package	4	psc_id	long int		0	true
+Package_Package	5	psc_batch	long int		0	true
+Package_Package	6	psc_user	long int		0	true
+Package_Package	7	psc_frozen	short int		0	false
+Package_Package	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Package	9	psc_restrict	long int		0	true
+Package_Source	0	PK_Package_Source	long int		0	false
+Package_Source	1	FK_Package	long int		0	false
+Package_Source	2	Name	string	255		true
+Package_Source	3	FK_RepositorySource	long int		0	false
+Package_Source	4	Repository	string	65535		true
+Package_Source	5	Version	string	30		true
+Package_Source	6	Parms	string	30		true
+Package_Source	7	Replaces	string	255		true
+Package_Source	8	Conflicts	string	255		true
+Package_Source	9	Provides	string	255		true
+Package_Source	10	psc_id	long int		0	true
+Package_Source	11	psc_batch	long int		0	true
+Package_Source	12	psc_user	long int		0	true
+Package_Source	13	psc_frozen	short int		0	false
+Package_Source	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Source	15	psc_restrict	long int		0	true
+Package_Source_Compat	0	PK_Package_Source_Compat	long int		0	false
+Package_Source_Compat	1	FK_Package_Source	long int		0	false
+Package_Source_Compat	2	FK_OperatingSystem	long int		0	true
+Package_Source_Compat	3	FK_Distro	long int		0	true
+Package_Source_Compat	4	MustBuildFromSource	short int		0	false
+Package_Source_Compat	5	Comments	string	255		true
+Package_Source_Compat	6	psc_id	long int		0	true
+Package_Source_Compat	7	psc_batch	long int		0	true
+Package_Source_Compat	8	psc_user	long int		0	true
+Package_Source_Compat	9	psc_frozen	short int		0	false
+Package_Source_Compat	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Source_Compat	11	psc_restrict	long int		0	true
+Package_Users	0	FK_Package	long int		0	false
+Package_Users	1	FK_Users	long int		0	false
+Package_Users	2	Administrator	short int		0	false
+Package_Users	3	Comments	string	16777215		true
+Package_Users	4	psc_id	long int		0	true
+Package_Users	5	psc_batch	long int		0	true
+Package_Users	6	psc_user	long int		0	true
+Package_Users	7	psc_frozen	short int		0	false
+Package_Users	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Package_Users	9	psc_restrict	long int		0	true
+Package_Version	0	FK_Package	long int		0	false
+Package_Version	1	FK_Version	long int		0	false
+Package_Version	2	Comments	string			true
+Package_Version	3	psc_id	long int		0	true
+Package_Version	4	psc_batch	long int		0	true
+Package_Version	5	psc_user	long int		0	true
+Package_Version	6	psc_frozen	short int		0	false
+Package_Version	7	psc_mod	string	19		true
+Package_Version	8	psc_restrict	long int		0	true
+PageSetup	0	PK_PageSetup	long int		0	false
+PageSetup	1	FK_PageSetup_Parent	long int		0	true
+PageSetup	2	Website	short int		0	false
+PageSetup	3	OrderNum	long int		0	false
+PageSetup	4	FK_Package	long int		0	true
+PageSetup	5	Description	string	100	""	false
+PageSetup	6	pageURL	string	255	""	false
+PageSetup	7	showInTopMenu	short int		0	false
+PageSetup	8	psc_id	long int		0	true
+PageSetup	9	psc_batch	long int		0	true
+PageSetup	10	psc_user	long int		0	true
+PageSetup	11	psc_frozen	short int		0	false
+PageSetup	12	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PageSetup	13	psc_restrict	long int		0	true
+PaidLicense	0	PK_PaidLicense	long int		0	false
+PaidLicense	1	FK_Device	long int		0	true
+PaidLicense	2	UseWithoutLicense	short int		0	true
+PaidLicense	3	ValidUntil	string	19		true
+PaidLicense	4	FK_Package	long int		0	true
+PaidLicense	5	FK_License	long int		0	true
+PaidLicense	6	ReferenceNumber	string	25		true
+PaidLicense	7	Username	string	25		true
+PaidLicense	8	Password	string	25		true
+PaidLicense	9	Key	string	65535		true
+PaidLicense	10	psc_id	long int		0	true
+PaidLicense	11	psc_batch	long int		0	true
+PaidLicense	12	psc_user	long int		0	true
+PaidLicense	13	psc_frozen	short int		0	false
+PaidLicense	14	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PaidLicense	15	psc_restrict	long int		0	true
+ParameterType	0	PK_ParameterType	long int		0	false
+ParameterType	1	Description	string	20	""	false
+ParameterType	2	Define	string	20		true
+ParameterType	3	CPPType	string	10		true
+ParameterType	4	psc_id	long int		0	true
+ParameterType	5	psc_batch	long int		0	true
+ParameterType	6	psc_user	long int		0	true
+ParameterType	7	psc_frozen	short int		0	false
+ParameterType	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+ParameterType	9	psc_restrict	long int		0	true
+PhoneLineType	0	PK_PhoneLineType	long int		0	false
+PhoneLineType	1	Description	string	25	""	false
+PhoneLineType	2	Define	string	25	""	false
+PhoneLineType	3	psc_id	long int		0	true
+PhoneLineType	4	psc_batch	long int		0	true
+PhoneLineType	5	psc_user	long int		0	true
+PhoneLineType	6	psc_frozen	short int		0	false
+PhoneLineType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PhoneLineType	8	psc_restrict	long int		0	true
+Pipe	0	PK_Pipe	long int		0	false
+Pipe	1	Description	string	50	""	false
+Pipe	2	Define	string	50		true
+Pipe	3	psc_id	long int		0	true
+Pipe	4	psc_batch	long int		0	true
+Pipe	5	psc_user	long int		0	true
+Pipe	6	psc_frozen	short int		0	false
+Pipe	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Pipe	8	psc_restrict	long int		0	true
+PnpLevel	0	PK_PnpLevel	long int		0	false
+PnpLevel	1	Description	string	255		true
+PnpLevel	2	Define	string	255		true
+PnpLevel	3	psc_id	long int		0	true
+PnpLevel	4	psc_batch	long int		0	true
+PnpLevel	5	psc_user	long int		0	true
+PnpLevel	6	psc_frozen	short int		0	false
+PnpLevel	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PnpLevel	8	psc_restrict	long int		0	true
+PnpProtocol	0	PK_PnpProtocol	long int		0	false
+PnpProtocol	1	Description	string	20		true
+PnpProtocol	2	Define	string	20		true
+PnpProtocol	3	psc_id	long int		0	true
+PnpProtocol	4	psc_batch	long int		0	true
+PnpProtocol	5	psc_user	long int		0	true
+PnpProtocol	6	psc_frozen	short int		0	false
+PnpProtocol	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PnpProtocol	8	psc_restrict	long int		0	true
+PnpQueue	0	PK_PnpQueue	long int		0	false
+PnpQueue	1	DetectedDate	string	19		true
+PnpQueue	2	VendorModelId	string	60		true
+PnpQueue	3	Path	string	60		true
+PnpQueue	4	IPaddress	string	15		true
+PnpQueue	5	MACaddress	string	17		true
+PnpQueue	6	Category	string	100		true
+PnpQueue	7	SerialNumber	string	255		true
+PnpQueue	8	FK_CommMethod	long int		0	true
+PnpQueue	9	FK_PnpProtocol	long int		0	true
+PnpQueue	10	FK_DeviceTemplate	long int		0	true
+PnpQueue	11	FK_Device_Created	long int		0	true
+PnpQueue	12	FK_Device_Reported	long int		0	true
+PnpQueue	13	Signature	string	20		true
+PnpQueue	14	Removed	long int		0	true
+PnpQueue	15	Stage	short int		0	true
+PnpQueue	16	Processed	short int		0	true
+PnpQueue	17	Parms	string	255		true
+PnpQueue	18	Description	string	255		true
+PnpQueue	19	psc_id	long int		0	true
+PnpQueue	20	psc_batch	long int		0	true
+PnpQueue	21	psc_user	long int		0	true
+PnpQueue	22	psc_frozen	short int		0	false
+PnpQueue	23	psc_mod	string	19	"0000-00-00 00:00:00"	false
+PnpQueue	24	psc_restrict	long int		0	true
+PostalCode	0	PK_PostalCode	long int		0	false
+PostalCode	1	PostalCode	string	10	""	false
+PostalCode	2	Long	string	10	""	false
+PostalCode	3	Lat	string	10		true
+PostalCode	4	City	string	60		true
+PostalCode	5	State	string	2		true
+PostalCode	6	County	string	60		true
+PostalCode	7	FK_City	long int		0	true
+PostalCode	8	FK_Country	long int		0	false
+QuickStartCategory	0	PK_QuickStartCategory	long int		0	false
+QuickStartCategory	1	FK_QuickStartCategory_Parent	long int		0	true
+QuickStartCategory	2	Description	string	40		true
+QuickStartCategory	3	psc_id	long int		0	true
+QuickStartCategory	4	psc_batch	long int		0	true
+QuickStartCategory	5	psc_user	long int		0	true
+QuickStartCategory	6	psc_frozen	short int		0	false
+QuickStartCategory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+QuickStartCategory	8	psc_restrict	long int		0	true
+QuickStartTemplate	0	PK_QuickStartTemplate	long int		0	false
+QuickStartTemplate	1	Description	string	50		true
+QuickStartTemplate	2	FK_QuickStartCategory	long int		0	true
+QuickStartTemplate	3	FK_Package	long int		0	true
+QuickStartTemplate	4	Binary	string	70		true
+QuickStartTemplate	5	Arguments	string	255		true
+QuickStartTemplate	6	Homepage	string	255		true
+QuickStartTemplate	7	Icon	string	255		true
+QuickStartTemplate	8	WindowClass	string	255		true
+QuickStartTemplate	9	FK_DesignObj	long int		0	true
+QuickStartTemplate	10	FK_DesignObj_OSD	long int		0	true
+QuickStartTemplate	11	psc_id	long int		0	true
+QuickStartTemplate	12	psc_batch	long int		0	true
+QuickStartTemplate	13	psc_user	long int		0	true
+QuickStartTemplate	14	psc_frozen	short int		0	false
+QuickStartTemplate	15	psc_mod	string	19	"0000-00-00 00:00:00"	false
+QuickStartTemplate	16	psc_restrict	long int		0	true
+Region	0	PK_Region	long int		0	false
+Region	1	FK_Country	long int		0	false
+Region	2	Region	string	45		true
+Region	3	Code	string	8		true
+Region	4	ADM1Code	string	4		true
+RemoteControl	0	PK_RemoteControl	long int		0	false
+RemoteControl	1	FK_Orbiter	long int		0	true
+RemoteControl	2	FK_DeviceTemplate_MediaType_DesignObj	long int		0	true
+RemoteControl	3	FK_MediaType_DesignObj	long int		0	true
+RemoteControl	4	psc_id	long int		0	true
+RemoteControl	5	psc_batch	long int		0	true
+RemoteControl	6	psc_user	long int		0	true
+RemoteControl	7	psc_frozen	short int		0	false
+RemoteControl	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RemoteControl	9	psc_restrict	long int		0	true
+RemoteMapping	0	PK_RemoteMapping	long int		0	false
+RemoteMapping	1	Description	string	40		true
+RemoteMapping	2	ScreenType	string	1		true
+RemoteMapping	3	RemoteLayout	string	1		true
+RemoteMapping	4	Mapping	string	65535		true
+RemoteMapping	5	psc_id	long int		0	true
+RemoteMapping	6	psc_batch	long int		0	true
+RemoteMapping	7	psc_user	long int		0	true
+RemoteMapping	8	psc_frozen	short int		0	false
+RemoteMapping	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RemoteMapping	10	psc_restrict	long int		0	true
+RepositorySource	0	PK_RepositorySource	long int		0	false
+RepositorySource	1	FK_OperatingSystem	long int		0	true
+RepositorySource	2	FK_Distro	long int		0	true
+RepositorySource	3	FK_RepositoryType	long int		1	false
+RepositorySource	4	Description	string	30	""	false
+RepositorySource	5	Define	string	30		true
+RepositorySource	6	Instructions	string	16777215		true
+RepositorySource	7	psc_id	long int		0	true
+RepositorySource	8	psc_batch	long int		0	true
+RepositorySource	9	psc_user	long int		0	true
+RepositorySource	10	psc_frozen	short int		0	false
+RepositorySource	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RepositorySource	12	psc_restrict	long int		0	true
+RepositorySource_URL	0	PK_RepositorySource_URL	long int		0	false
+RepositorySource_URL	1	FK_RepositorySource	long int		0	false
+RepositorySource_URL	2	URL	string	255	""	false
+RepositorySource_URL	3	FK_Country	long int		0	true
+RepositorySource_URL	4	Username	string	30		true
+RepositorySource_URL	5	Password	string	30	""	false
+RepositorySource_URL	6	Comments	string	30		true
+RepositorySource_URL	7	psc_id	long int		0	true
+RepositorySource_URL	8	psc_batch	long int		0	true
+RepositorySource_URL	9	psc_user	long int		0	true
+RepositorySource_URL	10	psc_frozen	short int		0	false
+RepositorySource_URL	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RepositorySource_URL	12	psc_restrict	long int		0	true
+RepositoryType	0	PK_RepositoryType	long int		0	false
+RepositoryType	1	Description	string	30	""	false
+RepositoryType	2	Define	string	30		true
+RepositoryType	3	SourceOnly	short int		0	true
+RepositoryType	4	PathToFile	string	50		true
+RepositoryType	5	Instructions	string	255		true
+RepositoryType	6	psc_id	long int		0	true
+RepositoryType	7	psc_batch	long int		0	true
+RepositoryType	8	psc_user	long int		0	true
+RepositoryType	9	psc_frozen	short int		0	false
+RepositoryType	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RepositoryType	11	psc_restrict	long int		0	true
+Room	0	PK_Room	long int		0	false
+Room	1	FK_Installation	long int		0	false
+Room	2	FK_RoomType	long int		0	true
+Room	3	Description	string	30	""	false
+Room	4	FK_Icon	long int		0	true
+Room	5	ManuallyConfigureEA	short int		0	false
+Room	6	HideFromOrbiter	short int		0	false
+Room	7	FK_FloorplanObjectType	long int		0	true
+Room	8	FloorplanInfo	string	65535		true
+Room	9	psc_id	long int		0	true
+Room	10	psc_batch	long int		0	true
+Room	11	psc_user	long int		0	true
+Room	12	psc_frozen	short int		0	false
+Room	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Room	14	psc_restrict	long int		0	true
+RoomType	0	PK_RoomType	long int		0	false
+RoomType	1	Description	string	25	""	false
+RoomType	2	Define	string	25	""	false
+RoomType	3	psc_id	long int		0	true
+RoomType	4	psc_batch	long int		0	true
+RoomType	5	psc_user	long int		0	true
+RoomType	6	psc_frozen	short int		0	false
+RoomType	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+RoomType	8	psc_restrict	long int		0	true
+Room_Users	0	PK_Room_Users	long int		0	false
+Room_Users	1	FK_Room	long int		0	true
+Room_Users	2	FK_Users	long int		0	true
+Room_Users	3	FK_Orbiter	long int		0	true
+Room_Users	4	psc_id	long int		0	true
+Room_Users	5	psc_batch	long int		0	true
+Room_Users	6	psc_user	long int		0	true
+Room_Users	7	psc_frozen	short int		0	false
+Room_Users	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Room_Users	9	psc_restrict	long int		0	true
+Schema	0	PK_Schema	long int		0	false
+Schema	1	FK_Version	long int		0	true
+Schema	2	SQLCommands	string	16777215		true
+Schema	3	psc_id	long int		0	true
+Schema	4	psc_batch	long int		0	true
+Schema	5	psc_user	long int		0	true
+Schema	6	psc_frozen	short int		0	false
+Schema	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Schema	8	psc_restrict	long int		0	true
+Screen	0	PK_Screen	long int		0	false
+Screen	1	Description	string	40		true
+Screen	2	Define	string	40		true
+Screen	3	Comments	string	65535		true
+Screen	4	SpecialHandingRecommended	short int		0	true
+Screen	5	AlwaysInclude	short int		0	true
+Screen	6	PreserveCallBacks	short int		0	false
+Screen	7	GoBackToScreen	short int		0	false
+Screen	8	AllowInterruptions	short int		1	false
+Screen	9	psc_id	long int		0	true
+Screen	10	psc_batch	long int		0	true
+Screen	11	psc_user	long int		0	true
+Screen	12	psc_frozen	short int		0	false
+Screen	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Screen	14	psc_restrict	long int		0	true
+Screen_CommandParameter	0	FK_Screen	long int		0	false
+Screen_CommandParameter	1	FK_CommandParameter	long int		0	false
+Screen_CommandParameter	2	Description	string	65535		true
+Screen_CommandParameter	3	psc_id	long int		0	true
+Screen_CommandParameter	4	psc_batch	long int		0	true
+Screen_CommandParameter	5	psc_user	long int		0	true
+Screen_CommandParameter	6	psc_frozen	short int		0	false
+Screen_CommandParameter	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Screen_CommandParameter	8	psc_restrict	long int		0	true
+Screen_DesignObj	0	PK_Screen_DesignObj	long int		0	false
+Screen_DesignObj	1	FK_Screen	long int		0	false
+Screen_DesignObj	2	FK_DesignObj	long int		0	false
+Screen_DesignObj	3	FK_UI	long int		0	true
+Screen_DesignObj	4	FK_Skin	long int		0	true
+Screen_DesignObj	5	FK_DeviceTemplate	long int		0	true
+Screen_DesignObj	6	AsPopup	short int		0	false
+Screen_DesignObj	7	Popup_X	long int		0	true
+Screen_DesignObj	8	Popup_Y	long int		0	true
+Screen_DesignObj	9	psc_id	long int		0	true
+Screen_DesignObj	10	psc_batch	long int		0	true
+Screen_DesignObj	11	psc_user	long int		0	true
+Screen_DesignObj	12	psc_frozen	short int		0	false
+Screen_DesignObj	13	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Screen_DesignObj	14	psc_restrict	long int		0	true
+SetupStep	0	PK_SetupStep	long int		0	false
+SetupStep	1	FK_Installation	long int		0	true
+SetupStep	2	FK_PageSetup	long int		0	true
+SetupStep	3	psc_id	long int		0	true
+SetupStep	4	psc_batch	long int		0	true
+SetupStep	5	psc_user	long int		0	true
+SetupStep	6	psc_frozen	short int		0	false
+SetupStep	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+SetupStep	8	psc_restrict	long int		0	true
+Size	0	PK_Size	long int		0	false
+Size	1	Description	string	50	""	false
+Size	2	Define	string	50		true
+Size	3	Width	long int		0	false
+Size	4	Height	long int		0	false
+Size	5	ScaleX	long int		0	false
+Size	6	ScaleY	long int		0	false
+Size	7	PreserveAspectRatio	short int		0	false
+Size	8	FK_UI	long int		0	true
+Size	9	ScaleMenuBg	string	1		true
+Size	10	ScaleOtherGraphics	string	1		true
+Size	11	psc_id	long int		0	true
+Size	12	psc_batch	long int		0	true
+Size	13	psc_user	long int		0	true
+Size	14	psc_frozen	short int		0	false
+Size	15	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Size	16	psc_restrict	long int		0	true
+Skin	0	PK_Skin	long int		0	false
+Skin	1	Description	string	30	""	false
+Skin	2	Define	string	30		true
+Skin	3	FK_UI	long int		0	true
+Skin	4	MergeStandardVariation	short int		1	false
+Skin	5	DataSubdirectory	string	30		true
+Skin	6	FK_Style	long int		0	true
+Skin	7	FK_Skin_TextPlacement	long int		0	true
+Skin	8	DrawTextBeforeChildren	short int		0	false
+Skin	9	FK_StabilityStatus	long int		1	false
+Skin	10	FK_Screen_MainMenu	long int		1	false
+Skin	11	FK_Screen_Sleeping	long int		29	false
+Skin	12	FK_Screen_ScreenSaver	long int		74	false
+Skin	13	FK_Package	long int		0	true
+Skin	14	psc_id	long int		0	true
+Skin	15	psc_batch	long int		0	true
+Skin	16	psc_user	long int		0	true
+Skin	17	psc_frozen	short int		0	false
+Skin	18	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Skin	19	psc_restrict	long int		0	true
+Software	0	PK_Software	long int		0	false
+Software	1	PackageName	string	64	"unknown"	false
+Software	2	psc_id	long int		0	true
+Software	3	psc_batch	long int		0	true
+Software	4	psc_user	long int		0	true
+Software	5	psc_frozen	short int		0	false
+Software	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Software	7	psc_restrict	long int		0	true
+Software_Device	0	FK_Software	long int		0	false
+Software_Device	1	FK_Device	long int		0	false
+Software_Device	2	FK_Software_Source	long int		0	true
+Software_Device	3	Status	string	1	"N"	false
+Software_Device	4	psc_id	long int		0	true
+Software_Device	5	psc_batch	long int		0	true
+Software_Device	6	psc_user	long int		0	true
+Software_Device	7	psc_frozen	short int		0	false
+Software_Device	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Software_Device	9	psc_restrict	long int		0	true
+Software_Source	0	PK_Software_Source	long int		0	false
+Software_Source	1	FK_Software	long int		0	false
+Software_Source	2	Downloadurl	string	255		true
+Software_Source	3	Version	string	10		true
+Software_Source	4	Distro	string	20		true
+Software_Source	5	Required_Version_Min	string	11		true
+Software_Source	6	Required_Version_Max	string	11		true
+Software_Source	7	RepositoryName	string	100		true
+Software_Source	8	Iconstr	string	65535		true
+Software_Source	9	Title	string	20		true
+Software_Source	10	Description	string	65535		true
+Software_Source	11	HomeURL	string	100		true
+Software_Source	12	Category	string	20		true
+Software_Source	13	Misc	string	20		true
+Software_Source	14	Target	string	20		true
+Software_Source	15	Importance	string	20		true
+Software_Source	16	Rating	float		0.00	false
+Software_Source	17	Virus_Free	short int		0	false
+Software_Source	18	PC_Type	string	2	"SM"	false
+Software_Source	19	Sum_md5	string	33		true
+Software_Source	20	Sum_sha	string	41		true
+Software_Source	21	psc_id	long int		0	true
+Software_Source	22	psc_batch	long int		0	true
+Software_Source	23	psc_user	long int		0	true
+Software_Source	24	psc_frozen	short int		0	false
+Software_Source	25	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Software_Source	26	psc_restrict	long int		0	true
+StabilityStatus	0	PK_StabilityStatus	long int		0	false
+StabilityStatus	1	Description	string	30	""	false
+StabilityStatus	2	Define	string	30		true
+StabilityStatus	3	psc_id	long int		0	true
+StabilityStatus	4	psc_batch	long int		0	true
+StabilityStatus	5	psc_user	long int		0	true
+StabilityStatus	6	psc_frozen	short int		0	false
+StabilityStatus	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+StabilityStatus	8	psc_restrict	long int		0	true
+StartupScript	0	PK_StartupScript	long int		0	false
+StartupScript	1	When	string	1	"S"	false
+StartupScript	2	Command	string	100	""	false
+StartupScript	3	Description	string	65535	""	false
+StartupScript	4	ConfigureOnly	short int		0	false
+StartupScript	5	Parameter_Syntax	string	65535	""	false
+StartupScript	6	Core_Boot_Order	long int		99	false
+StartupScript	7	Core_Background	long int		0	false
+StartupScript	8	Core_Enabled	long int		1	false
+StartupScript	9	Core_Parameter	string	100	""	false
+StartupScript	10	MD_Boot_Order	long int		99	false
+StartupScript	11	MD_Background	short int		0	false
+StartupScript	12	MD_Enabled	short int		1	false
+StartupScript	13	MD_Parameter	string	100	""	false
+StartupScript	14	Hybrid_Boot_Order	long int		99	false
+StartupScript	15	Hybrid_Background	short int		0	false
+StartupScript	16	Hybrid_Enabled	short int		1	false
+StartupScript	17	Hybrid_Parameter	string	100	""	false
+StartupScript	18	FK_DeviceTemplate	long int		0	true
+StartupScript	19	psc_id	long int		0	true
+StartupScript	20	psc_batch	long int		0	true
+StartupScript	21	psc_user	long int		0	true
+StartupScript	22	psc_frozen	short int		0	false
+StartupScript	23	psc_mod	string	19	"0000-00-00 00:00:00"	false
+StartupScript	24	psc_restrict	long int		0	true
+Style	0	PK_Style	long int		0	false
+Style	1	Description	string	20		true
+Style	2	FK_Style_Selected	long int		0	true
+Style	3	FK_Style_Highlighted	long int		0	true
+Style	4	FK_Style_Alt	long int		0	true
+Style	5	AlwaysIncludeOnOrbiter	short int		0	false
+Style	6	psc_id	long int		0	true
+Style	7	psc_batch	long int		0	true
+Style	8	psc_user	long int		0	true
+Style	9	psc_frozen	short int		0	false
+Style	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Style	11	psc_restrict	long int		0	true
+StyleVariation	0	PK_StyleVariation	long int		0	false
+StyleVariation	1	FK_Style	long int		0	false
+StyleVariation	2	FK_Skin	long int		0	true
+StyleVariation	3	FK_UI	long int		0	true
+StyleVariation	4	Font	string	30	""	false
+StyleVariation	5	ForeColor	long int		0	true
+StyleVariation	6	PixelHeight	long int		0	false
+StyleVariation	7	Bold	short int		0	false
+StyleVariation	8	Italic	short int		0	false
+StyleVariation	9	Underline	short int		0	false
+StyleVariation	10	ShadowX	long int		0	true
+StyleVariation	11	ShadowY	long int		0	true
+StyleVariation	12	ShadowColor	long int		0	true
+StyleVariation	13	BorderStyle	long int		0	false
+StyleVariation	14	FK_HorizAlignment	long int		0	false
+StyleVariation	15	FK_VertAlignment	long int		0	false
+StyleVariation	16	BackColor	long int		0	true
+StyleVariation	17	psc_id	long int		0	true
+StyleVariation	18	psc_batch	long int		0	true
+StyleVariation	19	psc_user	long int		0	true
+StyleVariation	20	psc_frozen	short int		0	false
+StyleVariation	21	psc_mod	string	19	"0000-00-00 00:00:00"	false
+StyleVariation	22	psc_restrict	long int		0	true
+System	0	PK_System	long int		0	false
+System	1	Description	string	20	""	false
+System	2	psc_id	long int		0	true
+System	3	psc_batch	long int		0	true
+System	4	psc_user	long int		0	true
+System	5	psc_frozen	short int		0	false
+System	6	psc_mod	string	19	"0000-00-00 00:00:00"	false
+System	7	psc_restrict	long int		0	true
+Template	0	PK_Template	long int		0	false
+Template	1	Description	string	255	""	false
+Template	2	Define	string	255		true
+Template	3	psc_id	long int		0	true
+Template	4	psc_batch	long int		0	true
+Template	5	psc_user	long int		0	true
+Template	6	psc_frozen	short int		0	false
+Template	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Template	8	psc_restrict	long int		0	true
+Text	0	PK_Text	long int		0	false
+Text	1	FK_TextCategory	long int		0	false
+Text	2	Description	string	40	""	false
+Text	3	Define	string	40	""	false
+Text	4	AddToOrbiter	short int		0	false
+Text	5	psc_id	long int		0	true
+Text	6	psc_batch	long int		0	true
+Text	7	psc_user	long int		0	true
+Text	8	psc_frozen	short int		0	false
+Text	9	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Text	10	psc_restrict	long int		0	true
+TextCategory	0	PK_TextCategory	long int		0	false
+TextCategory	1	FK_TextCategory_Parent	long int		0	true
+TextCategory	2	Description	string	100		true
+TextCategory	3	psc_id	long int		0	true
+TextCategory	4	psc_batch	long int		0	true
+TextCategory	5	psc_user	long int		0	true
+TextCategory	6	psc_frozen	short int		0	false
+TextCategory	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+TextCategory	8	psc_restrict	long int		0	true
+Text_LS	0	FK_Text	long int		0	false
+Text_LS	1	FK_Language	long int		0	false
+Text_LS	2	Description	string		""	false
+Text_LS	3	psc_id	long int		0	true
+Text_LS	4	psc_batch	long int		0	true
+Text_LS	5	psc_user	long int		0	true
+Text_LS	6	psc_frozen	short int		0	false
+Text_LS	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Text_LS	8	psc_restrict	long int		0	true
+Text_LS_AltVersions	0	FK_Text	long int		0	false
+Text_LS_AltVersions	1	FK_Language	long int		0	false
+Text_LS_AltVersions	2	Version	long int		0	false
+Text_LS_AltVersions	3	Description	string		""	false
+Text_LS_AltVersions	4	psc_id	long int		0	true
+Text_LS_AltVersions	5	psc_batch	long int		0	true
+Text_LS_AltVersions	6	psc_user	long int		0	true
+Text_LS_AltVersions	7	psc_frozen	short int		0	false
+Text_LS_AltVersions	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Text_LS_AltVersions	9	psc_restrict	long int		0	true
+TimeZone	0	PK_TimeZone	long int		0	false
+TimeZone	1	ZoneName	string	50		true
+TimeZone	2	Coordinate	string	15		true
+TimeZone	3	TimeZoneOffset	double		0	true
+TimeZone	4	SummerTimeOffset	double		0	true
+TimeZone	5	Comments	string	100		true
+TimeZone	6	CountryCode	string	5		true
+UI	0	PK_UI	long int		0	false
+UI	1	Description	string	30		true
+UI	2	Define	string	30		true
+UI	3	IncludeStandardUI	short int		0	true
+UI	4	Version	long int		0	true
+UI	5	FK_UI_Alt	long int		0	true
+UI	6	psc_id	long int		0	true
+UI	7	psc_batch	long int		0	true
+UI	8	psc_user	long int		0	true
+UI	9	psc_frozen	short int		0	false
+UI	10	psc_mod	string	19	"0000-00-00 00:00:00"	false
+UI	11	psc_restrict	long int		0	true
+UnknownDevices	0	PK_UnknownDevices	long int		0	false
+UnknownDevices	1	Description	string	30		true
+UnknownDevices	2	MacAddress	string	17		true
+UnknownDevices	3	IPAddress	string	15		true
+UnknownDevices	4	VendorModelId	string	60		true
+UnknownDevices	5	SerialNumber	string	255		true
+UnknownDevices	6	FK_Device_PC	long int		0	true
+UnknownDevices	7	psc_id	long int		0	true
+UnknownDevices	8	psc_batch	long int		0	true
+UnknownDevices	9	psc_user	long int		0	true
+UnknownDevices	10	psc_frozen	short int		0	false
+UnknownDevices	11	psc_mod	string	19	"0000-00-00 00:00:00"	false
+UnknownDevices	12	psc_restrict	long int		0	true
+UserMode	0	PK_UserMode	long int		0	false
+UserMode	1	Description	string	25	""	false
+UserMode	2	Define	string	25	""	false
+UserMode	3	psc_id	long int		0	true
+UserMode	4	psc_batch	long int		0	true
+UserMode	5	psc_user	long int		0	true
+UserMode	6	psc_frozen	short int		0	false
+UserMode	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+UserMode	8	psc_restrict	long int		0	true
+Users	0	PK_Users	long int		0	false
+Users	1	UserName	string	25	""	false
+Users	2	Password	string	32	""	false
+Users	3	PINCode	string	32	"0"	false
+Users	4	HasMailbox	short int		0	false
+Users	5	AccessGeneralMailbox	short int		0	false
+Users	6	Extension	long int		0	true
+Users	7	FirstName	string	20		true
+Users	8	LastName	string	30		true
+Users	9	Nickname	string	15		true
+Users	10	ExtensionRingTimeout	long int		0	false
+Users	11	ForwardEmail	string	50		true
+Users	12	FK_Language	short int		0	true
+Users	13	FK_Installation_Main	long int		0	true
+Users	14	HideFromOrbiter	short int		0	false
+Users	15	Staff	short int		0	true
+Users	16	Password_Unix	string	100		true
+Users	17	Password_Samba	string	100		true
+Users	18	FK_UserMode	long int		1	false
+Users	19	EK_Dealer	long int		0	true
+Users	20	EK_Manufacturer	long int		0	true
+Users	21	RequirePinToSelect	short int		0	false
+Users	22	Use_VPN	long int		0	false
+Users	23	VPN_Ip	string	15	"0"	false
+Users	24	Connect_to	string	4	""	false
+Users	25	psc_id	long int		0	true
+Users	26	psc_batch	long int		0	true
+Users	27	psc_user	long int		0	true
+Users	28	psc_frozen	short int		0	false
+Users	29	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Users	30	psc_restrict	long int		0	true
+Variable	0	PK_Variable	long int		0	false
+Variable	1	Description	string	25	""	false
+Variable	2	Define	string	25	""	false
+Variable	3	Comments	string	16777215		true
+Variable	4	psc_id	long int		0	true
+Variable	5	psc_batch	long int		0	true
+Variable	6	psc_user	long int		0	true
+Variable	7	psc_frozen	short int		0	false
+Variable	8	psc_mod	string	19	"0000-00-00 00:00:00"	false
+Variable	9	psc_restrict	long int		0	true
+Version	0	PK_Version	long int		0	false
+Version	1	VersionName	string	40	""	false
+Version	2	BuildName	string	13	""	false
+Version	3	Date	string	10		true
+Version	4	Description	string	30		true
+Version	5	Repository	short int		0	false
+Version	6	Comments	string			true
+Version	7	NextSteps	string			true
+Version	8	SvnRevision	long int		0	true
+Version	9	SvnBranch	string	25		true
+Version	10	psc_id	long int		0	true
+Version	11	psc_batch	long int		0	true
+Version	12	psc_user	long int		0	true
+Version	13	psc_frozen	short int		0	false
+Version	14	psc_mod	string	19		true
+Version	15	psc_restrict	long int		0	true
+VertAlignment	0	PK_VertAlignment	long int		0	false
+VertAlignment	1	Description	string	20	""	false
+VertAlignment	2	Define	string	20	""	false
+VertAlignment	3	psc_id	long int		0	true
+VertAlignment	4	psc_batch	long int		0	true
+VertAlignment	5	psc_user	long int		0	true
+VertAlignment	6	psc_frozen	short int		0	false
+VertAlignment	7	psc_mod	string	19	"0000-00-00 00:00:00"	false
+VertAlignment	8	psc_restrict	long int		0	true
+psc_constants_batdet	0	PK_psc_constants_batdet	long int		0	false
+psc_constants_batdet	1	FK_psc_constants_bathdr	long int		0	false
+psc_constants_batdet	2	Tablename	string	60	""	false
+psc_constants_batdet	3	New	long int		0	false
+psc_constants_batdet	4	Deleted	long int		0	false
+psc_constants_batdet	5	Modified	long int		0	false
+psc_constants_batdet	6	FK_psc_constants_bathdr_orig	long int		0	false
+psc_constants_batdet	7	FK_psc_constants_bathdr_auth	long int		0	false
+psc_constants_batdet	8	FK_psc_constants_bathdr_unauth	long int		0	false
+psc_constants_bathdr	0	PK_psc_constants_bathdr	long int		0	false
+psc_constants_bathdr	1	IPAddress	string	16		true
+psc_constants_bathdr	2	date	string	19		true
+psc_constants_bathdr	3	comments	string	65535		true
+psc_constants_batuser	0	PK_psc_constants_batuser	long int		0	false
+psc_constants_batuser	1	FK_psc_constants_bathdr	long int		0	false
+psc_constants_batuser	2	psc_user	long int		0	false
+psc_constants_batuser	3	is_sup	short int		0	false
+psc_constants_batuser	4	no_pass	short int		0	false
+psc_constants_repset	0	PK_psc_constants_repset	long int		0	false
+psc_constants_repset	1	Setting	string	30	""	false
+psc_constants_repset	2	Value	string	65535		true
+psc_constants_schema	0	PK_psc_constants_schema	long int		0	false
+psc_constants_schema	1	Value	string	65535	""	false
+psc_constants_tables	0	PK_psc_constants_tables	long int		0	false
+psc_constants_tables	1	Tablename	string	60	""	false
+psc_constants_tables	2	filter	string	255		true
+psc_constants_tables	3	frozen	short int		0	false
+psc_constants_tables	4	anonymous	short int		0	false
+psc_constants_tables	5	last_psc_id	long int		0	false
+psc_constants_tables	6	last_psc_batch	long int		0	false
+psc_dce_batdet	0	PK_psc_dce_batdet	long int		0	false
+psc_dce_batdet	1	FK_psc_dce_bathdr	long int		0	false
+psc_dce_batdet	2	Tablename	string	60	""	false
+psc_dce_batdet	3	New	long int		0	false
+psc_dce_batdet	4	Deleted	long int		0	false
+psc_dce_batdet	5	Modified	long int		0	false
+psc_dce_batdet	6	FK_psc_dce_bathdr_orig	long int		0	false
+psc_dce_batdet	7	FK_psc_dce_bathdr_auth	long int		0	false
+psc_dce_batdet	8	FK_psc_dce_bathdr_unauth	long int		0	false
+psc_dce_bathdr	0	PK_psc_dce_bathdr	long int		0	false
+psc_dce_bathdr	1	IPAddress	string	16		true
+psc_dce_bathdr	2	date	string	19		true
+psc_dce_bathdr	3	comments	string	65535		true
+psc_dce_batuser	0	PK_psc_dce_batuser	long int		0	false
+psc_dce_batuser	1	FK_psc_dce_bathdr	long int		0	false
+psc_dce_batuser	2	psc_user	long int		0	false
+psc_dce_batuser	3	is_sup	short int		0	false
+psc_dce_batuser	4	no_pass	short int		0	false
+psc_dce_repset	0	PK_psc_dce_repset	long int		0	false
+psc_dce_repset	1	Setting	string	30	""	false
+psc_dce_repset	2	Value	string	65535		true
+psc_dce_schema	0	PK_psc_dce_schema	long int		0	false
+psc_dce_schema	1	Value	string	65535	""	false
+psc_dce_tables	0	PK_psc_dce_tables	long int		0	false
+psc_dce_tables	1	Tablename	string	60	""	false
+psc_dce_tables	2	filter	string	255		true
+psc_dce_tables	3	frozen	short int		0	false
+psc_dce_tables	4	anonymous	short int		0	false
+psc_dce_tables	5	last_psc_id	long int		0	false
+psc_dce_tables	6	last_psc_batch	long int		0	false
+psc_designer_batdet	0	PK_psc_designer_batdet	long int		0	false
+psc_designer_batdet	1	FK_psc_designer_bathdr	long int		0	false
+psc_designer_batdet	2	Tablename	string	60	""	false
+psc_designer_batdet	3	New	long int		0	false
+psc_designer_batdet	4	Deleted	long int		0	false
+psc_designer_batdet	5	Modified	long int		0	false
+psc_designer_batdet	6	FK_psc_designer_bathdr_orig	long int		0	false
+psc_designer_batdet	7	FK_psc_designer_bathdr_auth	long int		0	false
+psc_designer_batdet	8	FK_psc_designer_bathdr_unauth	long int		0	false
+psc_designer_bathdr	0	PK_psc_designer_bathdr	long int		0	false
+psc_designer_bathdr	1	IPAddress	string	16		true
+psc_designer_bathdr	2	date	string	19		true
+psc_designer_bathdr	3	comments	string	65535		true
+psc_designer_batuser	0	PK_psc_designer_batuser	long int		0	false
+psc_designer_batuser	1	FK_psc_designer_bathdr	long int		0	false
+psc_designer_batuser	2	psc_user	long int		0	false
+psc_designer_batuser	3	is_sup	short int		0	false
+psc_designer_batuser	4	no_pass	short int		0	false
+psc_designer_repset	0	PK_psc_designer_repset	long int		0	false
+psc_designer_repset	1	Setting	string	30	""	false
+psc_designer_repset	2	Value	string	65535		true
+psc_designer_schema	0	PK_psc_designer_schema	long int		0	false
+psc_designer_schema	1	Value	string	65535	""	false
+psc_designer_tables	0	PK_psc_designer_tables	long int		0	false
+psc_designer_tables	1	Tablename	string	60	""	false
+psc_designer_tables	2	filter	string	255		true
+psc_designer_tables	3	frozen	short int		0	false
+psc_designer_tables	4	anonymous	short int		0	false
+psc_designer_tables	5	last_psc_id	long int		0	false
+psc_designer_tables	6	last_psc_batch	long int		0	false
+psc_document_batdet	0	PK_psc_document_batdet	long int		0	false
+psc_document_batdet	1	FK_psc_document_bathdr	long int		0	false
+psc_document_batdet	2	Tablename	string	60	""	false
+psc_document_batdet	3	New	long int		0	false
+psc_document_batdet	4	Deleted	long int		0	false
+psc_document_batdet	5	Modified	long int		0	false
+psc_document_batdet	6	FK_psc_document_bathdr_orig	long int		0	false
+psc_document_batdet	7	FK_psc_document_bathdr_auth	long int		0	false
+psc_document_batdet	8	FK_psc_document_bathdr_unauth	long int		0	false
+psc_document_bathdr	0	PK_psc_document_bathdr	long int		0	false
+psc_document_bathdr	1	IPAddress	string	16		true
+psc_document_bathdr	2	date	string	19		true
+psc_document_bathdr	3	comments	string	65535		true
+psc_document_batuser	0	PK_psc_document_batuser	long int		0	false
+psc_document_batuser	1	FK_psc_document_bathdr	long int		0	false
+psc_document_batuser	2	psc_user	long int		0	false
+psc_document_batuser	3	is_sup	short int		0	false
+psc_document_batuser	4	no_pass	short int		0	false
+psc_document_repset	0	PK_psc_document_repset	long int		0	false
+psc_document_repset	1	Setting	string	30	""	false
+psc_document_repset	2	Value	string	65535		true
+psc_document_schema	0	PK_psc_document_schema	long int		0	false
+psc_document_schema	1	Value	string	65535	""	false
+psc_document_tables	0	PK_psc_document_tables	long int		0	false
+psc_document_tables	1	Tablename	string	60	""	false
+psc_document_tables	2	filter	string	255		true
+psc_document_tables	3	frozen	short int		0	false
+psc_document_tables	4	anonymous	short int		0	false
+psc_document_tables	5	last_psc_id	long int		0	false
+psc_document_tables	6	last_psc_batch	long int		0	false
+psc_ir_batdet	0	PK_psc_ir_batdet	long int		0	false
+psc_ir_batdet	1	FK_psc_ir_bathdr	long int		0	false
+psc_ir_batdet	2	Tablename	string	60	""	false
+psc_ir_batdet	3	New	long int		0	false
+psc_ir_batdet	4	Deleted	long int		0	false
+psc_ir_batdet	5	Modified	long int		0	false
+psc_ir_batdet	6	FK_psc_ir_bathdr_orig	long int		0	false
+psc_ir_batdet	7	FK_psc_ir_bathdr_auth	long int		0	false
+psc_ir_batdet	8	FK_psc_ir_bathdr_unauth	long int		0	false
+psc_ir_bathdr	0	PK_psc_ir_bathdr	long int		0	false
+psc_ir_bathdr	1	IPAddress	string	16		true
+psc_ir_bathdr	2	date	string	19		true
+psc_ir_bathdr	3	comments	string	65535		true
+psc_ir_batuser	0	PK_psc_ir_batuser	long int		0	false
+psc_ir_batuser	1	FK_psc_ir_bathdr	long int		0	false
+psc_ir_batuser	2	psc_user	long int		0	false
+psc_ir_batuser	3	is_sup	short int		0	false
+psc_ir_batuser	4	no_pass	short int		0	false
+psc_ir_repset	0	PK_psc_ir_repset	long int		0	false
+psc_ir_repset	1	Setting	string	30	""	false
+psc_ir_repset	2	Value	string	65535		true
+psc_ir_schema	0	PK_psc_ir_schema	long int		0	false
+psc_ir_schema	1	Value	string	65535	""	false
+psc_ir_tables	0	PK_psc_ir_tables	long int		0	false
+psc_ir_tables	1	Tablename	string	60	""	false
+psc_ir_tables	2	filter	string	255		true
+psc_ir_tables	3	frozen	short int		0	false
+psc_ir_tables	4	anonymous	short int		0	false
+psc_ir_tables	5	last_psc_id	long int		0	false
+psc_ir_tables	6	last_psc_batch	long int		0	false
+psc_local_batdet	0	PK_psc_local_batdet	long int		0	false
+psc_local_batdet	1	FK_psc_local_bathdr	long int		0	false
+psc_local_batdet	2	Tablename	string	60	""	false
+psc_local_batdet	3	New	long int		0	false
+psc_local_batdet	4	Deleted	long int		0	false
+psc_local_batdet	5	Modified	long int		0	false
+psc_local_batdet	6	FK_psc_local_bathdr_orig	long int		0	false
+psc_local_batdet	7	FK_psc_local_bathdr_auth	long int		0	false
+psc_local_batdet	8	FK_psc_local_bathdr_unauth	long int		0	false
+psc_local_bathdr	0	PK_psc_local_bathdr	long int		0	false
+psc_local_bathdr	1	IPAddress	string	16		true
+psc_local_bathdr	2	date	string	19		true
+psc_local_bathdr	3	comments	string	65535		true
+psc_local_batuser	0	PK_psc_local_batuser	long int		0	false
+psc_local_batuser	1	FK_psc_local_bathdr	long int		0	false
+psc_local_batuser	2	psc_user	long int		0	false
+psc_local_batuser	3	is_sup	short int		0	false
+psc_local_batuser	4	no_pass	short int		0	false
+psc_local_repset	0	PK_psc_local_repset	long int		0	false
+psc_local_repset	1	Setting	string	30	""	false
+psc_local_repset	2	Value	string	65535		true
+psc_local_schema	0	PK_psc_local_schema	long int		0	false
+psc_local_schema	1	Value	string	65535	""	false
+psc_local_tables	0	PK_psc_local_tables	long int		0	false
+psc_local_tables	1	Tablename	string	60	""	false
+psc_local_tables	2	filter	string	255		true
+psc_local_tables	3	frozen	short int		0	false
+psc_local_tables	4	anonymous	short int		0	false
+psc_local_tables	5	last_psc_id	long int		0	false
+psc_local_tables	6	last_psc_batch	long int		0	false
+psc_website_batdet	0	PK_psc_website_batdet	long int		0	false
+psc_website_batdet	1	FK_psc_website_bathdr	long int		0	false
+psc_website_batdet	2	Tablename	string	60	""	false
+psc_website_batdet	3	New	long int		0	false
+psc_website_batdet	4	Deleted	long int		0	false
+psc_website_batdet	5	Modified	long int		0	false
+psc_website_batdet	6	FK_psc_website_bathdr_orig	long int		0	false
+psc_website_batdet	7	FK_psc_website_bathdr_auth	long int		0	false
+psc_website_batdet	8	FK_psc_website_bathdr_unauth	long int		0	false
+psc_website_bathdr	0	PK_psc_website_bathdr	long int		0	false
+psc_website_bathdr	1	IPAddress	string	16		true
+psc_website_bathdr	2	date	string	19		true
+psc_website_bathdr	3	comments	string	65535		true
+psc_website_batuser	0	PK_psc_website_batuser	long int		0	false
+psc_website_batuser	1	FK_psc_website_bathdr	long int		0	false
+psc_website_batuser	2	psc_user	long int		0	false
+psc_website_batuser	3	is_sup	short int		0	false
+psc_website_batuser	4	no_pass	short int		0	false
+psc_website_repset	0	PK_psc_website_repset	long int		0	false
+psc_website_repset	1	Setting	string	30	""	false
+psc_website_repset	2	Value	string	65535		true
+psc_website_schema	0	PK_psc_website_schema	long int		0	false
+psc_website_schema	1	Value	string	65535	""	false
+psc_website_tables	0	PK_psc_website_tables	long int		0	false
+psc_website_tables	1	Tablename	string	60	""	false
+psc_website_tables	2	filter	string	255		true
+psc_website_tables	3	frozen	short int		0	false
+psc_website_tables	4	anonymous	short int		0	false
+psc_website_tables	5	last_psc_id	long int		0	false
+psc_website_tables	6	last_psc_batch	long int		0	false

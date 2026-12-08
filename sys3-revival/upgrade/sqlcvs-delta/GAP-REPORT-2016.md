@@ -1,7 +1,7 @@
 # sqlCVS gap report: 10.04 seed vs the 2016 (14.04 build) schema
 
-Status: measured 2026-12-08 on the build VM LMCE-build-1404. Nothing has been changed in the seed
-yet; this is the to-do list for the delta SQL in this folder.
+Status: measured 2026-12-08 on the build VM LMCE-build-1404. Step 1 (schema) is done: see
+"Applied" below. The rest of this file is the to-do list for the delta SQL in this folder.
 
 ## How it was measured
 
@@ -93,6 +93,30 @@ needs far fewer. In priority order:
    Row details (descriptions, links) come from the code and the recovered wiki.
 5. **UI (DesignObj, Text, Button, Screen, Variable, Size):** needed for Orbiter generation; can be
    added after the first package build if the build does not need them.
+
+## Applied
+
+| Script | What | Applied | Result |
+|---|---|---|---|
+| `01-schema.sql` | `Package_Version`; the 13 columns; `Firewall.SourcePort`/`DestinationPort` to varchar; 22 widened columns (21 `Define`, `Version.VersionName`) | 2026-12-08, build VM, snapshots `pre-sqlcvs-delta-01-schema` / `sqlcvs-delta-01-schema` (Revival Log 54) | 0 errors; layout equals 2016 (2,517 columns, 0 diffs); build-style `mysqldump` OK |
+
+### Column types and order (second pass, 2026-12-08)
+
+The headers give names only, so all 235 generated `Table_*.cpp` files at `ad6fca0e0c` were also
+parsed (`tools/cpp_layout.py`, result `layout-2016.tsv`: position, C type, max length, default,
+NULL). This matters because the generated code reads `select * from <Table>` by **position**
+(`row[N]`), so a column in the wrong place silently shifts every later field.
+`tools/compare_layout.py` found, beyond the names above:
+
+- `Firewall.SourcePort` int to varchar(10) NULL, `Firewall.DestinationPort` int to varchar(25)
+  (port lists and ranges);
+- 22 text columns widened: `Define` in 21 tables (it becomes the `*_CONST` names, which grew
+  longer) and `Version.VersionName` 22 to 40;
+- no ordering differences among existing columns.
+
+To re-check any database: dump `information_schema.columns` for it as
+`table, position-1, column, data_type, max_length, default, nullable` (tab-separated) and run
+`python tools/compare_layout.py layout-2016.tsv that.tsv`. No output means the layout matches.
 
 ## Reproduce
 
