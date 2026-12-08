@@ -90,3 +90,52 @@ exists upstream, so it must be tested again.
 | F16 deb-cache index | Process step; applies to any rebuilt package |
 | F20, F21 cross-room DVD, Media_Plugin crash | Check; DVD mounting moved to cifs in 2017 (pluto-storage-devices) |
 | F23 nightly guide update | Check |
+
+## Update 2026-12-08: archived DVDs and the 14.04 package index
+
+### Wayback Machine (CDX search worked this morning)
+`linuxmce.iptp.org/snapshots/` was archived in 2012, 2015 and 2016, with the .md5 and .zsync files for the
+2016-11 builds captured in 2021. Snapshot DVDs exist for 1004, 1204, 1404 (i386 and amd64) and 1604.
+**Every archived ISO is truncated** at 1.1 to 1.6 GB (Wayback stopped each capture early):
+
+| ISO | Original size | Archived |
+|---|---|---|
+| LMCE-1404-201602152313386-i386 | 2 525 165 568 | 1 405 993 266 |
+| LMCE-1404-201602102329386-i386 | 2 521 354 240 | 1 438 786 632 |
+| LMCE-1404-20151225193431774-i386 | 2 474 299 392 | 1 565 379 590 |
+| LMCE-1404-201506xx (three builds) | about 3.3 GB | 1.3 to 1.6 GB |
+| LMCE-1404-20151215202231755-amd64 | 2 560 530 432 | 1 478 552 014 |
+| LMCE-1204-2015122x/20160101-i386 | about 2.30 GB | about 1.45 GB |
+| LMCE-1004-20130223222927209 | 3 873 740 800 | 1 157 458 333 |
+| LMCE-1404-20161119175532-i386 | 2.24 GB | .md5 and .zsync only |
+
+A truncated ISO cannot boot or install. Resuming the download returns nothing more.
+
+### What the partial 2016-02-15 14.04 DVD still gave us
+- It is a Kubuntu 14.04 live DVD ("LinuxMCE 14.04 Live CD - Release i386"): a 2.49 GB gzip squashfs
+  (1 MiB blocks, always-fragments). 1.41 GB survives.
+- `casper/filesystem.manifest` (intact, 1275 packages): kernel 3.13.0-77, MySQL 5.5.47. No LinuxMCE
+  packages are installed on the live system and no .deb files were found in the surviving half. LinuxMCE appears to be installed from
+  the network repository at first boot (apt lists for it are cached on the image). Copy: `dvd-1404-20160215/filesystem.manifest`.
+- By decompressing the surviving blocks (`tools/sq_unblock.py`) we recovered apt's cached package lists,
+  including the **LinuxMCE trusty repository index**: 571 entries with package, version, size, SHA256 and
+  file name. `dvd-1404-20160215/lmce-1404-linuxmce-index.tsv` (`tools/pkgindex.py`).
+  - 160 LinuxMCE packages from the build used on that DVD: version `2.0.0.47.201602141633+a332f49a`
+    (e.g. pluto-boot-scripts, pluto-dcerouter, pluto-mythtv-plugin, pluto-website-admin, lmce-core).
+  - 233 entries from older 2.0.0.47 builds still in the repo.
+  - 178 third-party replacement packages, with exact versions: mythtv 0.27.5+fixes.20150921.fbd5ef3
+    (`-0ubuntu0mythbuntu4-lmce1~trusty1`), ffmpeg 7:1.2.6-1~trusty1, xine-lib 1.2.6-1~trusty1,
+    libcec 3.0.1-1lmce1~trusty1, open-zwave 1.3.1224-lmce2-trusty1, lirc 0.9.0+lmce1~trusty1,
+    chan-sccp-b 4.2.0-4~trusty1, lmce-asterisk 0+0.3.5-1~trusty1, hal 0.5.14-8ubuntu2ppa5, ruby 1.8.7, and others.
+- Source revision: `a332f49a` was the hash in the old git.linuxmce.org repository. It does not exist on GitHub
+  (the history was re-imported with new hashes). The wiki changelog section "Update a332f49a" matches it.
+  The closest GitHub commit before the build time (2016-02-14 16:33) is **`ad6fca0e0c`**
+  (2016-02-13 23:15 UTC, "Refs #2314 - set CA cert properly for hotmail vs. gmail").
+
+### What this changes
+- Finding the DVD (option A) is still not possible, but it would not have been enough on its own anyway:
+  the DVD installs LinuxMCE from deb.linuxmce.org, which is gone.
+- Building from source (option B) now has an exact target: build GitHub `ad6fca0e0c` for trusty i386 and
+  check the result against the recovered index (package names, versions, dependencies). Third-party
+  packages are built from `ubuntu/` at the versions listed in the index.
+- A base Kubuntu/Ubuntu 14.04 i386 install plus a local apt repo of the rebuilt packages replaces the DVD.

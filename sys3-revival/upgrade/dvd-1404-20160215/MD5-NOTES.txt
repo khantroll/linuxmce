@@ -1,0 +1,2 @@
+fad4e445c8fbbf303c3c8a302ca735e7  LMCE-1404-201602152313386-i386.iso (partial, 1413800376 of 2525165568 bytes)
+61abafedc1d7b218c9b3bd4f2de7e009  LMCE-1404-201602152313386-i386.iso (original full image, from archived .md5)
