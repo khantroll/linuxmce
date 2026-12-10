@@ -1,0 +1,12 @@
+--- a/src/install-helpers/install-common.sh
++++ b/src/install-helpers/install-common.sh
+@@ -261,7 +261,8 @@
+ 	. ${BASE_DIR}/install/AptSources.sh
+ 	AptSrc_ParseSourcesList "/etc/apt/sources.list"
+ 	AptSrc_AddSource "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
+-	AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
++	# sys3-1404 I2: deb.linuxmce.org is offline; re-adding it stopped the installer at apt-get update
++	#AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
+ 	AptSrc_WriteSourcesList
+ }
+ 

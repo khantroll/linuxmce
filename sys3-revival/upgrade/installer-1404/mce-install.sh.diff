@@ -1,0 +1,61 @@
+--- a/src/new-installer/mce-install.sh
++++ b/src/new-installer/mce-install.sh
+@@ -308,7 +308,8 @@
+ 	echo >>/etc/apt/sources.conf
+ 
+ 	AddRepoToSourcesTop "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
+-	AddRepoToSources "http://deb.linuxmce.org/ubuntu/ ${DISTRO} ${COMPOS}"
++	# sys3-1404 I1a: deb.linuxmce.org is offline; packages come from the local/replacement repo
++	#AddRepoToSources "http://deb.linuxmce.org/ubuntu/ ${DISTRO} ${COMPOS}"
+ 
+ #	# Check where our distro is hosted and assign the proper variable
+ #	DISTRO_HOST=
+@@ -570,7 +571,7 @@
+ 
+ 	#Install the router and media
+ 	StatsMessage "Installing LinuxMCE Base DCE Router Software"
+-	apt-get -y -q --force-yes -f install lmce-core video-wizard-videos pluto-sample-media
++	apt-get -y -q --force-yes -f install lmce-core video-wizard-videos lmce-sample-media  # sys3-1404 I1b: package was renamed upstream
+ 	VerifyExitCode "Initial media and dcerouter install"
+ }
+ 
+@@ -596,23 +597,11 @@
+ 	Q="INSERT INTO Installation(Description, ActivationCode) VALUES('Pluto', '1111')"
+ 	RunSQL "$Q"
+ 
+-	## Create the Core device and set it's description
+-	StatsMessage "Setting up your computer to act as a 'Core'"
++	# sys3-1404 I1c: the Core and hybrid MD devices are created at first boot by
++	# lmce-core firstboot_core (install-core.sh Create_And_Config_Core and
++	# firstboot_core_md Create_And_Config_Hybrid_MD). Creating them here as well
++	# left two Core device trees (Revival Log items 88-91).
+ 	apt-get install lmce-asterisk -y
+-	Core_PK_Device=$(/usr/pluto/bin/CreateDevice -d $DEVICE_TEMPLATE_Core | tee /dev/stderr | tail -1)
+-	Q="UPDATE Device SET Description='CORE' WHERE PK_Device='$Core_PK_Device'"
+-	RunSQL "$Q"
+-
+-	#Setup media director with core
+-	StatsMessage "Setting up your computer to act as a 'Media Director'"
+-	/usr/pluto/bin/CreateDevice -d $DEVICE_TEMPLATE_MediaDirector -C "$Core_PK_Device"
+-	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' LIMIT 1")
+-	Q="UPDATE Device SET Description='The core/hybrid' WHERE PK_Device='$Hybrid_DT'"
+-	RunSQL "$Q"
+-
+-	## Set UI interface
+-	Q="SELECT PK_Device FROM Device WHERE FK_Device_ControlledVia='$Hybrid_DT' AND FK_DeviceTemplate=62"
+-	OrbiterDevice=$(RunSQL "$Q")
+ 
+ 	StatsMessage "Updating Startup Scripts"
+ 	# "DCERouter postinstall"
+@@ -960,7 +949,10 @@
+ Setup_NIS
+ Install_DCERouter
+ Create_And_Config_Devices
+-Configure_Network_Options
++# sys3-1404 I1d: network options are written at first boot by firstboot_core
++# (install-core.sh Configure_Network_Options / Configure_Network_Database). The
++# copy here wrote Device_DeviceData 32 to device 0 (Core_PK_Device="0").
++#Configure_Network_Options
+ UpdateUpgrade
+ VideoDriverSetup
+ addAdditionalTTYStart

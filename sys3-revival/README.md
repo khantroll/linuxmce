@@ -15,6 +15,7 @@ These are the fixes that got a stock **LinuxMCE 1004 Hybrid** install working ag
 | `upgrade/ROUTE-TO-1404-RESEARCH.md` | What the wiki, repo and package servers say about getting from 10.04 to 14.04, the options, and a first view of which fixes carry over. |
 | `upgrade/baseline-1004-20261207/` | Package lists and checker output of the frozen 10.04 reference (the database dumps are on Drive only). |
 | `upgrade/LMCE-1404-BUILD-PLAN.md` | Plan for rebuilding the 14.04 (trusty i386) LinuxMCE packages from source commit ad6fca0e0c: build VM, dead servers and workarounds, build order, how to check against the recovered index. |
+| `upgrade/installer-1404/` | 14.04 installer and first-boot fixes (I1-I5): dead `deb.linuxmce.org` source, renamed sample-media package, duplicate Core and device-0 network settings, `Network_Parameters.sh` reading stray rows, `chan-sccp-b` build line. Diffs plus README with what was tested and how. |
 | `upgrade/SQLCVS-SUBSTITUTE.md` | How to replace the dead sqlCVS schema server with a local one seeded from the 10.04 core and the repo, and the 2013-2016 gap to fill. |
 | `upgrade/sqlcvs-delta/` | Measured gap between the 10.04 seed and the 2016 schema (GAP-REPORT-2016.md, 2016 header IDs/columns and the 631 missing IDs as TSV); the delta SQL will go here too. |
 | `upgrade/notes/` | Notes from outside sources to consider when planning upgrades (e.g. the 2008 CocoonTech LinuxMCE thread). |

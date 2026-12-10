@@ -1,0 +1,79 @@
+--- a/src/BootScripts/Network_Parameters.sh
++++ b/src/BootScripts/Network_Parameters.sh
+@@ -2,6 +2,9 @@
+ 
+ . /usr/pluto/bin/SQL_Ops.sh
+ . /usr/pluto/bin/Utils.sh
++# sys3-1404 I3: Device_DeviceData reads below are limited to the Core device
++# (DeviceTemplate 7). Without it, a stray row (e.g. device 0) was joined to
++# the Core's row and corrupted /etc/network/interfaces.
+ 
+ DEVICEDATA_Hostname=188
+ DEVICEDATA_Domainname=187
+@@ -287,45 +290,59 @@
+ # Host- and domainname
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Hostname"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Hostname AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ Hostname=$(RunSQL "$Q")
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Domainname"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Domainname AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ Domainname=$(RunSQL "$Q")
+ 
+ # PPPoe config
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Network_PPPoE"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Network_PPPoE AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ R=$(RunSQL "$Q")
+ ExtractPPPoEData "$R"
+ 
+ # IPv4 interfaces config
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ R=$(RunSQL "$Q")
+ ExtractData "$R"
+ 
+ # IPv6 interfaces config
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces_IPv6"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces_IPv6 AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ R=$(RunSQL "$Q")
+ ExtractIPv6Data "$R"
+ 
+ # IPv6 tunnel data
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces_IPv6_tunnel"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Network_Interfaces_IPv6_tunnel AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ R=$(RunSQL "$Q")
+ ExtractIPv6TunnelData "$R"
+ 
+ # VPN data
+ Q="SELECT IK_DeviceData
+ FROM Device_DeviceData
+-WHERE FK_DeviceData=$DEVICEDATA_Network_VPN"
++JOIN Device ON FK_Device=PK_Device
++WHERE FK_DeviceData=$DEVICEDATA_Network_VPN AND FK_DeviceTemplate=7
++ORDER BY PK_Device LIMIT 1"
+ R=$(RunSQL "$Q")
+ ExtractVPNData "$R"
+ 
