@@ -1,0 +1,56 @@
+diff -u -N -r a/src/new-installer/mce-install.sh b/src/new-installer/mce-install.sh
+--- a/src/new-installer/mce-install.sh	2026-12-11 22:13:46.790213000 +0000
++++ b/src/new-installer/mce-install.sh	2026-12-11 22:13:46.826213000 +0000
+@@ -310,6 +310,31 @@
+ 	fi
+ }
+ 
++# sys3-1404 I7: seed the local package repository from the install media.
++# Looks for a "lmce-repo" folder (pool/main/*.deb, as built by build-repo-1404.sh) in
++# $LMCE_MEDIA_REPO, /cdrom, /media/*, /mnt/* and /var/lmce-repo, and copies every .deb into
++# the local deb-cache that CreatePackagesFiles indexes. Nothing is downloaded.
++SeedLocalRepo () {
++	local cand found="" n
++	StatsMessage "Looking for the LinuxMCE package repository on the install media"
++	for cand in "$LMCE_MEDIA_REPO" /cdrom/lmce-repo /media/cdrom/lmce-repo /media/*/lmce-repo /mnt/*/lmce-repo /mnt/lmce-repo /var/lmce-repo; do
++		[[ -n "$cand" && -d "$cand" ]] || continue
++		if [[ -n "$(find "$cand" -name '*.deb' -print -quit 2>/dev/null)" ]]; then found="$cand"; break; fi
++	done
++	if [[ -z "$found" ]]; then
++		StatsMessage "No media repository found; using whatever is already in ${LOCAL_REPO_BASE}"
++		return 0
++	fi
++	mkdir -p "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"
++	find "$found" -name '*.deb' -exec cp -n -t "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" {} +
++	n=$(ls "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"/*.deb 2>/dev/null | wc -l)
++	StatsMessage "Seeded ${LOCAL_REPO_BASE} from $found: $n packages"
++	# trusted key for the hosted repository, when it ships on the media
++	if [[ -f "$found/linuxmce-revival-archive.gpg" ]]; then
++		mkdir -p /usr/pluto/keyrings; cp -n "$found/linuxmce-revival-archive.gpg" /usr/pluto/keyrings/
++	fi
++}
++
+ CreatePackagesFiles () {
+ 	StatsMessage "Creating necessary package files"
+ 	( cd "${LOCAL_REPO_BASE}"; \
+@@ -972,6 +997,7 @@
+ CreateBackupSources
+ AddAptRetries
+ Pre-InstallNeededPackages
++SeedLocalRepo
+ CreatePackagesFiles
+ ConfigSources
+ PreSeed_Prefs
+diff -u -N -r a/src/UbuntuDiskless/Diskless_CreateTBZ.sh b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+--- a/src/UbuntuDiskless/Diskless_CreateTBZ.sh	2026-12-11 22:13:46.786213000 +0000
++++ b/src/UbuntuDiskless/Diskless_CreateTBZ.sh	2026-12-11 22:13:46.830213000 +0000
+@@ -279,7 +279,8 @@
+ 			TARGET_REPO_NAME="main"
+ 			cat <<-EOF > $TEMP_DIR/etc/apt/sources.list
+ 				deb file:/usr/pluto/deb-cache/$DEB_CACHE ./
+-				deb http://deb.linuxmce.org/ubuntu/ $TARGET_RELEASE $TARGET_REPO_NAME
++				# sys3-1404 I7: deb.linuxmce.org is gone; MD packages come from the core deb-cache above
++				#deb http://deb.linuxmce.org/ubuntu/ $TARGET_RELEASE $TARGET_REPO_NAME
+ 				#deb http://deb.linuxmce.org/ $TARGET_RELEASE $TARGET_REPO_NAME
+ 				deb $TARGET_REPO $TARGET_RELEASE main restricted universe multiverse
+ 				deb $TARGET_REPO $TARGET_RELEASE-updates main restricted universe multiverse
