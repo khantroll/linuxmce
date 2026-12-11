@@ -29,7 +29,7 @@ Full history, with times, snapshots and evidence, is in the private Revival Log,
 
 ## Required before the final/modern builds: remove the dead repository
 
-`deb.linuxmce.org` is gone, and pointing at it is the cause of most installer halts found so far. I1a, I2 and I1e/I2b only work around it. Every reference must be removed and replaced with local/current sources:
+`deb.linuxmce.org` is gone, and pointing at it is the cause of most installer halts found so far. I1a, I2 and I1e/I2b only work around it, and only during the install: on the run 3 core, the AV Wizard's device changes ran `ConfirmDependencies` again and put the dead source back into `sources.list`, so the next `apt-get update` on a running core fails. Every reference must be removed and replaced with local/current sources:
 
 1. Sweep the source tree and `pluto_main` for `deb.linuxmce.org` and other dead LinuxMCE/Pluto hosts. Known so far: `config_update.sh` (ConfirmDependencies), `Diskless_CreateTBZ.sh` (the MD `sources.list`), and `pluto_main.RepositorySource_URL` rows 1, 4, 6, 17 and 21 (plus `deb.linuxmce.org/raspbian`, row 19, and the `plutohome.com` rows).
 2. Choose the replacement: a repository on the install media, a maintained hosted repository, or both.
