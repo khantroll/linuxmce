@@ -1,41 +1,48 @@
 # 14.04 (trusty i386) installer fixes
 
-These fixes let `mce-install.sh` finish on a clean Ubuntu 14.04.6 i386 using the packages rebuilt from source (see `../LMCE-1404-BUILD-PLAN.md`). With them, first boot produces a single, correctly configured Core. The diffs apply to the source tree used by the 14.04 build: `linuxmce/linuxmce` at commit ad6fca0e0c, imported as svn r30000 on the build VM. Apply them from the top of the tree with `patch -p1 < <file>.diff`.
+These fixes let `mce-install.sh` finish unattended on a clean Ubuntu 14.04.6 i386 using the packages rebuilt from source (see `../LMCE-1404-BUILD-PLAN.md`). With them, first boot produces one Core with one hybrid Media Director, correct network settings, and the AV Wizard. The diffs apply to the source tree used by the 14.04 build: `linuxmce/linuxmce` at commit ad6fca0e0c, imported as svn r30000 on the build VM. Apply them from the top of the tree with `patch -p1 < <file>.diff`.
 
-Full history, with times, snapshots and evidence, is in the private Revival Log, items 86-91.
+Full history, with times, snapshots and evidence, is in the private Revival Log, items 86-97.
 
 ## Fixes
 
 | ID | File (diff) | Problem | Fix | Tested |
 |---|---|---|---|---|
-| I1a | `src/new-installer/mce-install.sh` (`mce-install.sh.diff`) | `ConfigSources` adds `deb.linuxmce.org`, which is offline. `apt-get update` returns 404 and the installer aborts. | Line commented out. Packages come from the local repo (`AddRepoToSourcesTop file:...`). | Full installer run |
-| I1b | same | Installs `pluto-sample-media`, which no longer exists. | Installs `lmce-sample-media`, the upstream rename. | Full installer run |
-| I1c | same | `Create_And_Config_Devices` creates the Core and the hybrid MD. At first boot, `lmce-core`'s `firstboot_core` creates them again, which leaves two Core device trees. `pluto.conf` points at the second tree, so the first is orphaned and the live MD keeps its generic name. | Device creation removed from the installer. The installation row, `lmce-asterisk`, `Update_StartupScrips.sh` and `Config_Device_Changes.sh` stay. | Emulated (see below) |
-| I1d | same | The main flow runs `Configure_Network_Options`, which hard-codes `Core_PK_Device="0"`. It writes the network settings (DeviceData 32/28/292) to device 0, which doesn't exist. | Call commented out. `firstboot_core` writes the same settings to the real Core. | Emulated |
-| I2 | `src/install-helpers/install-common.sh` (`install-common.sh.diff`) | The second `UpdateUpgrade` adds `deb.linuxmce.org` back through `AptSrc_AddSource`, and the installer stops again. | Line commented out. | Full installer run (resume) |
-| I3 | `src/BootScripts/Network_Parameters.sh` (`Network_Parameters.sh.diff`) | Reads hostname, domain, PPPoE, IPv4/IPv6 interfaces, IPv6 tunnel and VPN settings with no device filter. With a stray row (the device-0 row from I1d) both values come back joined by a space. That gives `netmask 255.255.255.0 eth0`, a duplicate `eth0:1` stanza in `/etc/network/interfaces`, and an internal interface that never comes up. | Each read is limited to the Core device (DeviceTemplate 7), first Core only. On a correct install the result is the same, since every one of these rows lives on the Core. | Code review; the data layout was checked on the test core |
-| I4a | `src/install-helpers/install-core.sh` (`install-core.sh.diff`) | `Create_And_Config_Core` always creates a Core. Upstream marks it `TODO: FIXME: Check and do only if not done!`. | Reuses an existing Core and sets `PK_Device` to it. | Code review only |
-| I4b | same | `Create_And_Config_Hybrid_MD` renames "the first MD in the table" (`LIMIT 1`), not the one it just created. | Selects the MD controlled by this Core, newest first. | Code review only |
-| I5 | `src/Ubuntu_Helpers_NoHardcode/build-scripts/build-replacements.sh` (`build-replacements.sh.diff`) | `chan-sccp-b` was commented out of the replacement build, but `lmce-core` depends on it, so the install cannot resolve. | Build line restored. It builds on trusty once `asterisk` is installed on the build host (the 4.2.0-4lmce1~trusty1 package was built this way). | Package built and installed |
+| I1a | `src/new-installer/mce-install.sh` (`mce-install.sh.diff`) | `ConfigSources` adds `deb.linuxmce.org`, which is offline. `apt-get update` returns 404 and the installer aborts. | Line commented out. Packages come from the local repo (`AddRepoToSourcesTop file:...`). | Full run 3 |
+| I1b | same | Installs `pluto-sample-media`, which no longer exists. | Installs `lmce-sample-media`, the upstream rename. | Full run 3 |
+| I1c | same | The MD lookup after creating the hybrid MD takes the first MD in the table (`LIMIT 1`), not the one controlled by this Core. | Device creation is kept as upstream (it is what makes `Config_Device_Changes` install the MD package set, including `lmce-md-meta`). Only the lookup changes: the MD controlled by `$Core_PK_Device`, newest first. | Full run 3 |
+| I1d | same | The main flow runs `Configure_Network_Options`, which hard-codes `Core_PK_Device="0"`. It writes the network settings (DeviceData 32/28/292) to device 0, which doesn't exist. | Call commented out. First boot writes the same settings to the real Core. | Full run 3 |
+| I1e | same | Once the MD exists, `Config_Device_Changes` runs `ConfirmDependencies`, which writes `deb http://deb.linuxmce.org/ubuntu/ trusty main` into `/etc/apt/sources.list` from `pluto_main.RepositorySource_URL`. The installer's second `UpdateUpgrade` then gets a 404 and aborts, before `CreateFirstBoot`. | New `DisableDeadRepos`, called at the start of `UpdateUpgrade`: comments out (`#sys3-deadrepo# `) any active `deb`/`deb-src` line naming `deb.linuxmce.org` in `sources.list` and `sources.list.d/*.list`, after saving the file once as `<file>.pre-deadrepo`. Idempotent. **Interim** (see below). | Full run 3 |
+| I2 | `src/install-helpers/install-common.sh` (`install-common.sh.diff`) | `UpdateUpgrade` adds `deb.linuxmce.org` back through `AptSrc_AddSource`. | Line commented out. | Full run 3 |
+| I2b | same | Same as I1e, for scripts that use this copy of `UpdateUpgrade`. | Same `DisableDeadRepos` function and call. | Full run 3 |
+| I3 | `src/BootScripts/Network_Parameters.sh` (`Network_Parameters.sh.diff`) | Reads hostname, domain, PPPoE, IPv4/IPv6 interfaces, IPv6 tunnel and VPN settings with no device filter. With a stray row both values come back joined by a space: `netmask 255.255.255.0 eth0`, a duplicate `eth0:1` stanza, and an internal interface that never comes up. | Each read is limited to the Core device (DeviceTemplate 7), first Core only. Same result on a correct install. | Full run 3 |
+| I4a | `src/install-helpers/install-core.sh` (`install-core.sh.diff`) | `Create_And_Config_Core` always creates a Core (upstream: `TODO: FIXME: Check and do only if not done!`). With the installer also creating one, two Core trees resulted. | Reuses an existing Core and sets `PK_Device` to it. | Full run 3 |
+| I4b | same | `Create_And_Config_Hybrid_MD` renames the first MD in the table, not this Core's. | Selects the MD controlled by this Core, newest first. | Full run 3 |
+| I4c | same | `Create_And_Config_Hybrid_MD` always creates an MD, so first boot would add a second one next to the installer's. | Creates the MD only if this Core has none; otherwise logs "Media Director N already exists, not creating another". | Full run 3 (result correct; the message itself is not captured in `firstboot.log`) |
+| I5 | `src/Ubuntu_Helpers_NoHardcode/build-scripts/build-replacements.sh` (`build-replacements.sh.diff`) | `chan-sccp-b` was commented out of the replacement build, but `lmce-core` depends on it. | Build line restored. Builds on trusty once `asterisk` is installed on the build host. | Package built and installed |
 
-I1 to I3 are what the test needed. I4 hardens first boot so that an installer that still creates devices (an older script, or a rerun) cannot produce a second Core.
+## Test runs (clean 14.04.6 i386 VM, local repo only, no hand fixes)
 
-## How I1c/I1d were tested
+- **Run 1** (first I1c, which removed device creation from the installer): installer finished in about 14 minutes, but first boot created no MD and about 190 MD packages (`lmce-md-meta` and its dependencies) were never installed. `lmce-md-meta` is installed by `Config_Device_Changes` only when an MD device exists, so the installer must create it. I1c was revised and I4c added.
+- **Run 2** (I1c revised, I4c): the MD package set installed (1221 packages), then the installer aborted at the second `UpdateUpgrade` on the `deb.linuxmce.org` 404 described in I1e. `VideoDriverSetup`, `TempEMIFix`, `CreateFirstBoot` and `InitialBootPrep` did not run.
+- **Run 3** (all fixes above): installer completed in about 20 minutes with "completed without a detected error"; `DisableDeadRepos` commented out the re-added line. First boot: one Core (device 1), one MD "The core/hybrid" controlled by it, exactly one DeviceData 32 row (`eth0,dhcp|eth0:1,192.168.80.1,255.255.255.0`), `eth0:1` up at 192.168.80.1/24, the dead source still disabled, and the AV Wizard on screen.
 
-The installer had already run with the old code, so the test VM was restored to its snapshot taken after the installer but before first boot. The Core-1 tree it created (devices 1-27) and the device-0 rows were then deleted before first boot. That is the database a fixed installer leaves. On first boot the result was:
+## Required before the final/modern builds: remove the dead repository
 
-- One Core (device 1), with DCERouter, App Server and HAL under it, and one MD named "The core/hybrid".
-- Exactly one DeviceData 32 row, on the Core.
-- A clean `/etc/network/interfaces`, with one internal stanza and `netmask 255.255.255.0`. `eth0:1` was up at 192.168.80.1/24.
-- The AV Wizard came up after first boot's own reboot.
+`deb.linuxmce.org` is gone, and pointing at it is the cause of most installer halts found so far. I1a, I2 and I1e/I2b only work around it. Every reference must be removed and replaced with local/current sources:
 
-Still to confirm with a full installer run of the patched `mce-install.sh`: `Update_StartupScrips.sh` and `Config_Device_Changes.sh` now run before any device exists. They should do nothing useful at that point, and first boot redoes the work, but this is unverified.
+1. Sweep the source tree and `pluto_main` for `deb.linuxmce.org` and other dead LinuxMCE/Pluto hosts. Known so far: `config_update.sh` (ConfirmDependencies), `Diskless_CreateTBZ.sh` (the MD `sources.list`), and `pluto_main.RepositorySource_URL` rows 1, 4, 6, 17 and 21 (plus `deb.linuxmce.org/raspbian`, row 19, and the `plutohome.com` rows).
+2. Choose the replacement: a repository on the install media, a maintained hosted repository, or both.
+3. Make the package source one setting instead of addresses hard-coded in scripts and the database.
+4. Make the MD images use the same source.
+5. Stop downloading from `www.linuxmce.org`. The installer fetches `festvox_cmu_us_slt_arctic_hts.tar.gz` from it, and the host still answers (HTTP 200). The project is gone, so the domain may now belong to someone else; ship that voice locally instead.
 
 ## Known issues not fixed here
 
-- **SSH is blocked on a single-NIC core.** Single-NIC mode sets `DisableFirewall=1`, but the IPv4 firewall reads `DisableIPv4Firewall`, which stays 0. The result is INPUT policy DROP with no port-22 rule. An SSH setting belongs in the web admin and/or the installer; that is planned for the final 24.04 build.
-- **`deb.linuxmce.org` is still referenced elsewhere:** `config_update.sh` (ConfirmDependencies), `Diskless_CreateTBZ.sh` (the MD `sources.list`), and six rows of `pluto_main.RepositorySource_URL`. A replacement repository has not been chosen yet.
-- **`perlmagick`** fails to install when the Ubuntu ESM source is enabled.
+- **SSH is blocked on a single-NIC core.** Single-NIC mode sets `DisableFirewall=1`, but the IPv4 firewall reads `DisableIPv4Firewall`, which stays 0. The result is INPUT policy DROP with no port-22 rule. An SSH setting belongs in the web admin and/or the installer; planned for the final 24.04 build.
+- **`perlmagick`** cannot install: it needs `perl (>= 5.18.2-2ubuntu1.7+esm5)`, which only the Ubuntu ESM source provides. The installer reports "Some packages failed to install" and continues.
+- **The installer adds a stray `Installation` row** ('Pluto') next to the one in use.
 - **First boot with the VMware SVGA adapter hangs** under VirtualBox. Use `vboxvga` (VirtualBox setting, not a code fix).
 - **First-boot work also ran** when the `S90firstboot` rc2 link had been moved aside. The other trigger has not been identified.
-- On the test core, DeviceData 302 (IPv6 interfaces) names `eth1`, but there is only `eth0`.
+- **First boot's early network step** logs `cp: cannot stat '/etc/network/interfaces'` and briefly reports `External 127.0.0.1=static`; the final configuration is correct.
+- DeviceData 302 (IPv6 interfaces) names `eth1` on a single-NIC core.

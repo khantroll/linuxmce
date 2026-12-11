@@ -14,11 +14,21 @@
  	StatsMessage "Setting up your computer to act as a 'Core'"
  	Core_PK_Device=$(${BASE_DIR}/bin/CreateDevice -d $DEVICE_TEMPLATE_Core | tee /dev/stderr | tail -1)
  	Q="UPDATE Device SET Description='CORE' WHERE PK_Device='$Core_PK_Device'"
-@@ -326,7 +333,8 @@
+@@ -323,10 +330,18 @@
+ 	. ${BASE_DIR}/bin/Config_Ops.sh	# pluto-boot-scripts
+ 	. ${BASE_DIR}/bin/SQL_Ops.sh	# pluto-boot-scripts
+ 	Core_PK_Device="$PK_Device"
++	# sys3-1404 I4c: if the installer already created the hybrid MD, reuse it
++	[[ -z "$Core_PK_Device" ]] && Core_PK_Device=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_Core' ORDER BY PK_Device LIMIT 1")
++	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' AND FK_Device_ControlledVia='$Core_PK_Device' ORDER BY PK_Device DESC LIMIT 1")
++	if [[ -z "$Hybrid_DT" ]]; then
  	#Setup media director with core
  	StatsMessage "Setting up your computer to act as a 'Media Director'"
  	${BASE_DIR}/bin/CreateDevice -d $DEVICE_TEMPLATE_MediaDirector -C "$Core_PK_Device"
 -	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' LIMIT 1")
++	else
++		StatsMessage "Media Director $Hybrid_DT already exists, not creating another"
++	fi
 +	# sys3-1404 I4b: the MD controlled by this Core, not the first MD in the table
 +	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' AND FK_Device_ControlledVia='$Core_PK_Device' ORDER BY PK_Device DESC LIMIT 1")
  	Q="UPDATE Device SET Description='The core/hybrid' WHERE PK_Device='$Hybrid_DT'"
