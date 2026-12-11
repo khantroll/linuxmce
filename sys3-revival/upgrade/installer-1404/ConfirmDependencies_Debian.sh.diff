@@ -1,0 +1,25 @@
+--- a/src/ConfirmDependencies_Script_Offline/ConfirmDependencies_Debian.sh
++++ b/src/ConfirmDependencies_Script_Offline/ConfirmDependencies_Debian.sh
+@@ -153,6 +153,22 @@
+ 			done
+ 		fi
+ 
++		# sys3-1404 I6: deb.linuxmce.org (and deb.plutohome.com) are gone. pluto_main.RepositorySource_URL still
++		# names them, so every device change re-added a dead source and the next apt-get update failed.
++		# Skip sources on dead hosts; override the list with DeadRepoHosts="host ..." in /etc/pluto.conf.
++		# Interim until the database rows are replaced (Revival Log item 95).
++		if [ "$retval" -ne 0 ]; then
++			for DeadHost in ${DeadRepoHosts:-deb.linuxmce.org deb.plutohome.com}; do
++				case "$EndSlashRepos" in
++					*://"$DeadHost"/*)
++						echo "Skipping dead repository $EndSlashRepos (host $DeadHost no longer exists)"
++						retval=0
++						break
++						;;
++				esac
++			done
++		fi
++
+ 		if [ "$retval" -ne 0 ]; then
+ 			if [ "$REPOS" = "$lsbrelease" ]; then
+ 				if AptSrc_AddSource "deb $EndSlashRepos $REPOS $SECTIONS"; then
