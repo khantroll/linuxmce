@@ -37,6 +37,16 @@ Item{
     readonly property int transition_accentTime:350
     readonly property int transitionFadeTime:350
 
+    /* Phone home theme. Dark is the default. */
+    property bool lightTheme: false
+    readonly property color phone_bg: lightTheme ? "#ffffff" : "#0d1014"
+    readonly property color phone_card: lightTheme ? "#eef1f5" : "#171c23"
+    readonly property color phone_button: lightTheme ? "#ffffff" : "#212833"
+    readonly property color phone_border: lightTheme ? "#4a5563" : "#6b7889"
+    readonly property color phone_text: lightTheme ? "#0b0f14" : "#f4f7fa"
+    readonly property color phone_text2: lightTheme ? "#25303c" : "#d0d8e2"
+    readonly property color phone_accent: lightTheme ? "#0a4f9e" : "#7cc0ff"
+
     /* Application Colors */
     readonly property color appcolor_background:"#0588ff"
     readonly property color appcolor_background_light:"#80c4ff"

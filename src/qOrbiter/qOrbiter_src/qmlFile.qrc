@@ -282,6 +282,8 @@
         <file>qml/skins/default/+medium/Style.qml</file>
         <file>qml/skins/default/+small/Style.qml</file>
         <file>qml/skins/default/+small/MainLayout.qml</file>
+        <file>qml/skins/default/components/PhoneButton.qml</file>
+        <file>qml/skins/default/screens/+small/Screen_1.qml</file>
         <file>qml/skins/default/+xlarge/MainLayout.qml</file>
         <file>qml/skins/default/+xlarge/Style.qml</file>
         <file>qml/skins/default/+medium/MainLayout.qml</file>
