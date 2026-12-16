@@ -1,0 +1,25 @@
+diff --git a/src/BootScripts/linuxmce b/src/BootScripts/linuxmce
+index a48e9be..eef1090 100644
+--- a/src/BootScripts/linuxmce
++++ b/src/BootScripts/linuxmce
+@@ -261,6 +261,20 @@ start() {
+ 		StartService "Detecting Timezone" "/usr/pluto/bin/Timezone_Detect.sh" "&"
+ 		StartService "Confirm Installation" "/usr/pluto/bin/ConfirmInstallation.sh"
+ 
++		# The installer cannot build the Media Director image itself: the first boot
++		# reboots long before the build would finish. Build it in the background on a
++		# normal boot, and again on later boots until it has completed.
++		case "$(uname -m)" in
++			i?86|x86_64)
++				if [[ ! -f /usr/pluto/install/PlutoMD-i386.tar.xz.version || ! -f /tftpboot/pxelinux.cfg/default ]] &&
++						! pgrep -f Diskless_CreateTBZ.sh >/dev/null ; then
++					Message "Building the Media Director image in the background"
++					setsid nohup nice -n 10 ionice -c 2 -n 7 /usr/pluto/bin/Diskless_CreateTBZ.sh \
++						>>"/var/log/pluto/Diskless_Create-$(date +%F).log" 2>&1 </dev/null &
++				fi
++				;;
++		esac
++
+ 		# Update PK_Installation in case it has changed in the DB (see ConfirmInstallation.sh)
+ 		Q="SELECT FK_Installation FROM Device WHERE PK_Device='$PK_Device'"
+ 		R="$(RunSQL "$Q")"
