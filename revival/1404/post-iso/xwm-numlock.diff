@@ -1,6 +1,6 @@
 --- a/src/BootScripts/XWM_Wrapper.sh
 +++ b/src/BootScripts/XWM_Wrapper.sh
-@@ -14,6 +14,9 @@
+@@ -14,5 +14,8 @@
  echo $$ >/var/run/plutoX"$Xdisplay".pid
  
 +# Num Lock on at X start so keypad digits work (numlockx package; skipped if absent)
