@@ -122,7 +122,8 @@ function Build_Replacements_Common_ubuntu
 	#Package: lmce-core-locator
 	Build_Replacement_Package core-locator src/Core/locator
 
-#        Build_Replacement_Package chan-sccp-b ubuntu/asterisk/chan-sccp-b_V4.2
+	#Package: chan-sccp-b (sys3-1404 I5: lmce-core depends on it; builds on trusty with asterisk installed)
+	Build_Replacement_Package chan-sccp-b ubuntu/asterisk/chan-sccp-b_V4.2
 
 	#Package: logitechmediaserver-7.8.1
 	Build_Replacement_Package logitechmediaserver external/logitechmediaserver-7.8.1
@@ -270,6 +271,23 @@ function Build_Replacements_ubuntu_trusty
 	#Package: vdr-streamdev
 	Build_Replacement_Package streamdev external/vdr/vdr-plugin-streamdev-d66c635a80b312e2e7277a8fe10f500b05317acd
 
+	# [SysAdmin 2026-12-08, local patch] xine-lib, platform and libcec moved here from further down, and their
+	# -dev debs installed, because the xineliboutput build below build-depends on libxine2-dev, libplatform-dev and libcec-dev.
+	# Upstream relied on an already-populated LinuxMCE repo for these.
+	#Package: libxine2
+	build_opts="" Build_Replacement_Package xine ubuntu/xine-lib-1.2.6
+	# libxine-dev (1.1.x, listed in build-packages) conflicts with libxine2-dev, so it is removed first
+	apt-get -y remove libxine-dev
+	( cd ${svn_dir}/${svn_branch_name}/ubuntu && dpkg -i libxine2_[0-9]*_i386.deb libxine2-bin_[0-9]*_i386.deb libxine2-plugins_[0-9]*_all.deb libxine2-misc-plugins_[0-9]*_i386.deb libxine2-ffmpeg_[0-9]*_i386.deb libxine2-x_[0-9]*_i386.deb libxine2-console_[0-9]*_i386.deb libxine2-dev_[0-9]*_i386.deb ) || apt-get -f -y install
+	#Package: platform for libcec
+	Build_Replacement_Package platform ubuntu/platform-1.0.10
+
+	( cd ${svn_dir}/${svn_branch_name}/ubuntu && dpkg -i libplatform1_[0-9]*_i386.deb libplatform-dev_[0-9]*_i386.deb )
+	#Package: libcec
+	Build_Replacement_Package cec ubuntu/libcec-3.0.1
+
+	( cd ${svn_dir}/${svn_branch_name}/ubuntu && dpkg -i libcec3_[0-9]*_i386.deb libcec-dev_[0-9]*_i386.deb )
+
 	#Package: vdr-xineliboutput
 	Build_Replacement_Package xineliboutput external/vdr/xineliboutput-fd21e7a0936b984e76eb01c308ccc5a811c68918
 	cp ${svn_dir}/${svn_branch_name}/external/vdr/*xine*.deb "${replacements_dir}"
@@ -307,14 +325,6 @@ function Build_Replacements_ubuntu_trusty
 	#Package: squeezelite-1.8
 	Build_Replacement_Package squeezelite ubuntu/squeezelite-1.8
 
-	#Package: libxine2
-	build_opts="" Build_Replacement_Package xine ubuntu/xine-lib-1.2.6
-
-	#Package: platform for libcec
-	Build_Replacement_Package platform ubuntu/platform-1.0.10
-
-	#Package: libcec
-	Build_Replacement_Package cec ubuntu/libcec-3.0.1
 
 	# shairport (AirPlay Audio)
 	Build_Replacement_Package shairport ubuntu/shairport-0.05
@@ -323,6 +333,8 @@ function Build_Replacements_ubuntu_trusty
 
 	# libhupnp and libhupnp-av need to build under qt4.
 	QT_SELECT=4 Build_Replacement_Package libhupnp-core external/hupnp/hupnp
+	# [SysAdmin 2026-12-08, local patch] same dpkg -i lines as the xenial function: hupnp_av build-depends on libhupnp-core-dev
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-core*.deb
 
 	QT_SELECT=4 Build_Replacement_Package libhupnp-av external/hupnp/hupnp_av
 

@@ -46,7 +46,7 @@ gsoap/smdevp.cpp:
 gsoap/%.o:
 	$(CXX) -c $(CPPFLAGS_SOAP) $(CXXFLAGS) $< -o $@ gsoap/$*.cpp
 
-bin: onvif
+bin: #onvif
 
 #<-dceag-mf-b->
 LDLIBS = $(XTRALDLIBS) $(BASELDLIBS)

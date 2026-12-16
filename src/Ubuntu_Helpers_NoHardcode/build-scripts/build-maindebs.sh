@@ -124,7 +124,7 @@ function build_main_debs() {
 							exclude_list=$exclude_list,879,881 # qOrbiter for Android
 							exclude_list=$exclude_list,682,683 # mame
 							;;
-						"amd64")
+						"amd64"|"i386")
 							exclude_list=$exclude_list,879,881 # qorbiter android
 							;;
 					esac
