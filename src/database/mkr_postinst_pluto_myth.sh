@@ -8,7 +8,13 @@ if [ $PROCESS = "install" ]; then
 	
 	(
 		cd /usr/pluto/database
-		/usr/pluto/bin/sqlCVS $PLUTO_DB_CRED -n -D pluto_myth -r myth import
+		if [ -f myth.sqlcvs ]; then
+			/usr/pluto/bin/sqlCVS $PLUTO_DB_CRED -n -D pluto_myth -r myth import
+		else
+			# SYS-3: myth.sqlcvs is lost (private schema.linuxmce.org DB); create the
+			# reconstructed pluto_myth.Picture table instead (Revival Log items 20, 78)
+			mysql $MYSQL_DB_CRED < pluto_myth-Picture.sql
+		fi
 	) || exit $?
 	
 	/usr/pluto/bin/Debug_LogKernelModules.sh "$0" || :
