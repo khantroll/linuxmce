@@ -238,9 +238,25 @@ AptDistUpgrade () {
 	VerifyExitCode "apt-get dist-upgrade"
 }
 
+# sys3-1404 I1e/I2b: deb.linuxmce.org is gone (404). ConfirmDependencies re-adds it from
+# pluto_main.RepositorySource_URL whenever devices are configured, and the next apt-get update
+# then aborts the install. Interim fix until every dead-repo reference is replaced (Revival Log item 95).
+DisableDeadRepos () {
+	local f
+	for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+		[[ -f "$f" ]] || continue
+		if grep -q '^[[:space:]]*deb\(-src\)\?[[:space:]].*deb\.linuxmce\.org' "$f"; then
+			[[ -f "$f.pre-deadrepo" ]] || cp -a "$f" "$f.pre-deadrepo"
+			sed -i 's|^\([[:space:]]*deb\(-src\)\?[[:space:]].*deb\.linuxmce\.org.*\)$|#sys3-deadrepo# \1|' "$f"
+			echo "Disabled dead deb.linuxmce.org source in $f"
+		fi
+	done
+}
+
 UpdateUpgrade () {
 	#perform an update and a dist-upgrade
 	StatsMessage "Performing an update and an upgrade to all components"
+	DisableDeadRepos
 	gpgUpdate # AptUpdate
 	AptDistUpgrade
 }
@@ -261,7 +277,8 @@ ConfigSources () {
 	. ${BASE_DIR}/install/AptSources.sh
 	AptSrc_ParseSourcesList "/etc/apt/sources.list"
 	AptSrc_AddSource "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
-	AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
+	# sys3-1404 I2: deb.linuxmce.org is offline; re-adding it stopped the installer at apt-get update
+	#AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
 	AptSrc_WriteSourcesList
 }
 

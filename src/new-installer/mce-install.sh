@@ -238,9 +238,25 @@ AddRepoToSourcesTop () {
 ### Setup Functions - General functions
 ###########################################################
 
+# sys3-1404 I1e/I2b: deb.linuxmce.org is gone (404). ConfirmDependencies re-adds it from
+# pluto_main.RepositorySource_URL whenever devices are configured, and the next apt-get update
+# then aborts the install. Interim fix until every dead-repo reference is replaced (Revival Log item 95).
+DisableDeadRepos () {
+	local f
+	for f in /etc/apt/sources.list /etc/apt/sources.list.d/*.list; do
+		[[ -f "$f" ]] || continue
+		if grep -q '^[[:space:]]*deb\(-src\)\?[[:space:]].*deb\.linuxmce\.org' "$f"; then
+			[[ -f "$f.pre-deadrepo" ]] || cp -a "$f" "$f.pre-deadrepo"
+			sed -i 's|^\([[:space:]]*deb\(-src\)\?[[:space:]].*deb\.linuxmce\.org.*\)$|#sys3-deadrepo# \1|' "$f"
+			echo "Disabled dead deb.linuxmce.org source in $f"
+		fi
+	done
+}
+
 UpdateUpgrade () {
 	#perform an update and a dist-upgrade
 	StatsMessage "Performing an update and an upgrade to all components"
+	DisableDeadRepos
 	apt-get -qq update
 	VerifyExitCode "apt-get update"
 	apt-get -y -q -f --force-yes dist-upgrade
@@ -294,6 +310,57 @@ Pre-InstallNeededPackages () {
 	fi
 }
 
+# sys3-1404 I9: fallback when no media repo is present: download the signed hosted repository
+# (default https://repo.nedragaardkeep.quest/site/1404, override with $LMCE_REPO_URL) into the
+# local deb-cache. The Release signature is checked against the Revival key before any .deb is
+# fetched. Returns non-zero (nothing changed) if the host is unreachable or verification fails.
+FetchHostedRepo () {
+	local url="${LMCE_REPO_URL:-https://repo.nedragaardkeep.quest/site/1404}" tmp n
+	tmp=$(mktemp -d) || return 1
+	StatsMessage "Trying the hosted LinuxMCE repository at $url"
+	if ! ( cd "$tmp" && wget -q "$url/linuxmce-revival-archive.gpg" "$url/dists/trusty/Release" 		"$url/dists/trusty/Release.gpg" "$url/dists/trusty/main/binary-i386/Packages.gz" ); then
+		StatsMessage "Hosted repository not reachable"; rm -rf "$tmp"; return 1
+	fi
+	if ! gpgv --keyring "$tmp/linuxmce-revival-archive.gpg" "$tmp/Release.gpg" "$tmp/Release" >/dev/null 2>&1; then
+		StatsMessage "Hosted repository signature check FAILED; not using it"; rm -rf "$tmp"; return 1
+	fi
+	mkdir -p "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" /usr/pluto/keyrings
+	cp -n "$tmp/linuxmce-revival-archive.gpg" /usr/pluto/keyrings/
+	zcat "$tmp/Packages.gz" | awk '/^Filename:/{print $2}' | while read -r f; do
+		[[ -f "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}/$(basename "$f")" ]] || 			wget -q -P "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" "$url/$f"
+	done
+	n=$(ls "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"/*.deb 2>/dev/null | wc -l)
+	StatsMessage "Downloaded hosted repository into ${LOCAL_REPO_BASE}: $n packages"
+	rm -rf "$tmp"
+	[[ "$n" -gt 0 ]]
+}
+
+# sys3-1404 I7: seed the local package repository from the install media.
+# Looks for a "lmce-repo" folder (pool/main/*.deb, as built by build-repo-1404.sh) in
+# $LMCE_MEDIA_REPO, /cdrom, /media/*, /mnt/* and /var/lmce-repo, and copies every .deb into
+# the local deb-cache that CreatePackagesFiles indexes. Nothing is downloaded.
+SeedLocalRepo () {
+	local cand found="" n
+	StatsMessage "Looking for the LinuxMCE package repository on the install media"
+	for cand in "$LMCE_MEDIA_REPO" /cdrom/lmce-repo /media/cdrom/lmce-repo /media/*/lmce-repo /mnt/*/lmce-repo /mnt/lmce-repo /var/lmce-repo; do
+		[[ -n "$cand" && -d "$cand" ]] || continue
+		if [[ -n "$(find "$cand" -name '*.deb' -print -quit 2>/dev/null)" ]]; then found="$cand"; break; fi
+	done
+	if [[ -z "$found" ]]; then
+		FetchHostedRepo && return 0
+		StatsMessage "No media repository found; using whatever is already in ${LOCAL_REPO_BASE}"
+		return 0
+	fi
+	mkdir -p "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"
+	find "$found" -name '*.deb' -exec cp -n -t "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" {} +
+	n=$(ls "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"/*.deb 2>/dev/null | wc -l)
+	StatsMessage "Seeded ${LOCAL_REPO_BASE} from $found: $n packages"
+	# trusted key for the hosted repository, when it ships on the media
+	if [[ -f "$found/linuxmce-revival-archive.gpg" ]]; then
+		mkdir -p /usr/pluto/keyrings; cp -n "$found/linuxmce-revival-archive.gpg" /usr/pluto/keyrings/
+	fi
+}
+
 CreatePackagesFiles () {
 	StatsMessage "Creating necessary package files"
 	( cd "${LOCAL_REPO_BASE}"; \
@@ -308,7 +375,8 @@ ConfigSources () {
 	echo >>/etc/apt/sources.conf
 
 	AddRepoToSourcesTop "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
-	AddRepoToSources "http://deb.linuxmce.org/ubuntu/ ${DISTRO} ${COMPOS}"
+	# sys3-1404 I1a: deb.linuxmce.org is offline; packages come from the local/replacement repo
+	#AddRepoToSources "http://deb.linuxmce.org/ubuntu/ ${DISTRO} ${COMPOS}"
 
 #	# Check where our distro is hosted and assign the proper variable
 #	DISTRO_HOST=
@@ -570,7 +638,7 @@ Install_DCERouter () {
 
 	#Install the router and media
 	StatsMessage "Installing LinuxMCE Base DCE Router Software"
-	apt-get -y -q --force-yes -f install lmce-core video-wizard-videos pluto-sample-media
+	apt-get -y -q --force-yes -f install lmce-core video-wizard-videos lmce-sample-media  # sys3-1404 I1b: package was renamed upstream
 	VerifyExitCode "Initial media and dcerouter install"
 }
 
@@ -597,6 +665,9 @@ Create_And_Config_Devices () {
 	RunSQL "$Q"
 
 	## Create the Core device and set it's description
+	# sys3-1404 I1c (rev 2): keep creating the Core and hybrid MD here. Config_Device_Changes
+	# below installs each device's packages (the MD brings lmce-md-meta, which carries
+	# firstboot_core_md). First boot reuses these devices (install-core.sh I4a/I4c).
 	StatsMessage "Setting up your computer to act as a 'Core'"
 	apt-get install lmce-asterisk -y
 	Core_PK_Device=$(/usr/pluto/bin/CreateDevice -d $DEVICE_TEMPLATE_Core | tee /dev/stderr | tail -1)
@@ -606,7 +677,8 @@ Create_And_Config_Devices () {
 	#Setup media director with core
 	StatsMessage "Setting up your computer to act as a 'Media Director'"
 	/usr/pluto/bin/CreateDevice -d $DEVICE_TEMPLATE_MediaDirector -C "$Core_PK_Device"
-	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' LIMIT 1")
+	# sys3-1404 I1c: the MD controlled by this Core, not the first MD in the table
+	Hybrid_DT=$(RunSQL "SELECT PK_Device FROM Device WHERE FK_DeviceTemplate='$DEVICE_TEMPLATE_MediaDirector' AND FK_Device_ControlledVia='$Core_PK_Device' ORDER BY PK_Device DESC LIMIT 1")
 	Q="UPDATE Device SET Description='The core/hybrid' WHERE PK_Device='$Hybrid_DT'"
 	RunSQL "$Q"
 
@@ -951,6 +1023,7 @@ TimeUpdate
 CreateBackupSources
 AddAptRetries
 Pre-InstallNeededPackages
+SeedLocalRepo
 CreatePackagesFiles
 ConfigSources
 PreSeed_Prefs
@@ -960,7 +1033,10 @@ Setup_Pluto_Conf
 Setup_NIS
 Install_DCERouter
 Create_And_Config_Devices
-Configure_Network_Options
+# sys3-1404 I1d: network options are written at first boot by firstboot_core
+# (install-core.sh Configure_Network_Options / Configure_Network_Database). The
+# copy here wrote Device_DeviceData 32 to device 0 (Core_PK_Device="0").
+#Configure_Network_Options
 UpdateUpgrade
 VideoDriverSetup
 addAdditionalTTYStart

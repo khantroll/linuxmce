@@ -228,7 +228,8 @@ ConfigSources () {
 	. /usr/pluto/install/AptSources.sh
 	AptSrc_ParseSourcesList "/etc/apt/sources.list"
 	AptSrc_AddSource "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
-	AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
+	# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95)
+	#AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
 	AptSrc_WriteSourcesList
 }
 

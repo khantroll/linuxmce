@@ -109,9 +109,12 @@ rm $DEST/usr/pluto/deb-cache/lmce-mame-metadata*
 echo "Updating packages file"
 pushd  $DEST/usr/pluto/deb-cache
 # Generate the Packages files
-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha2/binary-all/libft-perl_1.0_all.deb 
-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest/binary-all/mail-transport-agent_1.0_all.deb 
-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386/id-my-disc_1.8.ub0710_i386.deb
+# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
+#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha2/binary-all/libft-perl_1.0_all.deb 
+# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
+#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest/binary-all/mail-transport-agent_1.0_all.deb 
+# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
+#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386/id-my-disc_1.8.ub0710_i386.deb
 echo  "Generating Packages / Packages.gz files"
 dpkg-scanpackages . /dev/null > Packages
 cat Packages | gzip -9c > Packages.gz
@@ -156,7 +159,8 @@ pushd /usr/pluto/bin
 echo Done!
 popd
 # Now we setup the package selection that we'd like to have
-wget http://deb.linuxmce.org/ubuntu/kubuntu810desktop-selection
+# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
+#wget http://deb.linuxmce.org/ubuntu/kubuntu810desktop-selection
 # Add the packages that are already installed
 dpkg --get-selections >> /root/selection
 # kubuntu810desktop-selection
@@ -178,7 +182,7 @@ sudo chroot edit /root/upgrade.sh
 echo Setup preferences file
 echo '
 Package: mythtv mythtv-frontend mythtv-backend mythtv-common mythtv-database mythtv-transcode-utils mythweb libmythtv-perl libmyth python-myth mythtv-themes mythplugins mytharchive mytharchive-data mythbrowser mythgallery mythgame mythmovies mythmusic mythnetvison mythnetvision-data mythnews mythvideo mythweather mythzoneminder myth-doc
-Pin: origin deb.linuxmce.org
+Pin: release o=LinuxMCE-Revival
 Pin-Priority: 1001
 ' >edit/etc/apt/preferences
         

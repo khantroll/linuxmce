@@ -60,7 +60,7 @@ d-i	apt-setup/universe	boolean	true
 d-i	debian-installer/allow_unauthenticated	string	true
 d-i	pkgsel/include	string mysql-server openssh-server 
 d-i	apt-setup/local0/repository	string deb file:/usr/pluto/deb-cache ./
-d-i	apt-setup/local1/repository	string deb http://deb.linuxmce.org/ubuntu/ intrepid beta2
+d-i	apt-setup/local1/repository	string deb file:///cdrom/lmce-repo ./
 d-i	apt-setup/local2/repository	string deb http://debian.slimdevices.com/ stable  main
 d-i	apt-setup/local3/repository	string deb http://packages.medibuntu.org/ intrepid  free non-free
 d-i	ubiquity/success_command	string	cp -r /cdrom/usr/pluto /target/usr

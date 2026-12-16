@@ -36,7 +36,7 @@ fi
 
 if [[ "$nvidia_glx_installed" == "false" ]] ;then
 	pushd /tmp
-	wget http://deb.linuxmce.org/install/nvidia-glx_${nvidia_glx_version}_${arch}.deb
+	echo "sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): nvidia legacy download removed"  #wget http://deb.linuxmce.org/install/nvidia-glx_${nvidia_glx_version}_${arch}.deb
 	dpkg -i nvidia-glx_${nvidia_glx_version}_${arch}.deb && nvidia_glx_installed="true"
 	popd
 fi
@@ -53,7 +53,7 @@ fi
 
 if [[ "$linux_restricted_modules_generic_installed" == "false" ]] ;then
 	pushd /tmp
-	wget "http://deb.linuxmce.org/install/linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb"
+	echo "sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): nvidia legacy download removed"  #wget "http://deb.linuxmce.org/install/linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb"
 	dpkg -i "linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb" && linux_restricted_modules_generic_installed="true"
 	popd
 fi

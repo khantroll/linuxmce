@@ -1,10 +1,5 @@
 #!/bin/bash
-USER=pos
-if [[ "x$1" != "x" ]]; then
-	USER=$1
-fi
-echo "Using $USER to connect to the repo"
-scp /var/lmce-build/out/tmp/*.deb $USER@deb.linuxmce.org:/var/www/ubuntu/dists/intrepid/beta2/binary-i386
-# home/$USER/newdebs/
-# rsh $USER@deb.linuxmce.org sudo mv /home/$USER/newdebs/*.deb /var/www/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386 -v
-rsh $USER@deb.linuxmce.org sudo /home/$USER/update_latest.sh
+# sys3-1404 I8: deb.linuxmce.org is gone. Publishing now means rebuilding the signed local repo
+# (see sys3-revival/upgrade/installer-1404/build-repo-1404.sh) and copying it to the install media / hosted mirror.
+echo "update-repo.sh: the old deb.linuxmce.org upload is retired; run build-repo-1404.sh instead." >&2
+exit 1

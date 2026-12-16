@@ -279,7 +279,8 @@ MD_System_Level_Prep () {
 			TARGET_REPO_NAME="main"
 			cat <<-EOF > $TEMP_DIR/etc/apt/sources.list
 				deb file:/usr/pluto/deb-cache/$DEB_CACHE ./
-				deb http://deb.linuxmce.org/ubuntu/ $TARGET_RELEASE $TARGET_REPO_NAME
+				# sys3-1404 I7: deb.linuxmce.org is gone; MD packages come from the core deb-cache above
+				#deb http://deb.linuxmce.org/ubuntu/ $TARGET_RELEASE $TARGET_REPO_NAME
 				#deb http://deb.linuxmce.org/ $TARGET_RELEASE $TARGET_REPO_NAME
 				deb $TARGET_REPO $TARGET_RELEASE main restricted universe multiverse
 				deb $TARGET_REPO $TARGET_RELEASE-updates main restricted universe multiverse
@@ -291,7 +292,7 @@ MD_System_Level_Prep () {
 			cat <<-EOF > $TEMP_DIR/etc/apt/sources.list
 				#deb http://10.10.42.99/raspbian/ ./
 				deb file:/usr/pluto/deb-cache/$DEB_CACHE ./
-				deb http://deb.linuxmce.org/raspbian/ $TARGET_RELEASE main
+				#deb http://deb.linuxmce.org/raspbian/ $TARGET_RELEASE main   # sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95)
 				deb $TARGET_REPO $TARGET_RELEASE main contrib non-free rpi
 				deb http://archive.raspberrypi.org/debian $TARGET_RELEASE main
 				EOF
