@@ -39,9 +39,9 @@ Make the links by hand: `install.sh` built the `/etc/lmce-build` target with a t
 3. Additional packages found during the build: `gcc-4.6` (ruby1.8), `libsoxr-dev` (squeezelite), `gsoap libgsoap-dev libssl-dev libcurl4-openssl-dev` (Advanced_IP_Camera), `libjsoncpp-dev libjsoncpp0` (Weather), `libgstreamer0.10-dev libgstreamer-plugins-base0.10-dev libdc1394-22-dev libdbus-c++-dev`, `libsdl2-dev libsdl2-image-dev libsdl2-ttf-dev libts-dev libxkbcommon-dev`, `libqt5opengl5-dev` (qOrbiter), and `asterisk equivs` (chan-sccp-b, Android placeholder). Items 65-73, 86.
 4. Remove Ubuntu's `libhupnp1 libhupnp-dev libqtsolutions-soap-2.7-1` before installing the locally built libhupnp-core debs (file conflicts). Item 67.
 
-## 4. Build databases (known gap)
+## 4. Build databases (private archive)
 
-MakeRelease needs the local sqlCVS databases. See `build-db-changes.md`: they were reconstructed from a 10.04 seed (branch `sys3-revival-1004`, `sys3-revival/upgrade/sqlcvs-delta/`), then had the house data removed and the MythTV row changed. They are not in git. Without an export of the cleaned databases from LMCE-build-1404, this step cannot be reproduced from the checkout alone.
+MakeRelease needs the local sqlCVS databases. The cleaned databases (main_sqlcvs_utf8, main_sqlcvs_ubuntu, pluto_main_build, pluto_media, pluto_security, pluto_telecom, lmce_game; dumped 2026-12-15 after the item 78/81 changes) are in Jeffrey's private Google Drive folder "LinuxMCE Revival" as the encrypted archive `lmce-1404-build-dbs-20261215.tar.gpg` (gpg symmetric AES256; sha256 `e75d211f4cd69a81052aaabaeb07049563df89666ac1065feb226b4d025bc114`). Ask Jeffrey for access. Restore each with `zcat <db>.sql.gz | mysql`. myth_sqlcvs no longer exists on the build VM (item 78), so `import-databases.sh` would need its myth_sqlcvs dump step skipped. See `build-db-changes.md`: they were reconstructed from a 10.04 seed (branch `sys3-revival-1004`, `sys3-revival/upgrade/sqlcvs-delta/`), then had the house data removed and the MythTV row changed. They are not in git. Without an export of the cleaned databases from LMCE-build-1404, this step cannot be reproduced from the checkout alone.
 
 ## 5. Toolkit stages (as root)
 
