@@ -1,0 +1,16 @@
+diff --git a/external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812/debian/rules b/external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812/debian/rules
+index 2003222..c79b1c2 100755
+--- a/external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812/debian/rules
++++ b/external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812/debian/rules
+@@ -10,10 +10,6 @@ override_dh_strip:
+ override_dh_auto_install:
+ 	dh_auto_install --destdir=debian/vdr-plugin-softhddevice
+ 
+-override_dh_gencontrol:
+-	sh /usr/share/vdr-dev/dependencies.sh
+-	dh_gencontrol
+-
+ %:
+-	dh $@
++	dh --with vdrplugin $@
+ 

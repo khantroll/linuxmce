@@ -1,0 +1,26 @@
+diff -ruN a/src/Text_To_Speech/mkr_postinst.sh b/src/Text_To_Speech/mkr_postinst.sh
+--- a/src/Text_To_Speech/mkr_postinst.sh	2026-12-12 01:07:28.206213000 +0000
++++ b/src/Text_To_Speech/mkr_postinst.sh	2026-12-12 01:07:28.238213000 +0000
+@@ -37,7 +37,21 @@
+ mkdir -p hts_tmp
+ cd hts_tmp/
+ #Download the voices
+-wget -c http://www.linuxmce.org/festvox_cmu_us_slt_arctic_hts.tar.gz
++# sys3-1404 I8b: www.linuxmce.org is gone (Revival Log item 95). Use a copy shipped on the install media
++# (lmce-repo/extras/), or LMCE_FESTVOX_URL if set; otherwise fall back to Ubuntu's packaged voice.
++VOICE_TGZ=festvox_cmu_us_slt_arctic_hts.tar.gz
++for cand in "$LMCE_MEDIA_REPO/extras/$VOICE_TGZ" /cdrom/lmce-repo/extras/$VOICE_TGZ /media/*/lmce-repo/extras/$VOICE_TGZ /usr/pluto/deb-cache/$VOICE_TGZ; do
++	[[ -f "$cand" ]] && { cp "$cand" . ; break; }
++done
++if [[ ! -f "$VOICE_TGZ" && -n "$LMCE_FESTVOX_URL" ]]; then
++	wget -c "$LMCE_FESTVOX_URL/$VOICE_TGZ" || true
++fi
++if [[ ! -f "$VOICE_TGZ" ]]; then
++	echo "CMU HTS voice not available; using Ubuntu festvox-kallpc16k instead."
++	apt-get install -y festvox-kallpc16k || true
++	cd /tmp/; rm -rf hts_tmp/
++	exit 0
++fi
+ 
+ #Extract the voices
+ for t in $(ls); do

@@ -1,0 +1,13 @@
+diff --git a/src/Ubuntu_Helpers_NoHardcode/build-scripts/build-maindebs.sh b/src/Ubuntu_Helpers_NoHardcode/build-scripts/build-maindebs.sh
+index 7c02a5a..865e295 100755
+--- a/src/Ubuntu_Helpers_NoHardcode/build-scripts/build-maindebs.sh
++++ b/src/Ubuntu_Helpers_NoHardcode/build-scripts/build-maindebs.sh
+@@ -124,7 +124,7 @@ function build_main_debs() {
+ 							exclude_list=$exclude_list,879,881 # qOrbiter for Android
+ 							exclude_list=$exclude_list,682,683 # mame
+ 							;;
+-						"amd64")
++						"amd64"|"i386")
+ 							exclude_list=$exclude_list,879,881 # qorbiter android
+ 							;;
+ 					esac

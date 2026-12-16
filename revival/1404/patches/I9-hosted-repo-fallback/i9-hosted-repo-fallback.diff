@@ -1,0 +1,42 @@
+--- a/src/new-installer/mce-install.sh	2026-12-12 04:00:35.886213000 +0000
++++ b/src/new-installer/mce-install.sh	2026-12-12 04:00:35.970213000 +0000
+@@ -310,6 +310,31 @@
+ 	fi
+ }
+ 
++# sys3-1404 I9: fallback when no media repo is present: download the signed hosted repository
++# (default https://repo.nedragaardkeep.quest/site/1404, override with $LMCE_REPO_URL) into the
++# local deb-cache. The Release signature is checked against the Revival key before any .deb is
++# fetched. Returns non-zero (nothing changed) if the host is unreachable or verification fails.
++FetchHostedRepo () {
++	local url="${LMCE_REPO_URL:-https://repo.nedragaardkeep.quest/site/1404}" tmp n
++	tmp=$(mktemp -d) || return 1
++	StatsMessage "Trying the hosted LinuxMCE repository at $url"
++	if ! ( cd "$tmp" && wget -q "$url/linuxmce-revival-archive.gpg" "$url/dists/trusty/Release" 		"$url/dists/trusty/Release.gpg" "$url/dists/trusty/main/binary-i386/Packages.gz" ); then
++		StatsMessage "Hosted repository not reachable"; rm -rf "$tmp"; return 1
++	fi
++	if ! gpgv --keyring "$tmp/linuxmce-revival-archive.gpg" "$tmp/Release.gpg" "$tmp/Release" >/dev/null 2>&1; then
++		StatsMessage "Hosted repository signature check FAILED; not using it"; rm -rf "$tmp"; return 1
++	fi
++	mkdir -p "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" /usr/pluto/keyrings
++	cp -n "$tmp/linuxmce-revival-archive.gpg" /usr/pluto/keyrings/
++	zcat "$tmp/Packages.gz" | awk '/^Filename:/{print $2}' | while read -r f; do
++		[[ -f "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}/$(basename "$f")" ]] || 			wget -q -P "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}" "$url/$f"
++	done
++	n=$(ls "${LOCAL_REPO_BASE}/${LOCAL_REPO_DIR}"/*.deb 2>/dev/null | wc -l)
++	StatsMessage "Downloaded hosted repository into ${LOCAL_REPO_BASE}: $n packages"
++	rm -rf "$tmp"
++	[[ "$n" -gt 0 ]]
++}
++
+ # sys3-1404 I7: seed the local package repository from the install media.
+ # Looks for a "lmce-repo" folder (pool/main/*.deb, as built by build-repo-1404.sh) in
+ # $LMCE_MEDIA_REPO, /cdrom, /media/*, /mnt/* and /var/lmce-repo, and copies every .deb into
+@@ -322,6 +347,7 @@
+ 		if [[ -n "$(find "$cand" -name '*.deb' -print -quit 2>/dev/null)" ]]; then found="$cand"; break; fi
+ 	done
+ 	if [[ -z "$found" ]]; then
++		FetchHostedRepo && return 0
+ 		StatsMessage "No media repository found; using whatever is already in ${LOCAL_REPO_BASE}"
+ 		return 0
+ 	fi

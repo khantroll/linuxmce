@@ -1,0 +1,150 @@
+diff -ruN a/src/install-helpers/install-all b/src/install-helpers/install-all
+--- a/src/install-helpers/install-all	2026-12-12 00:20:01.674213000 +0000
++++ b/src/install-helpers/install-all	2026-12-12 00:20:01.774213000 +0000
+@@ -228,7 +228,8 @@
+ 	. /usr/pluto/install/AptSources.sh
+ 	AptSrc_ParseSourcesList "/etc/apt/sources.list"
+ 	AptSrc_AddSource "file:${LOCAL_REPO_BASE} ${LOCAL_REPO_DIR}"
+-	AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
++	# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95)
++	#AptSrc_AddSource "http://deb.linuxmce.org/${TARGET_DISTRO}/ ${TARGET_RELEASE} ${REPO}"
+ 	AptSrc_WriteSourcesList
+ }
+ 
+diff -ruN a/src/mce-installer/src/mce-installer-NvidiaDrivers.sh b/src/mce-installer/src/mce-installer-NvidiaDrivers.sh
+--- a/src/mce-installer/src/mce-installer-NvidiaDrivers.sh	2026-12-12 00:20:01.750213000 +0000
++++ b/src/mce-installer/src/mce-installer-NvidiaDrivers.sh	2026-12-12 00:20:01.810213000 +0000
+@@ -36,7 +36,7 @@
+ 
+ if [[ "$nvidia_glx_installed" == "false" ]] ;then
+ 	pushd /tmp
+-	wget http://deb.linuxmce.org/install/nvidia-glx_${nvidia_glx_version}_${arch}.deb
++	echo "sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): nvidia legacy download removed"  #wget http://deb.linuxmce.org/install/nvidia-glx_${nvidia_glx_version}_${arch}.deb
+ 	dpkg -i nvidia-glx_${nvidia_glx_version}_${arch}.deb && nvidia_glx_installed="true"
+ 	popd
+ fi
+@@ -53,7 +53,7 @@
+ 
+ if [[ "$linux_restricted_modules_generic_installed" == "false" ]] ;then
+ 	pushd /tmp
+-	wget "http://deb.linuxmce.org/install/linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb"
++	echo "sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): nvidia legacy download removed"  #wget "http://deb.linuxmce.org/install/linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb"
+ 	dpkg -i "linux-restricted-modules-2.6.22-14-generic_${linux_restricted_modules_generic_version}_${arch}.deb" && linux_restricted_modules_generic_installed="true"
+ 	popd
+ fi
+diff -ruN a/src/UbuntuDiskless/Diskless_CreateTBZ.sh b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+--- a/src/UbuntuDiskless/Diskless_CreateTBZ.sh	2026-12-12 00:20:01.718213000 +0000
++++ b/src/UbuntuDiskless/Diskless_CreateTBZ.sh	2026-12-12 00:20:01.806213000 +0000
+@@ -291,7 +291,7 @@
+ 			cat <<-EOF > $TEMP_DIR/etc/apt/sources.list
+ 				#deb http://10.10.42.99/raspbian/ ./
+ 				deb file:/usr/pluto/deb-cache/$DEB_CACHE ./
+-				deb http://deb.linuxmce.org/raspbian/ $TARGET_RELEASE main
++				#deb http://deb.linuxmce.org/raspbian/ $TARGET_RELEASE main   # sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95)
+ 				deb $TARGET_REPO $TARGET_RELEASE main contrib non-free rpi
+ 				deb http://archive.raspberrypi.org/debian $TARGET_RELEASE main
+ 				EOF
+diff -ruN a/src/Ubuntu_Helpers_NoHardcode/build-scripts/finalizedvd.sh b/src/Ubuntu_Helpers_NoHardcode/build-scripts/finalizedvd.sh
+--- a/src/Ubuntu_Helpers_NoHardcode/build-scripts/finalizedvd.sh	2026-12-12 00:20:01.686213000 +0000
++++ b/src/Ubuntu_Helpers_NoHardcode/build-scripts/finalizedvd.sh	2026-12-12 00:20:01.782213000 +0000
+@@ -60,7 +60,7 @@
+ d-i	debian-installer/allow_unauthenticated	string	true
+ d-i	pkgsel/include	string mysql-server openssh-server 
+ d-i	apt-setup/local0/repository	string deb file:/usr/pluto/deb-cache ./
+-d-i	apt-setup/local1/repository	string deb http://deb.linuxmce.org/ubuntu/ intrepid beta2
++d-i	apt-setup/local1/repository	string deb file:///cdrom/lmce-repo ./
+ d-i	apt-setup/local2/repository	string deb http://debian.slimdevices.com/ stable  main
+ d-i	apt-setup/local3/repository	string deb http://packages.medibuntu.org/ intrepid  free non-free
+ d-i	ubiquity/success_command	string	cp -r /cdrom/usr/pluto /target/usr
+diff -ruN a/src/Ubuntu_Helpers_NoHardcode/build-scripts/import-win32bins.sh b/src/Ubuntu_Helpers_NoHardcode/build-scripts/import-win32bins.sh
+--- a/src/Ubuntu_Helpers_NoHardcode/build-scripts/import-win32bins.sh	2026-12-12 00:20:01.694213000 +0000
++++ b/src/Ubuntu_Helpers_NoHardcode/build-scripts/import-win32bins.sh	2026-12-12 00:20:01.786213000 +0000
+@@ -13,7 +13,7 @@
+ 	# carry it.
+ 	file=$1
+ 	touch $1
+-	wget http://deb.linuxmce.org/$1 -O $1 &> /dev/null || : 
++	[[ -n "${LMCE_WIN32_URL:-}" ]] && wget "${LMCE_WIN32_URL}/$1" -O $1 &> /dev/null || :   # I8: no default host 
+ }
+ 	
+ 
+diff -ruN a/src/Ubuntu_Helpers_NoHardcode/build-scripts/makedvd.sh b/src/Ubuntu_Helpers_NoHardcode/build-scripts/makedvd.sh
+--- a/src/Ubuntu_Helpers_NoHardcode/build-scripts/makedvd.sh	2026-12-12 00:20:01.698213000 +0000
++++ b/src/Ubuntu_Helpers_NoHardcode/build-scripts/makedvd.sh	2026-12-12 00:20:01.794213000 +0000
+@@ -109,9 +109,12 @@
+ echo "Updating packages file"
+ pushd  $DEST/usr/pluto/deb-cache
+ # Generate the Packages files
+-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha2/binary-all/libft-perl_1.0_all.deb 
+-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest/binary-all/mail-transport-agent_1.0_all.deb 
+-wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386/id-my-disc_1.8.ub0710_i386.deb
++# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
++#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha2/binary-all/libft-perl_1.0_all.deb 
++# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
++#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest/binary-all/mail-transport-agent_1.0_all.deb 
++# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
++#wget http://deb.linuxmce.org/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386/id-my-disc_1.8.ub0710_i386.deb
+ echo  "Generating Packages / Packages.gz files"
+ dpkg-scanpackages . /dev/null > Packages
+ cat Packages | gzip -9c > Packages.gz
+@@ -156,7 +159,8 @@
+ echo Done!
+ popd
+ # Now we setup the package selection that we'd like to have
+-wget http://deb.linuxmce.org/ubuntu/kubuntu810desktop-selection
++# sys3-1404 I8: deb.linuxmce.org is gone (Revival Log item 95): now shipped in the media repo
++#wget http://deb.linuxmce.org/ubuntu/kubuntu810desktop-selection
+ # Add the packages that are already installed
+ dpkg --get-selections >> /root/selection
+ # kubuntu810desktop-selection
+@@ -178,7 +182,7 @@
+ echo Setup preferences file
+ echo '
+ Package: mythtv mythtv-frontend mythtv-backend mythtv-common mythtv-database mythtv-transcode-utils mythweb libmythtv-perl libmyth python-myth mythtv-themes mythplugins mytharchive mytharchive-data mythbrowser mythgallery mythgame mythmovies mythmusic mythnetvison mythnetvision-data mythnews mythvideo mythweather mythzoneminder myth-doc
+-Pin: origin deb.linuxmce.org
++Pin: release o=LinuxMCE-Revival
+ Pin-Priority: 1001
+ ' >edit/etc/apt/preferences
+         
+diff -ruN a/src/Ubuntu_Helpers_NoHardcode/update-repo.sh b/src/Ubuntu_Helpers_NoHardcode/update-repo.sh
+--- a/src/Ubuntu_Helpers_NoHardcode/update-repo.sh	2026-12-12 00:20:01.710213000 +0000
++++ b/src/Ubuntu_Helpers_NoHardcode/update-repo.sh	2026-12-12 00:20:01.798213000 +0000
+@@ -1,10 +1,5 @@
+ #!/bin/bash
+-USER=pos
+-if [[ "x$1" != "x" ]]; then
+-	USER=$1
+-fi
+-echo "Using $USER to connect to the repo"
+-scp /var/lmce-build/out/tmp/*.deb $USER@deb.linuxmce.org:/var/www/ubuntu/dists/intrepid/beta2/binary-i386
+-# home/$USER/newdebs/
+-# rsh $USER@deb.linuxmce.org sudo mv /home/$USER/newdebs/*.deb /var/www/ubuntu/dists/intrepid/lmce-alpha-latest-updates/binary-i386 -v
+-rsh $USER@deb.linuxmce.org sudo /home/$USER/update_latest.sh
++# sys3-1404 I8: deb.linuxmce.org is gone. Publishing now means rebuilding the signed local repo
++# (see sys3-revival/upgrade/installer-1404/build-repo-1404.sh) and copying it to the install media / hosted mirror.
++echo "update-repo.sh: the old deb.linuxmce.org upload is retired; run build-repo-1404.sh instead." >&2
++exit 1
+diff -ruN a/web/lmce-admin/operations/myDevices/orbiters/orbitersWin.php b/web/lmce-admin/operations/myDevices/orbiters/orbitersWin.php
+--- a/web/lmce-admin/operations/myDevices/orbiters/orbitersWin.php	2026-12-12 00:20:01.642213000 +0000
++++ b/web/lmce-admin/operations/myDevices/orbiters/orbitersWin.php	2026-12-12 00:20:01.762213000 +0000
+@@ -50,7 +50,7 @@
+ 		<tr>
+ 			<td>Touch Orbiter for Android</td>
+ 			<td>Android</td>
+-			<td><a href="http://deb.linuxmce.org/LinuxMCE-Orbiter.apk"></a></td>
++			<td><a href="#" title="APK not republished yet (dead host removed)"></a></td>
+ 		</tr>
+ 		<tr bgcolor="#F0F3F8">
+ 			<td>Nokia n900</td>
+diff -ruN a/web/lmce-admin/orbiter.php b/web/lmce-admin/orbiter.php
+--- a/web/lmce-admin/orbiter.php	2026-12-12 00:20:01.578213000 +0000
++++ b/web/lmce-admin/orbiter.php	2026-12-12 00:20:01.758213000 +0000
+@@ -45,7 +45,7 @@
+ 		<tr>
+ 			<td>Touch Orbiter for Android</td>
+ 			<td>Android</td>
+-			<td><a href="http://deb.linuxmce.org/LinuxMCE-Orbiter.apk"></a></td>
++			<td><a href="#" title="APK not republished yet (dead host removed)"></a></td>
+ 		</tr>		
+ 	</table>
+ 	
