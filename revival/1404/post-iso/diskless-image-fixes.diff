@@ -1,0 +1,36 @@
+diff --git a/src/UbuntuDiskless/Diskless_BuildDefaultImage.sh b/src/UbuntuDiskless/Diskless_BuildDefaultImage.sh
+index 2fe0c04..8548817 100644
+--- a/src/UbuntuDiskless/Diskless_BuildDefaultImage.sh
++++ b/src/UbuntuDiskless/Diskless_BuildDefaultImage.sh
+@@ -5,7 +5,7 @@ mkdir -p /tftpboot/default
+ cd /lib/modules
+ KERNEL=`find * -type d |head -1`             
+ cp /boot/vmlinuz-$KERNEL /tftpboot/default/vmlinuz
+-chmod +r /tftpboot/default/vmlinuz
++chmod a+r /tftpboot/default/vmlinuz
+ mkinitramfs -d /etc/initramfs-tools-interactor/ -o /tftpboot/default/initrd $KERNEL
+ 
+ ## Setup the debfault boot file
+@@ -16,3 +16,7 @@ LABEL Pluto
+ KERNEL default/vmlinuz
+ APPEND root=/dev/nfs acpi=off vga=normal initrd=default/initrd ramdisk_size=10240 rw ip=all apicpmtimer
+ " > /tftpboot/pxelinux.cfg/default
++
++# The installer runs with umask 027; the TFTP server must be able to read these
++chmod 755 /tftpboot /tftpboot/default /tftpboot/pxelinux.cfg
++chmod 644 /tftpboot/default/vmlinuz /tftpboot/default/initrd /tftpboot/pxelinux.cfg/default
+diff --git a/src/UbuntuDiskless/Diskless_CreateTBZ.sh b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+index af62f2e..b5e225b 100644
+--- a/src/UbuntuDiskless/Diskless_CreateTBZ.sh
++++ b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+@@ -618,7 +618,9 @@ MD_Install_Packages () {
+ 	case "$TARGET_ARCH" in
+ 		i386|amd64)
+ 			## Packages that are marked as dependencies only in the database
+-			LC_ALL=C chroot $TEMP_DIR apt-get -y install id-my-disc
++			LC_ALL=C chroot $TEMP_DIR apt-get -y install lmce-media-identifier
++			## Start_X wrapper turns Num Lock on when numlockx is present
++			LC_ALL=C chroot $TEMP_DIR apt-get -y install numlockx
+ 			;;
+ 	esac
+ 
