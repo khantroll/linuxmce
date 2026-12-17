@@ -1,0 +1,36 @@
+diff --git a/src/BootScripts/UpdateDebCache.sh b/src/BootScripts/UpdateDebCache.sh
+index 2012982..0da3262 100644
+--- a/src/BootScripts/UpdateDebCache.sh
++++ b/src/BootScripts/UpdateDebCache.sh
+@@ -45,8 +45,15 @@ update_debcache() {
+ 
+ 	mkdir -p "$Dir"
+ 	pushd "$Dir" >/dev/null
+-	remove_duplicate_debs "./"
+-	dpkg-scanpackages ./ /dev/null 2>/dev/null | tee Packages | gzip -9c > Packages.gz
++	# one indexer at a time; swap the new index in only when it is complete
++	(
++		flock 9
++		remove_duplicate_debs "./"
++		dpkg-scanpackages ./ /dev/null 2>/dev/null >Packages.new &&
++			gzip -9c <Packages.new >Packages.gz.new &&
++			mv -f Packages.new Packages &&
++			mv -f Packages.gz.new Packages.gz
++	) 9>/var/lock/pluto-debcache.lock
+ 	popd >/dev/null
+ }
+ 
+diff --git a/src/UbuntuDiskless/Diskless_CreateTBZ.sh b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+index af62f2e..6354c85 100644
+--- a/src/UbuntuDiskless/Diskless_CreateTBZ.sh
++++ b/src/UbuntuDiskless/Diskless_CreateTBZ.sh
+@@ -260,7 +260,8 @@ MD_System_Level_Prep () {
+ 
+ 	mkdir -p /usr/pluto/deb-cache/$DEB_CACHE
+ 	touch /usr/pluto/deb-cache/$DEB_CACHE/Packages
+-	gzip -9c < /usr/pluto/deb-cache/$DEB_CACHE/Packages > /usr/pluto/deb-cache/$DEB_CACHE/Packages.gz
++	# wait for any boot-time indexing, then make sure the index is complete
++	/usr/pluto/bin/UpdateDebCache.sh /usr/pluto/deb-cache/$DEB_CACHE
+ 	mkdir -p $TEMP_DIR/usr/pluto/deb-cache/$DEB_CACHE
+ 	mount --bind /usr/pluto/deb-cache $TEMP_DIR/usr/pluto/deb-cache
+ 	mount none -t devpts $TEMP_DIR/dev/pts
