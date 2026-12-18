@@ -581,6 +581,21 @@ bool OSDScreenHandler::CountryWizard_ObjectSelected(CallBackData *pData)
 
 				PLUTO_SAFETY_LOCK(vm, m_pOrbiter->m_VariableMutex);
 				string sLocation = m_pOrbiter->m_mapVariable_Find(VARIABLE_Datagrid_Input_CONST);
+				if( sLocation.empty() )
+				{
+					// No row was tapped. If the search found exactly one city, use it
+					DesignObj_DataGrid *pObjCities = (DesignObj_DataGrid *) m_pOrbiter->FindObject(DESIGNOBJ_dgCities_CONST);
+					if( pObjCities )
+					{
+						DataGridTable *pTable = pObjCities->DataGridTable_Get();
+						if( pTable && pTable->GetRows()==1 )
+						{
+							DataGridCell *pCell = pTable->GetData(0,0);
+							if( pCell && pCell->GetValue() )
+								sLocation = pCell->GetValue();
+						}
+					}
+				}
 				bool bLocationOk = m_pWizardLogic->SetLocation(sLocation);
 				if( !bLocationOk )
 				{

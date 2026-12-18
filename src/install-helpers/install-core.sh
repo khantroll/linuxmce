@@ -210,7 +210,7 @@ Configure_Network_Options () {
 	if [[ "$c_singleNIC" == "1" ]] ;then
 		#Disable firewalls on single NIC operation, refs #396
 		echo "We are in single NIC mode -> internal firewalls disabled"
-		ConfSet "DisableFirewall" "1"
+		ConfSet "DisableIPv4Firewall" "1"
 		ConfSet "DisableIPv6Firewall" "1"
 	fi
 }

@@ -1,6 +1,6 @@
-# Fixes made after the 14.04 ISO was built (not applied in this branch's tree)
+# Fixes made after the first 14.04 ISO was built (now folded into the tree)
 
-These were developed and tested by hand on the test VMs after `lmce-install-1404.iso` was built. They are kept here as patches so the tree on this branch matches what the shipped packages and ISO were built from. Fold them into the tree for the next build.
+These were developed and tested by hand on the test VMs after the first `lmce-install-1404.iso` was built. On 2026-12-17 all the `.diff` files were applied to `src/` and `web/` on this branch (the 11 changed files match the build VM byte for byte), so do not apply them again. All of them, and the keyboard caption data change, are in the ISO built 2026-12-17. The patches are kept as a record; the Status column says how far each was tested.
 
 | File | Change | Log | Status |
 |---|---|---|---|

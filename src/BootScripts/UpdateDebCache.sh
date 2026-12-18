@@ -45,8 +45,15 @@ update_debcache() {
 
 	mkdir -p "$Dir"
 	pushd "$Dir" >/dev/null
-	remove_duplicate_debs "./"
-	dpkg-scanpackages ./ /dev/null 2>/dev/null | tee Packages | gzip -9c > Packages.gz
+	# one indexer at a time; swap the new index in only when it is complete
+	(
+		flock 9
+		remove_duplicate_debs "./"
+		dpkg-scanpackages ./ /dev/null 2>/dev/null >Packages.new &&
+			gzip -9c <Packages.new >Packages.gz.new &&
+			mv -f Packages.new Packages &&
+			mv -f Packages.gz.new Packages.gz
+	) 9>/var/lock/pluto-debcache.lock
 	popd >/dev/null
 }
 

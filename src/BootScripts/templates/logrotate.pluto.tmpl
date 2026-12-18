@@ -26,7 +26,6 @@
 			echo " FILE: $logfile " >> $cumulativeLogFile
 			cat "$logfile"		>> $cumulativeLogFile
 
-			rm -f "$logfile"
 		done
 		
 		cumulativeLogFile="/var/log/pluto/CumulativeSpawnDaemon.log"
@@ -38,7 +37,6 @@
 			echo " FILE: $logfile "	>> $cumulativeLogFile
 			cat $logfile 		>> $cumulativeLogFile
 
-			rm -f "$logfile"
 		done
 		
 		/usr/pluto/bin/UpdateMediaDaemonControl.sh -status | grep stopped && touch /tmp/UpdateMediaDaemonControlStopped

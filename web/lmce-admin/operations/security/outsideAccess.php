@@ -139,7 +139,7 @@ function outsideAccess($output,$dbADO) {
 		<tr>
 		<td><input type="checkbox" name="allowSSHOnPort" value="1" '.(($allowSSHAccessOnPort==1)?'checked':'').'></td>
 		<td>'.translate('TEXT_ALLOW_OUTSIDE_ACCESS_22OTHER_CONST').'</td>
-		<td><input type"text" name="sshport" value="'.@$sshport.'" /></td>
+		<td><input type="text" name="sshport" value="'.@$sshport.'" /></td>
 		</tr>
 		<tr>
 			<td><input type="checkbox" name="RAport" value="1" '.(((int)@$RAport==22)?'checked':'').'></td>
@@ -246,16 +246,16 @@ function outsideAccess($output,$dbADO) {
 			}
 			if($oldAllowOnPort==0){
 				if($allowOnPort==1){
-					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)',$port.':80','127.0.0.1','ACCEPT','webadmin'));
+					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)-PREROUTING',$port.':80','127.0.0.1','ACCEPT','webadmin'));
 					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,SourcePort,DestinationPort,RuleType,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?,?)',array('2','tcp-ipv4',$port,'80','forward','127.0.0.1','ACCEPT','webadmin'));
 				}
 			}else{
 				if($allowOnPort==0){
-					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)','webadmin'));
+					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)-PREROUTING','webadmin'));
 					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('forward','webadmin'));
 				}elseif($port!=$oldPort){
 					$test='test';
-					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($port.':80','port_forward (NAT)','webadmin'));
+					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($port.':80','port_forward (NAT)-PREROUTING','webadmin'));
 					$dbADO->Execute('UPDATE Firewall SET SourcePort=? WHERE RuleType=? AND Description=?',array("$port",'forward','webadmin'));
 				}
 			}
@@ -270,15 +270,15 @@ function outsideAccess($output,$dbADO) {
 			}
 			if($oldAllowSSLOnPort==0){
 				if($allowSSLOnPort==1){
-					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)',$sslport.':443','127.0.0.1','ACCEPT','ssl webadmin'));
+					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)-PREROUTING',$sslport.':443','127.0.0.1','ACCEPT','ssl webadmin'));
 					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,SourcePort,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?,?)',array('2','tcp-ipv4','forward',$sslport,'443','127.0.0.1','ACCEPT','ssl webadmin'));
 				}
 			}else{
 				if($allowSSLOnPort==0){
-					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)','ssl webadmin'));
+					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)-PREROUTING','ssl webadmin'));
 					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('forward','ssl webadmin'));
 				}elseif($sslport!=$oldSSLPort){
-					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($sslport.':443','port_forward (NAT)','ssl webadmin'));
+					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($sslport.':443','port_forward (NAT)-PREROUTING','ssl webadmin'));
 					$dbADO->Execute('UPDATE Firewall SET SourcePort=? WHERE RuleType=? AND Description=?',array("$sslport",'forward','ssl webadmin'));
 				}
 			}
@@ -293,15 +293,15 @@ function outsideAccess($output,$dbADO) {
 			}
 			if($oldAllowSSHOnPort==0){
 				if($allowSSHOnPort==1){
-					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)',$sshport.':22','127.0.0.1','ACCEPT','ssh access not default port'));
+					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?)',array('2','tcp-ipv4','port_forward (NAT)-PREROUTING',$sshport.':22','127.0.0.1','ACCEPT','ssh access not default port'));
 					$dbADO->Execute('INSERT INTO Firewall (Place,Protocol,RuleType,SourcePort,DestinationPort,DestinationIP,RPolicy,Description) VALUES (?,?,?,?,?,?,?,?)',array('2','tcp-ipv4','forward',$sshport,'22','127.0.0.1','ACCEPT','ssh access not default port'));
 				}
 			}else{
 				if($allowSSHOnPort==0){
-					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)','ssh access not default port'));
+					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('port_forward (NAT)-PREROUTING','ssh access not default port'));
 					$dbADO->Execute('DELETE FROM Firewall WHERE RuleType=? AND Description=?',array('forward','ssh access not default port'));
 				}elseif($sshport!=$oldSSHPort){
-					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($sshport.':22','port_forward (NAT)','ssh access not default port'));
+					$dbADO->Execute('UPDATE Firewall SET DestinationPort=? WHERE RuleType=? AND Description=?',array($sshport.':22','port_forward (NAT)-PREROUTING','ssh access not default port'));
 					$dbADO->Execute('UPDATE Firewall SET SourcePort=? WHERE RuleType=? AND Description=?',array("$sshport",'forward','ssh access not default port'));
 				}
 			}

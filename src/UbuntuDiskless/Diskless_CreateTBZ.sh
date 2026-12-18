@@ -260,7 +260,8 @@ MD_System_Level_Prep () {
 
 	mkdir -p /usr/pluto/deb-cache/$DEB_CACHE
 	touch /usr/pluto/deb-cache/$DEB_CACHE/Packages
-	gzip -9c < /usr/pluto/deb-cache/$DEB_CACHE/Packages > /usr/pluto/deb-cache/$DEB_CACHE/Packages.gz
+	# wait for any boot-time indexing, then make sure the index is complete
+	/usr/pluto/bin/UpdateDebCache.sh /usr/pluto/deb-cache/$DEB_CACHE
 	mkdir -p $TEMP_DIR/usr/pluto/deb-cache/$DEB_CACHE
 	mount --bind /usr/pluto/deb-cache $TEMP_DIR/usr/pluto/deb-cache
 	mount none -t devpts $TEMP_DIR/dev/pts
@@ -618,7 +619,9 @@ MD_Install_Packages () {
 	case "$TARGET_ARCH" in
 		i386|amd64)
 			## Packages that are marked as dependencies only in the database
-			LC_ALL=C chroot $TEMP_DIR apt-get -y install id-my-disc
+			LC_ALL=C chroot $TEMP_DIR apt-get -y install lmce-media-identifier
+			## Start_X wrapper turns Num Lock on when numlockx is present
+			LC_ALL=C chroot $TEMP_DIR apt-get -y install numlockx
 			;;
 	esac
 

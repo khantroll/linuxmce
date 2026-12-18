@@ -47,6 +47,21 @@ set +o noglob
 	Device_ID=$(Field 1 "$Device")
 	Device_Description=$(Field 2 "$Device")
 	Device_MountPoint="/mnt/device/$Device_ID"
+
+	## SysAdmin 2026-12-16: the core's own root disk is bind-mounted by autofs at
+	## /mnt/device/<id>, so its Pluto media lives under <mount>/home/<user>/data,
+	## not <mount>/<user>/data as on an extra disk. Detect it by comparing the
+	## mount point with / (same device and inode).
+	RootPrefix=""
+	if [[ "$(stat -c '%d:%i' "$Device_MountPoint" 2>/dev/null)" == "$(stat -c '%d:%i' /)" && -d "$Device_MountPoint/home/public" ]]; then
+		## SysAdmin 2026-12-16: this "storage device" is the core's own root
+		## filesystem. Its media is already directly in /home/<user>/data/<dir>,
+		## and a link <dir>/<desc> [id] -> /mnt/device/<id>/home/<user>/data/<dir>
+		## points back at the folder that contains it (a loop that UpdateMedia
+		## and the Orbiter file browser descend into). Do not create such links.
+		echo "Storage device $Device_ID is the core root filesystem; media is already under /home, not creating device links"
+		continue
+	fi
 	
 	Device_Directories=$(RunSQL "SELECT IK_DeviceData FROM Device_DeviceData WHERE FK_Device=$Device_ID AND FK_DeviceData=$DD_DIRECTORIES")
 	Device_Directories=$(Field "1" "$Device_Directories")

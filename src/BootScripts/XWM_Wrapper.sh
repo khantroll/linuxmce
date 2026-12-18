@@ -13,6 +13,9 @@ fi
 Xdisplay="${DISPLAY#:}"
 echo $$ >/var/run/plutoX"$Xdisplay".pid
 
+# Num Lock on at X start so keypad digits work (numlockx package; skipped if absent)
+command -v numlockx >/dev/null 2>&1 && numlockx on
+
 if [[ -f /etc/pluto/X-PostStart.sh ]]; then
 	/etc/pluto/X-PostStart.sh
 fi

@@ -330,6 +330,13 @@ Setup_AsoundConf()
 	fi
 	local PlaybackCard="${SoundOut}${SoundCard}"
 
+	# SysAdmin 2026-12-16: if no sound card is configured (Sound Card device data empty or
+	# not translatable), PlaybackCard becomes "plug:dmix:," which Xine cannot open.
+	# Use the ALSA default device instead.
+	if [[ -z "$HWOnlyCard" && -z "$SoundCard_Override" ]]; then
+		PlaybackCard="default"
+	fi
+
 	# Replace template values with choices
 	sed -r "s#%CONNECT_TYPE%#${ConnectType}#g; s#%SOUND_OUT%#${SoundOut}#g; s#%MAIN_CARD%#${SoundCard}#g; s#%PLAYBACK_PCM%#${PlaybackPCM}#g;" "$AsoundConf" > /etc/asound.conf
 	Setup_XineConf "$AudioSetting" "$PlaybackCard"
