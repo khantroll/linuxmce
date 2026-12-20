@@ -624,6 +624,8 @@ MD_Install_Packages () {
 			LC_ALL=C chroot $TEMP_DIR apt-get -y install lmce-media-identifier
 			## Start_X wrapper turns Num Lock on when numlockx is present
 			LC_ALL=C chroot $TEMP_DIR apt-get -y install numlockx
+			## Fixed Intel AC'97 sound driver: the stock one can panic the kernel when a stream closes
+			LC_ALL=C chroot $TEMP_DIR apt-get -y --force-yes install lmce-snd-intel8x0-fix || :
 			;;
 	esac
 

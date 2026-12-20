@@ -15,13 +15,14 @@ The day-by-day history (times, snapshots, evidence, rollback) is in the Revival 
 | `build-db-changes.md` | Changes made in the build databases (sqlCVS), which are not files in git |
 | `build-env/` | `builder.custom.conf`, the `svn` shim, the build host's package list, the Android placeholder control file, the repository's public signing key |
 | `scripts/` | `build-repo-1404.sh` (signed apt repo), `test-repo-1404.sh`, `build-install-iso-1404.sh` (all-in-one install ISO) |
+| `snd-intel8x0-fix/` | Intel AC'97 sound driver with a kernel panic fixed: patch, source and package script |
 | `post-iso/` | Fixes made after the ISO was built (Num Lock, keyboard captions, city auto-select). Not applied in this branch's tree |
 
-## Status (2026-12-15)
+## Status (2026-12-20)
 
-- Build from source: complete. 163 MakeRelease packages plus replacements give 297 packages.
-- Signed repository: built, and hosted at `https://repo.nedragaardkeep.quest/site/1404/` (item 105).
-- Install ISO: built and tested end to end on a clean VM to the AV Wizard (item 107).
-- Core plus diskless media director reach the Orbiter main menu (items 114-116). Media playback on the MD is not yet tested.
+- Build from source: complete. 163 MakeRelease packages plus replacements and the sound driver give 298 packages.
+- Signed repository: hosted at `https://repo.nedragaardkeep.quest/site/1404/`.
+- Install ISO: installs the core without internet, MythTV included. Tested on clean VMs.
+- Core plus diskless media director reach the Orbiter main menu. Building the media director image still needs internet once.
 
 Related branch: `sys3-revival-1004` (based on upstream master) holds the earlier notes, the sqlCVS reconstruction scripts and the same installer diffs under `sys3-revival/upgrade/`.

@@ -68,6 +68,10 @@ Then:
 
 build-maindebs.sh wipes its output and MakeRelease rebuilds every package on each run; there is no resume.
 
+### Sound driver package
+
+`snd-intel8x0-fix/build-deb.sh HEADERS_ROOT OUTPUT_DIR` builds `lmce-snd-intel8x0-fix`, the Intel AC'97 driver with a kernel panic fixed, for the core's kernel (4.4.0-148) and the media directors' kernel (3.16.0-77). See its README. Copy the result to `/var/www` before building the repository. `mce-install.sh` and `Diskless_CreateTBZ.sh` install it.
+
 ## 6. Signed repository
 
 Create your own signing key in `/var/lmce-build/signing/gnupg` and export the public key as `/var/lmce-build/signing/linuxmce-revival-archive.{asc,gpg}`. The revival's key is fingerprint `57CA C114 A9B9 C373 436D 5577 DB74 7AB0 4C2F 13CB`; its public half is `build-env/linuxmce-revival-archive.asc`. The private key is not in git. Edit `KEY=` in the script if you use your own key.
@@ -95,7 +99,7 @@ Not committed (too large). On LMCE-build-1404 in `/var/lmce-build/`; copies on X
 | File | Bytes | sha256 |
 |---|---|---|
 | lmce-install-1404.iso | 1,750,126,592 | `b5f862a182d8a4fe74326b5f9a73d9f4e20f153cb30247423470c59f96612739` |
-| lmce-install-1404-20261219h.iso (offline install) | 2,277,722,112 | `6f9f0f41ba1b9deaabfb5e26450c1e107e0e7c3e890ab82138cafe7bf94908b5` |
+| lmce-install-1404-20261220j.iso (offline install) | 2,277,767,168 | `5f5e62c0259423413396ea651bb1b862e88c3e3af821a6cefd430aee2541d517` |
 | lmce-repo-1404.iso | 1,109,995,520 | `df280d9bd0f9239ad4dddbbda4cd0430a0e99d0b29b199891282f2feacc59e44` |
 | repo-1404.tgz | 1,108,912,105 | `b0d14082811df44975e9dffbecb8b3509e7948ff4c91cbd4d6c58cecf5d937d8` |
 | ubuntu-14.04.6-server-i386.iso (input) | 638,582,784 | `c3b0e016e77e6bcfc608ab3e3d2aa33367fc83e3bf645014ecf36689fe330b80` |
@@ -103,3 +107,5 @@ Not committed (too large). On LMCE-build-1404 in `/var/lmce-build/`; copies on X
 Checksums recomputed on the build VM on 2026-12-15 and match the Revival Log (items 102 and 107). Item 102 gives the repo ISO's size as 1,109,954,560 bytes; the file is 1,109,995,520 bytes with the logged sha256, so the logged size looks like a typo.
 
 Repository: 297 packages, version 2.0.0.47.26121030000 (i386), with `lmce-install-scripts_2.0.0.47.26121030000+fix1404r4_i386.deb` and `pluto-boot-scripts_2.0.0.47.26121030000+fix1404_i386.deb` replacing the stock builds. Hosted at `deb https://repo.nedragaardkeep.quest/site/1404 trusty main`.
+
+Update of 20 December 2026: the hosted repository has 298 packages, version 2.0.0.47.26121730000, with `lmce-diskless-tools` .3, `lmce-install-scripts` .2, `pluto-boot-scripts` .5 and `pluto-mythtv-plugin` .1 rebuilt from the fixed sources, plus `lmce-snd-intel8x0-fix` 1.0-2.

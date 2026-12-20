@@ -650,6 +650,9 @@ Install_DCERouter () {
 	StatsMessage "Installing LinuxMCE Base DCE Router Software"
 	apt-get -y -q --force-yes -f install lmce-core video-wizard-videos lmce-sample-media  # sys3-1404 I1b: package was renamed upstream
 	VerifyExitCode "Initial media and dcerouter install"
+
+	## Fixed Intel AC'97 sound driver: the stock one can panic the kernel when a stream closes (revival item 156)
+	apt-get -y -q --force-yes install lmce-snd-intel8x0-fix || echo "WARNING: lmce-snd-intel8x0-fix was not installed"
 }
 
 Create_And_Config_Devices () {

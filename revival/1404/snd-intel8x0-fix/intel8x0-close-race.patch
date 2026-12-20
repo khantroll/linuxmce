@@ -1,0 +1,90 @@
+--- a/sound/pci/intel8x0.c
++++ b/sound/pci/intel8x0.c
+@@ -1190,6 +1190,15 @@
+ 	return 0;
+ }
+ 
++/* wait for an interrupt that is still using the stream: the PCM core frees
++ * substream->runtime right after .close, and snd_pcm_period_elapsed() on the
++ * other CPU would then dereference NULL (mainline: card->sync_irq, v5.6) */
++static void snd_intel8x0_sync_irq(struct intel8x0 *chip)
++{
++	if (chip->irq >= 0)
++		synchronize_irq(chip->irq);
++}
++
+ static int snd_intel8x0_playback_open(struct snd_pcm_substream *substream)
+ {
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+@@ -1229,6 +1238,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ICHD_PCMOUT].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1244,6 +1254,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ICHD_PCMIN].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1259,6 +1270,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ICHD_MIC].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1274,6 +1286,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ICHD_MIC2].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1289,6 +1302,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ICHD_PCM2IN].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1306,6 +1320,7 @@
+ 	int idx = chip->device_type == DEVICE_NFORCE ? NVD_SPBAR : ICHD_SPBAR;
+ 
+ 	chip->ichd[idx].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1330,6 +1345,7 @@
+ 	unsigned int val;
+ 
+ 	chip->ichd[ALID_AC97SPDIFOUT].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	spin_lock_irq(&chip->reg_lock);
+ 	val = igetdword(chip, ICHREG(ALI_INTERFACECR));
+ 	val &= ~ICH_ALI_IF_AC97SP;
+@@ -1352,6 +1368,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ALID_SPDIFIN].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ 
+@@ -1367,6 +1384,7 @@
+ 	struct intel8x0 *chip = snd_pcm_substream_chip(substream);
+ 
+ 	chip->ichd[ALID_SPDIFOUT].substream = NULL;
++	snd_intel8x0_sync_irq(chip);
+ 	return 0;
+ }
+ #endif
