@@ -191,6 +191,13 @@ case "$URL_TYPE" in
 			apt-get -y install "$PKG_NAME"
 			apt_err=$?
 
+			## Recommended packages may not be reachable (offline install from the disc);
+			## the package itself only needs its real dependencies
+			if [[ "$apt_err" != "0" ]] ;then
+				apt-get -y --no-install-recommends install "$PKG_NAME"
+				apt_err=$?
+			fi
+
 			## If fails the first time try once more
 			if [[ "$apt_err" != "0" ]] ;then
 				apt-get -f -y install

@@ -7,6 +7,21 @@
 . /usr/pluto/bin/Network_Parameters.sh
 . /usr/pluto/bin/Config_Ops.sh
 
+# The backend only listens on the addresses that exist when it starts. While the network is
+# still coming up (e.g. no DHCP answer on the external interface) wait for the address it is
+# configured to use, for at most 10 minutes
+AddressWait=0
+BackendAddressReady() {
+	local Address
+	Address=$(echo "SELECT data FROM settings WHERE value='BackendServerIP' AND hostname='$(hostname)' LIMIT 1;" | $MysqlCommand -N 2>/dev/null)
+	if [[ -z "$Address" ]] || ip -o addr show | grep -qF " $Address/"; then
+		AddressWait=0
+		return 0
+	fi
+	((AddressWait++))
+	[[ "$AddressWait" -gt 120 ]]
+}
+
 if Lock "Restart_MythBackend" "Restart_MythBackend"; then
 	MythUser=$(grep ^DBUserName /etc/mythtv/mysql.txt | cut -d= -f2)
 	MythPass=$(grep ^DBPassword /etc/mythtv/mysql.txt | cut -d= -f2)
@@ -21,7 +36,7 @@ if Lock "Restart_MythBackend" "Restart_MythBackend"; then
 		WaitLock "MythBackend" "MythBackend_Restart" nolog
 		Backend=$(pgrep mythbackend)
 		MythSetup=$(pgrep mythtv-setup)
-		if [[ -z "$MythSetup" && -z "$Backend" && -x $(which mythtv-backend) ]]; then
+		if [[ -z "$MythSetup" && -z "$Backend" && -x $(which mythbackend) ]] && BackendAddressReady; then
 			Logging "$TYPE" "$SEVERITY_CRITICAL" "MythBackend_Restart" "MythBackend not found running; restarting it"
 			echo "LOCK TABLE schemalock WRITE;" | $MysqlCommand  # Be sure we're not in the middle of a schema upgrade -- myth doesn't check this
 			service mythtv-backend restart

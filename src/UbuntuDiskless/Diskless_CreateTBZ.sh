@@ -41,7 +41,9 @@ SQL_DB="pluto_main"
 Trap_Exit () {
 	PIDS=$(lsof ${TEMP_DIR} 2>/dev/null | awk '{print $2}' | tail -n+2 | uniq )
 	until [[ -z "${PIDS}" ]] ; do
-		kill ${PIDS}
+		# A process may exit between lsof and kill; that must not abort the build (set -e)
+		kill ${PIDS} 2>/dev/null || :
+		sleep 1
 		PIDS=$(lsof ${TEMP_DIR} 2>/dev/null | awk '{print $2}' | tail -n+2 | uniq )
 	done
 
@@ -698,7 +700,9 @@ MD_Cleanup () {
 
 	PIDS=$(lsof ${TEMP_DIR} 2>/dev/null | awk '{print $2}' | tail -n+2 | uniq )
 	until [[ -z "${PIDS}" ]] ; do
-		kill ${PIDS}
+		# A process may exit between lsof and kill; that must not abort the build (set -e)
+		kill ${PIDS} 2>/dev/null || :
+		sleep 1
 		PIDS=$(lsof ${TEMP_DIR} 2>/dev/null | awk '{print $2}' | tail -n+2 | uniq )
 	done
 

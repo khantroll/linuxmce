@@ -289,6 +289,8 @@ start() {
 		RunSQL "UPDATE Orbiter set Regen=2,RegenInProgress=0 where RegenInProgress=1"
 	fi
 
+	FallbackFonts
+
 	# Load MD modules in case they are needed for AV Output
 	if [[ "$AutostartMedia" -eq "1" ]] ; then
 		StartService "Loading Kernel Modules" "/usr/pluto/bin/LoadMDModules.sh"
@@ -370,6 +372,53 @@ start() {
 	fi
 
 	return $err
+}
+
+# The Microsoft core fonts are downloaded by their package at install time. Without
+# internet they are missing, and the AV Wizard and the Orbiter crash without a font.
+# Link the missing names to the free fonts; the real files replace the links when the
+# package gets to download them.
+FallbackFonts() {
+	local Dir=/usr/share/fonts/truetype/msttcorefonts Lib=../liberation Dej=../dejavu
+	local Long Short Font
+
+	mkdir -p "$Dir"
+	while read -r Long Short Font; do
+		[[ -z "$Long" || -e "$Dir/$Long" || ! -e "$Dir/$Font" ]] && continue
+		ln -sf "$Font" "$Dir/$Long"
+		[[ -e "$Dir/$Short" ]] || ln -sf "$Long" "$Dir/$Short"
+	done <<-EOF
+		Andale_Mono.ttf andalemo.ttf $Lib/LiberationMono-Regular.ttf
+		Arial.ttf arial.ttf $Lib/LiberationSans-Regular.ttf
+		Arial_Black.ttf ariblk.ttf $Lib/LiberationSans-Bold.ttf
+		Arial_Bold.ttf arialbd.ttf $Lib/LiberationSans-Bold.ttf
+		Arial_Bold_Italic.ttf arialbi.ttf $Lib/LiberationSans-BoldItalic.ttf
+		Arial_Italic.ttf ariali.ttf $Lib/LiberationSans-Italic.ttf
+		Comic_Sans_MS.ttf comic.ttf $Lib/LiberationSans-Regular.ttf
+		Comic_Sans_MS_Bold.ttf comicbd.ttf $Lib/LiberationSans-Bold.ttf
+		Courier_New.ttf cour.ttf $Lib/LiberationMono-Regular.ttf
+		Courier_New_Bold.ttf courbd.ttf $Lib/LiberationMono-Bold.ttf
+		Courier_New_Italic.ttf couri.ttf $Lib/LiberationMono-Italic.ttf
+		Courier_New_Bold_Italic.ttf courbi.ttf $Lib/LiberationMono-BoldItalic.ttf
+		Georgia.ttf georgia.ttf $Lib/LiberationSerif-Regular.ttf
+		Georgia_Bold.ttf georgiab.ttf $Lib/LiberationSerif-Bold.ttf
+		Georgia_Italic.ttf georgiai.ttf $Lib/LiberationSerif-Italic.ttf
+		Georgia_Bold_Italic.ttf georgiaz.ttf $Lib/LiberationSerif-BoldItalic.ttf
+		Impact.ttf impact.ttf $Lib/LiberationSansNarrow-Bold.ttf
+		Times_New_Roman.ttf times.ttf $Lib/LiberationSerif-Regular.ttf
+		Times_New_Roman_Bold.ttf timesbd.ttf $Lib/LiberationSerif-Bold.ttf
+		Times_New_Roman_Bold_Italic.ttf timesbi.ttf $Lib/LiberationSerif-BoldItalic.ttf
+		Times_New_Roman_Italic.ttf timesi.ttf $Lib/LiberationSerif-Italic.ttf
+		Trebuchet_MS.ttf trebuc.ttf $Lib/LiberationSans-Regular.ttf
+		Trebuchet_MS_Bold.ttf trebucbd.ttf $Lib/LiberationSans-Bold.ttf
+		Trebuchet_MS_Italic.ttf trebucit.ttf $Lib/LiberationSans-Italic.ttf
+		Trebuchet_MS_Bold_Italic.ttf trebucbi.ttf $Lib/LiberationSans-BoldItalic.ttf
+		Verdana.ttf verdana.ttf $Dej/DejaVuSans.ttf
+		Verdana_Bold.ttf verdanab.ttf $Dej/DejaVuSans-Bold.ttf
+		Verdana_Italic.ttf verdanai.ttf $Lib/LiberationSans-Italic.ttf
+		Verdana_Bold_Italic.ttf verdanaz.ttf $Lib/LiberationSans-BoldItalic.ttf
+	EOF
+	return 0
 }
 
 StopService() {

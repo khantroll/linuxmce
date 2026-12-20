@@ -12,6 +12,8 @@ rm -rf /root/.mythtv || :
 ln -s /etc/mythtv /root/.mythtv && touch /root/.mythtv/ignoregroup || :
 ln -sf /etc/mythtv /home/mythtv/.mythtv || :
 chown mythtv /etc/mythtv || :
+# The backend creates its icon, theme and streaming folders in here
+[ -d /home/mythtv/.mythtv ] && chown mythtv:mythtv /home/mythtv/.mythtv || :
 
 #Alter mythconverg.storagegroup - the default VARCHAR(32) is too short for some LMCE drive names to fully be displayed
 Q="ALTER TABLE storagegroup MODIFY dirname VARCHAR(203) NOT NULL, MODIFY groupname VARCHAR(64) NOT NULL"
@@ -41,6 +43,27 @@ if [ -n "$R" ] ; then
 	Q="UPDATE settings SET data='${R}' where value='MasterServerIP'"
 	UseDB "mythconverg"
 	RunSQL "$Q"
+	#The backend only treats itself as the master (and only then upgrades the schema) when both addresses match
+	Q="UPDATE settings SET data='${R}' where value='BackendServerIP' AND hostname='$(hostname)'"
+	UseDB "mythconverg"
+	RunSQL "$Q"
+fi
+
+#MythTV 0.27 keeps its database login in config.xml only; the LMCE scripts (MythTvCommon.sh and others) read mysql.txt.
+#pluto-mythtv-player creates it, but that package is not installed on a core without a media director.
+MythXml=/etc/mythtv/config.xml
+MythTxt=/etc/mythtv/mysql.txt
+if [ -s "$MythXml" ] && [ ! -s "$MythTxt" ] ; then
+	XmlValue() { sed -n "s#.*<$1>\(.*\)</$1>.*#\1#p" "$MythXml" | head -n 1 ; }
+	( umask 007
+	  {
+		echo "DBHostName=$(XmlValue Host)"
+		echo "DBUserName=$(XmlValue UserName)"
+		echo "DBName=$(XmlValue DatabaseName)"
+		echo "DBPassword=$(XmlValue Password)"
+	  } > "$MythTxt" )
+	chown mythtv:mythtv "$MythTxt" || :
+	chmod 660 "$MythTxt" || :
 fi
 
 #Re-run SetupUsers_Homes PlutoStorageDevices to make sure that the mythtv user gets added to each user's group
@@ -57,5 +80,8 @@ a2dissite 000-default-mythbuntu || /bin/true
 
 #Run mythtv-setup.sh to make sure storage groups get added. -tschak
 /usr/pluto/bin/mythtv_setup.pl
+
+#Start the backend with the new addresses, so it upgrades the database schema now and not at the next boot
+service mythtv-backend restart || service mythtv-backend start || :
 
 service apache2 force-reload || :

@@ -80,6 +80,12 @@ Create your own signing key in `/var/lmce-build/signing/gnupg` and export the pu
 - `lmce-install-1404.iso`: `scripts/build-install-iso-1404.sh` remasters the stock 14.04.6 server ISO with the repo (without `dists/`, which broke apt-cdrom), a preseed, and an rc.local hook that runs the LinuxMCE installer after the base install. It takes the installer from `/var/lmce-build/iso-stage/installer/mce-install.sh`; copy `src/new-installer/mce-install.sh` there first. **It erases the target disk.** The install user's password is generated at build time into `/var/lmce-build/iso-work/lmce-user.pw` and is not stored in git.
 - `repo-1404.tgz`: tarball of `/var/lmce-build/repo/1404`, used to publish the hosted repo (item 105).
 
+### Installing without internet (19 December 2026)
+
+The ISO also carries the Ubuntu packages that the core, a media director and the add-on device packages (MythTV, players, disc drive) need, so the core installs with no internet connection. `scripts/install-iso-bundled-packages.txt` lists them. Put the `.deb` files in `/var/lmce-build/md-deps`, `core-deps` and `addon-debs` before running the script.
+
+Known limit: the media director image is made with debootstrap, which still needs `archive.ubuntu.com`. On a core without internet, that build fails and has to be run again once there is a connection.
+
 Note: the shipped ISO's `mce-install.sh` is I1+I7. The tree on this branch also has I9 (hosted-repo fallback), and I8/I8b, which are not in any built artifact.
 
 ## Artifacts from the December 2026 build
@@ -89,6 +95,7 @@ Not committed (too large). On LMCE-build-1404 in `/var/lmce-build/`; copies on X
 | File | Bytes | sha256 |
 |---|---|---|
 | lmce-install-1404.iso | 1,750,126,592 | `b5f862a182d8a4fe74326b5f9a73d9f4e20f153cb30247423470c59f96612739` |
+| lmce-install-1404-20261219h.iso (offline install) | 2,277,722,112 | `6f9f0f41ba1b9deaabfb5e26450c1e107e0e7c3e890ab82138cafe7bf94908b5` |
 | lmce-repo-1404.iso | 1,109,995,520 | `df280d9bd0f9239ad4dddbbda4cd0430a0e99d0b29b199891282f2feacc59e44` |
 | repo-1404.tgz | 1,108,912,105 | `b0d14082811df44975e9dffbecb8b3509e7948ff4c91cbd4d6c58cecf5d937d8` |
 | ubuntu-14.04.6-server-i386.iso (input) | 638,582,784 | `c3b0e016e77e6bcfc608ab3e3d2aa33367fc83e3bf645014ecf36689fe330b80` |

@@ -130,6 +130,16 @@ Nic_Config () {
 			ExtGateway=$(grep -A 10 "^iface $extif" /etc/network/interfaces | grep '^\s*gateway' -m 1 | grep -o  '[0-9.]*')
 			ExtMask=$(grep -A 10 "^iface $extif" /etc/network/interfaces | grep '^\s*netmask' -m 1 | grep -o '[0-9.]*')
 			ExtDNS=$(grep 'nameserver' /etc/resolv.conf | grep -o '[0-9.]*' -m 1)
+
+			# No complete static address either (installed with no network answering, so the
+			# Ubuntu installer left no entry for the NIC): writing it as static with empty
+			# fields breaks ifup for every interface. Fall back to a DHCP client, and leave
+			# our own DHCP server off as for any other DHCP single NIC install.
+			if [[ -z "$extIP" || -z "$ExtMask" ]]; then
+				echo "$extif has no address configured, falling back to ExtUseDhcp=1 and RunDHCPServer=0"
+				ExtUsesDhcp=1
+				RunDHCP=0
+			fi
 		fi
 
 		sed --in-place -e "s,\({extMask}\),$ExtMask,g" ${mce_wizard_data_shell}

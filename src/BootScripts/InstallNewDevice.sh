@@ -25,6 +25,11 @@ TryInstall()
 		apt-get -y install "$Package"
 		error=$?
 		if [[ $error != 0 ]]; then
+			# Recommended packages may not be reachable (offline install from the disc)
+			apt-get -y --no-install-recommends install "$Package"
+			error=$?
+		fi
+		if [[ $error != 0 ]]; then
 			echo "Try $retries failed with exit code $error"
 			sleep 5
 		fi

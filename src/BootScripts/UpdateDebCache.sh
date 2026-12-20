@@ -8,6 +8,7 @@ HOST_DISTRO=$(lsb_release -i -s | tr '[:upper:]' '[:lower:]')
 HOST_RELEASE=$(lsb_release -c -s)
 HOST_ARCH=$(apt-config dump | grep 'APT::Architecture' | sed 's/.*"\(.*\)".*/\1/g' | head -1)
 DEB_CACHE="${HOST_DISTRO}-${HOST_RELEASE}-${HOST_ARCH}"
+HOST_CACHE="$DEB_CACHE"
 
 remove_duplicate_debs() {
 	local Dir="$1"
@@ -57,8 +58,26 @@ update_debcache() {
 	popd >/dev/null
 }
 
+# apt keeps its own copy of our index; a new index is of no use until apt has read it.
+# Only the local source is read, so this also works (and is quick) without internet.
+refresh_apt() {
+	local Index="/usr/pluto/deb-cache/${HOST_CACHE}/Packages"
+	local List="/var/lib/apt/lists/_usr_pluto_deb-cache_${HOST_CACHE}_._Packages"
+	local Src
+
+	[[ -s "$Index" ]] || return 0
+	cmp -s "$Index" "$List" && return 0
+	Src=$(mktemp) || return 0
+	if grep -E "^deb .*file:/+usr/pluto/deb-cache/${HOST_CACHE}/? " /etc/apt/sources.list >"$Src"; then
+		echo "Telling apt about the new packages list"
+		apt-get -qq update -o Dir::Etc::sourcelist="$Src" -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 || :
+	fi
+	rm -f "$Src"
+}
+
 if [[ -n "$1" ]]; then
 	[[ -d "$1" ]] && update_debcache "$1"
+	refresh_apt
 	exit 0
 fi
 
@@ -99,7 +118,14 @@ for cache in $(find /usr/pluto/deb-cache/ -depth -type d -empty 2>/dev/null) ; d
 	[[ -n "$UPDATE_CACHE" ]] && UPDATE_CACHE="${UPDATE_CACHE} $(basename ${cache})" || UPDATE_CACHE="$(basename ${cache})"
 done
 
-for Moon_RootLocation in $(find /usr/pluto/diskless/* -maxdepth 0 -type d 2>/dev/null); do
+# no glob here: Config_Ops.sh sets nullglob, so without any MD it would vanish,
+# find would return "." and, started from /, we would treat the core as an MD
+for Moon_RootLocation in $(find /usr/pluto/diskless/ -mindepth 1 -maxdepth 1 -type d 2>/dev/null); do
+# while an image is being built, its deb-cache is this machine's own one, bind
+# mounted; treating it as an MD's would blank the index we need ourselves
+if [[ "$Moon_RootLocation/usr/pluto/deb-cache" -ef /usr/pluto/deb-cache ]]; then
+	continue
+fi
 if [[ -n "$Moon_RootLocation" && -e "$Moon_RootLocation/etc/pluto.conf" ]]; then
 	/usr/pluto/bin/BootMessage.sh "Updating deb-cache: Moving diskless archives to deb-cache"
 
@@ -113,21 +139,21 @@ if [[ -n "$Moon_RootLocation" && -e "$Moon_RootLocation/etc/pluto.conf" ]]; then
 	if [[ -n "$(find ${Moon_RootLocation}/usr/pluto/deb-cache/ -maxdepth 1 -iname '*.deb')" ]]; then
 		echo "Moving the MD's deb-cache to /usr/pluto/deb-cache/${DEB_CACHE}"
 		find ${Moon_RootLocation}/usr/pluto/deb-cache/ -maxdepth 1 -iname '*.deb' -exec mv {} /usr/pluto/deb-cache/${DEB_CACHE} \;
-		if [[ "$UPDATE_CACHE" != "*${DEB_CACHE}*" ]]; then
+		if [[ " $UPDATE_CACHE " != *" ${DEB_CACHE} "* ]]; then
 			UPDATE_CACHE="$UPDATE_CACHE ${DEB_CACHE}"
 		fi
 	fi
 	if [[ -n "$(find ${Moon_RootLocation}/var/cache/apt/archives/ -maxdepth 1 -iname '*.deb')" ]]; then
 		echo "Moving this MDs apt cache to /usr/pluto/deb-cache/${DEB_CACHE}"
 		find ${Moon_RootLocation}/var/cache/apt/archives/ -maxdepth 1 -iname '*.deb' -exec mv {} /usr/pluto/deb-cache/${DEB_CACHE} \;
-		if [[ "$UPDATE_CACHE" != "*${DEB_CACHE}*" ]]; then
+		if [[ " $UPDATE_CACHE " != *" ${DEB_CACHE} "* ]]; then
 			UPDATE_CACHE="$UPDATE_CACHE ${DEB_CACHE}"
 		fi
 	fi
 	if [[ -n "$(find ${Moon_RootLocation}/usr/pluto/deb-cache/${DEB_CACHE} -maxdepth 1 -iname '*.deb')" ]]; then
 		echo "Moving the MD's deb-cache to /usr/pluto/deb-cache/${DEB_CACHE}"
 		find ${Moon_RootLocation}/usr/pluto/deb-cache/${DEB_CACHE} -maxdepth 1 -iname '*.deb' -exec mv {} /usr/pluto/deb-cache/${DEB_CACHE} \;
-		if [[ "$UPDATE_CACHE" != "*${DEB_CACHE}*" ]]; then
+		if [[ " $UPDATE_CACHE " != *" ${DEB_CACHE} "* ]]; then
 			UPDATE_CACHE="$UPDATE_CACHE ${DEB_CACHE}"
 		fi
 	fi
@@ -151,13 +177,20 @@ fi
 done
 
 # update package files
-for cache_name in "$UPDATE_CACHE"; do
+# always rebuild our own index if it is missing or empty while there are packages
+if [[ ! -s "/usr/pluto/deb-cache/${HOST_CACHE}/Packages" && -n "$(find "/usr/pluto/deb-cache/${HOST_CACHE}" -maxdepth 1 -iname '*.deb' -print -quit)" ]]; then
+	UPDATE_CACHE="$UPDATE_CACHE ${HOST_CACHE}"
+fi
+
+# one or more names, separated by spaces
+for cache_name in $(tr ' ' '\n' <<<"$UPDATE_CACHE" | sort -u); do
 if [[ -n "$cache_name" ]]; then
         echo "Updating packages list in /usr/pluto/deb-cache/$cache_name"
 	/usr/pluto/bin/BootMessage.sh "Updating deb-cache: Updating packages list in /usr/pluto/deb-cache/$cache_name"
 
-        update_debcache /usr/pluto/deb-cache/$cache_name || :
+        update_debcache "/usr/pluto/deb-cache/$cache_name" || :
 fi
 done
+refresh_apt
 
 echo "Processing :: deb-cache updates complete."
