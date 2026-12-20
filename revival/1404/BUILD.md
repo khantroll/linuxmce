@@ -106,6 +106,6 @@ Not committed (too large). On LMCE-build-1404 in `/var/lmce-build/`; copies on X
 
 Checksums recomputed on the build VM on 2026-12-15 and match the Revival Log (items 102 and 107). Item 102 gives the repo ISO's size as 1,109,954,560 bytes; the file is 1,109,995,520 bytes with the logged sha256, so the logged size looks like a typo.
 
-Repository: 297 packages, version 2.0.0.47.26121030000 (i386), with `lmce-install-scripts_2.0.0.47.26121030000+fix1404r4_i386.deb` and `pluto-boot-scripts_2.0.0.47.26121030000+fix1404_i386.deb` replacing the stock builds. Hosted at `deb https://repo.nedragaardkeep.quest/site/1404 trusty main`.
+Repository: 297 packages, version 2.0.0.47.26121030000 (i386), with `lmce-install-scripts_2.0.0.47.26121030000+fix1404r4_i386.deb` and `pluto-boot-scripts_2.0.0.47.26121030000+fix1404_i386.deb` replacing the stock builds. Hosted at `https://repo.nedragaardkeep.quest/site/1404`. `mce-install.sh` downloads it with wget, checks the signature and installs from the local copy. A direct `deb https://...` line does not work on a stock 14.04: its apt (GnuTLS 2.12) has no AES-GCM ciphers and the server accepts nothing older, so the TLS handshake fails.
 
 Update of 20 December 2026: the hosted repository has 298 packages, version 2.0.0.47.26121730000, with `lmce-diskless-tools` .3, `lmce-install-scripts` .2, `pluto-boot-scripts` .5 and `pluto-mythtv-plugin` .1 rebuilt from the fixed sources, plus `lmce-snd-intel8x0-fix` 1.0-2.
