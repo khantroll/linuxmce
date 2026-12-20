@@ -61,7 +61,7 @@ SetupX () {
 	rmmod nvidia &>/dev/null || :
 	# default test assumes HDMI connection
 	bash -x ${BaseDir}/Xconfigure.sh --conffile "$XF86Config" --resolution '1280x720@60' --output HDMI-0 --tv-standard '720p (16:9)' --no-test
-	if ! TestXConfig "$Display" "$XF86Config"; then
+	if ! TestXConfig "$Display" "$XF86Config" || ! TestXModeIs 1280x720; then
 		# Try a VGA connection with 640x480
 		bash -x ${BaseDir}/Xconfigure.sh --conffile "$XF86Config" --resolution '640x480@60' --output VGA --no-test
 		if ! TestXConfig "$Display" "$XF86Config"; then
@@ -92,6 +92,17 @@ SetupX () {
 	WMTweaksFile="/root/.config/xfce4/xfconf/xfce-perchannel-xml/xfwm4.xml"
 	cp "$WMTweaksFile"{,.orig}
 	sed -i '/Xfwm\/UseCompositing/ s/value="."/value="1"/g' "$WMTweaksFile"
+}
+
+# sys3-1404 W1: a test X server can start with a 1280x720 config yet show a smaller mode
+# (VirtualBox, monitors without 720p). The wizard then draws off-screen, so check the
+# mode the test server really used. No "initial mode" line in its log: keep the old behaviour.
+TestXModeIs () {
+	local Want="$1" Log="/var/log/Xorg.$((Display+2)).log" Got
+	Got=$(grep -o 'using initial mode [0-9]*x[0-9]*' "$Log" 2>/dev/null | tail -1 | awk '{print $4}')
+	[[ -z "$Got" || "$Got" == "$Want" ]] && return 0
+	echo "TestXModeIs: wanted $Want, test X server showed $Got; falling back"
+	return 1
 }
 
 DualBus () {

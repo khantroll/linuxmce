@@ -653,6 +653,8 @@ Install_DCERouter () {
 
 	## Fixed Intel AC'97 sound driver: the stock one can panic the kernel when a stream closes (revival item 156)
 	apt-get -y -q --force-yes install lmce-snd-intel8x0-fix || echo "WARNING: lmce-snd-intel8x0-fix was not installed"
+	# sys3-1404 K1: the Orbiter's "KDE desktop" button runs startkde; without KDE it showed a black screen
+	apt-get -y -q --force-yes --no-install-recommends install kde-plasma-desktop || echo "WARNING: kde-plasma-desktop was not installed"
 }
 
 Create_And_Config_Devices () {

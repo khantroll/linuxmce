@@ -86,7 +86,9 @@ Create your own signing key in `/var/lmce-build/signing/gnupg` and export the pu
 
 ### Installing without internet (19 December 2026)
 
-The ISO also carries the Ubuntu packages that the core, a media director and the add-on device packages (MythTV, players, disc drive) need, so the core installs with no internet connection. `scripts/install-iso-bundled-packages.txt` lists them. Put the `.deb` files in `/var/lmce-build/md-deps`, `core-deps` and `addon-debs` before running the script.
+The ISO also carries the Ubuntu packages that the core, a media director and the add-on device packages (MythTV, players, disc drive) need, so the core installs with no internet connection. `scripts/install-iso-bundled-packages.txt` lists them. Put the `.deb` files in `/var/lmce-build/md-deps`, `core-deps`, `addon-debs` and `kde-debs` before running the script.
+
+`kde-debs` (20 December 2026, item 157) holds the 224 packages of the minimal KDE desktop (`kde-plasma-desktop` and its dependencies, listed with versions in `scripts/kde-desktop-packages.txt`; fetch them with `apt-get download`). `mce-install.sh` installs it so the Orbiter's "KDE desktop" button no longer shows a black screen.
 
 Known limit: the media director image is made with debootstrap, which still needs `archive.ubuntu.com`. On a core without internet, that build fails and has to be run again once there is a connection.
 
@@ -100,6 +102,7 @@ Not committed (too large). On LMCE-build-1404 in `/var/lmce-build/`; copies on X
 |---|---|---|
 | lmce-install-1404.iso | 1,750,126,592 | `b5f862a182d8a4fe74326b5f9a73d9f4e20f153cb30247423470c59f96612739` |
 | lmce-install-1404-20261220j.iso (offline install) | 2,277,767,168 | `5f5e62c0259423413396ea651bb1b862e88c3e3af821a6cefd430aee2541d517` |
+| lmce-install-1404-20261220k.iso (offline install, KDE desktop, wizard fallback) | 2,381,074,432 | `9774bc3c5578a9ed05bfec4752635942c12e9e8b453227006aef4057f65c184a` |
 | lmce-repo-1404.iso | 1,109,995,520 | `df280d9bd0f9239ad4dddbbda4cd0430a0e99d0b29b199891282f2feacc59e44` |
 | repo-1404.tgz | 1,108,912,105 | `b0d14082811df44975e9dffbecb8b3509e7948ff4c91cbd4d6c58cecf5d937d8` |
 | ubuntu-14.04.6-server-i386.iso (input) | 638,582,784 | `c3b0e016e77e6bcfc608ab3e3d2aa33367fc83e3bf645014ecf36689fe330b80` |

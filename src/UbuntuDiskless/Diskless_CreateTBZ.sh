@@ -644,7 +644,9 @@ MD_Install_Packages () {
 			fi
 
 			if [[ "$INSTALL_KUBUNTU_DESKTOP" != "no" ]]; then
-				LC_ALL=C chroot $TEMP_DIR apt-get -y install kubuntu-desktop
+				# sys3-1404 K1: the minimal KDE desktop (on the install media, so in the core deb-cache);
+				# full kubuntu-desktop is not on the media and failed silently offline, so "KDE desktop" was black
+				LC_ALL=C chroot $TEMP_DIR apt-get -y --no-install-recommends install kde-plasma-desktop || :
 				#LC_ALL=C chroot $TEMP_DIR apt-get -y install kde-minimal
 			fi
 			echo '/bin/false' >"$TEMP_DIR/etc/X11/default-display-manager"

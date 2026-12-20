@@ -14,6 +14,7 @@ cp $B/md-deps/*.deb lmce-repo/pool/main/
 cp -ln $B/core-deps/*.deb lmce-repo/pool/main/
 # and what the add-on device packages (MythTV, disc drive, VLC, ...) need from Ubuntu
 cp -ln $B/addon-debs/*.deb lmce-repo/pool/main/
+cp -ln $B/kde-debs/*.deb lmce-repo/pool/main/
 # ready-made index: first boot needs dpkg-dev from here before it can build its own
 (cd lmce-repo && dpkg-scanpackages -m pool/main /dev/null > Packages 2>/dev/null && gzip -9c Packages > Packages.gz)
 mkdir -p installer; cp $B/iso-stage/installer/mce-install.sh installer/

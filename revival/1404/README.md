@@ -23,6 +23,8 @@ The day-by-day history (times, snapshots, evidence, rollback) is in the Revival 
 - Build from source: complete. 163 MakeRelease packages plus replacements and the sound driver give 298 packages.
 - Signed repository: hosted at `https://repo.nedragaardkeep.quest/site/1404/`.
 - Install ISO: installs the core without internet, MythTV included. Tested on clean VMs.
+- AV wizard: falls back to a smaller mode when the screen cannot really show 720p, so it is no longer clipped (item 157).
+- KDE desktop button: works on the core; the minimal KDE desktop is installed from the ISO (item 157). The media director image change is built but not yet tested.
 - Core plus diskless media director reach the Orbiter main menu. Building the media director image still needs internet once.
 
 Related branch: `sys3-revival-1004` (based on upstream master) holds the earlier notes, the sqlCVS reconstruction scripts and the same installer diffs under `sys3-revival/upgrade/`.
