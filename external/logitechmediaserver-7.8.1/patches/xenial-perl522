@@ -1,0 +1,13 @@
+Index: logitechmediaserver-7.8.1/source/vendor/CPAN/buildme.sh
+===================================================================
+--- logitechmediaserver-7.8.1.orig/source/vendor/CPAN/buildme.sh
++++ logitechmediaserver-7.8.1/source/vendor/CPAN/buildme.sh
+@@ -235,7 +235,7 @@ if [ "$PERL_BIN" = "" ]; then
+     "5.18")
+         PERL_518=$PERL_BIN
+         ;;
+-    "5.20")
++    "5.20"|"5.22")
+         PERL_520=$PERL_BIN
+         ;;
+     *)
