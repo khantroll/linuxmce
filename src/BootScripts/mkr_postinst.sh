@@ -151,3 +151,18 @@ esac
 
 # Add a single new startup script.
 update-rc.d -f linuxmce defaults 99 1 >/dev/null
+
+# systemd (16.04 and later): start LinuxMCE only once MySQL is up, and allow for
+# the first start after an OS upgrade, which re-indexes the deb-cache and can
+# take longer than systemd's default 5 minutes for LSB scripts
+if [ -d /lib/systemd/system ]; then
+	mkdir -p /etc/systemd/system/linuxmce.service.d
+	cat <<-EOT > /etc/systemd/system/linuxmce.service.d/lmce.conf
+		[Unit]
+		Wants=mysql.service
+		After=mysql.service
+		[Service]
+		TimeoutStartSec=20min
+		EOT
+	[ -d /run/systemd/system ] && systemctl daemon-reload || :
+fi

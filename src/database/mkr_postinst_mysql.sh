@@ -34,6 +34,8 @@ if ! BlacklistConfFiles "$MyCnf" ;then
 		bind-address=0.0.0.0
 		query_cache_limit=16M
 		query_cache_size=128M
+		# MySQL 5.7 (16.04) turned the cache off by default; LinuxMCE startup makes thousands of small queries
+		query_cache_type=1
 		EOF
 
 	Q="GRANT ALL PRIVILEGES ON pluto_main.* to 'root'@'127.0.0.1';"
