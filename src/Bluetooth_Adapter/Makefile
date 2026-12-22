@@ -22,7 +22,7 @@ sources = Main.cpp Bluetooth_Adapter.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lbluetooth
+XTRALDLIBS = -lmysqlclient -lbluetooth
 
 Gen_Dev_Files +=
 sources +=

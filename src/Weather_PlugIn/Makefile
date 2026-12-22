@@ -22,7 +22,7 @@ sources = Main.cpp Weather_PlugIn.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lcurl
+XTRALDLIBS = -lmysqlclient -lcurl
 
 Gen_Dev_Files +=
 sources += ../PlutoUtils/HttpUtils.cpp RadarFrame.cpp 

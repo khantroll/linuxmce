@@ -5,7 +5,7 @@ CC=$(CXX)
 CPPFLAGS=-W -Wall -pipe -ggdb3
 CXXFLAGS=-I. -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql
 LDFLAGS=-L$(ROOT)/lib -L/usr/local/lib
-LDLIBS= -lPlutoUtils -lpthread -lmysqlclient_r
+LDLIBS= -lPlutoUtils -lpthread -lmysqlclient
 
 sources = main.cpp file_utils.cpp
 			

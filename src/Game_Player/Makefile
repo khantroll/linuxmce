@@ -87,7 +87,7 @@ sources = Main.cpp Game_Player.cpp $(Gen_Dev_Files) \
 
 CXXFLAGS += 
 CPPFLAGS += `pkg-config libxml-2.0 --cflags` `pkg-config glib-2.0 --cflags` `pkg-config MagickWand --cflags`
-LDFLAGS +=  -lX11 -lXmu -lXtst -lWindowUtils -lmysqlclient_r -lpthread `pkg-config glib-2.0 --libs` `pkg-config libxml-2.0 --libs` `pkg-config MagickWand --libs`
+LDFLAGS +=  -lX11 -lXmu -lXtst -lWindowUtils -lmysqlclient -lpthread `pkg-config glib-2.0 --libs` `pkg-config libxml-2.0 --libs` `pkg-config MagickWand --libs`
 XTRALDLIBS = -lm
 
 Gen_Dev_Files +=

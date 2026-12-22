@@ -23,7 +23,7 @@ libenocean_sources = libEnOcean/TCM120.c libEnOcean/EnOceanPort.c libEnOcean/css
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += 

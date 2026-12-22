@@ -22,7 +22,7 @@ sources = Main.cpp VistaICM2.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lcurl -lmysqlclient_r
+XTRALDLIBS = -lcurl -lmysqlclient
 
 Gen_Dev_Files +=
 sources +=

@@ -22,7 +22,7 @@ sources = Main.cpp DPMS_Monitor.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lX11 -lXext
+XTRALDLIBS = -lmysqlclient -lX11 -lXext
 
 Gen_Dev_Files +=
 sources +=

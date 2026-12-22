@@ -22,7 +22,7 @@ sources = Main.cpp qMediaPlayer_Plugin.cpp $(Gen_Dev_Files)
 CXXFLAGS += -fmessage-length=0
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += \

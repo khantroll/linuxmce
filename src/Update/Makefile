@@ -8,7 +8,7 @@ CXX = g++
 CXXFLAGS = -Wall -fPIC -ggdb3
 CPPFLAGS = -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql $(SNR_CPPFLAGS) `xml2-config --cflags`
 LDFLAGS = $(SNR_LDFLAGS) -L$(ROOT)/lib `xml2-config --libs`
-BASELDLIBS = -lSerializeClass -lDCECommon -lPlutoUtils -lmysqlclient_r -lpthread
+BASELDLIBS = -lSerializeClass -lDCECommon -lPlutoUtils -lmysqlclient -lpthread
 
 MYNAME = LMCEUpdate
 VERSION = 1.0.0
@@ -22,7 +22,7 @@ XTRALDLIBS =
 
 #<-mkr_B_use_mysql_wrapper_b->
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 #<-mkr_B_use_mysql_wrapper_e->
 
 #

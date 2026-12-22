@@ -3,11 +3,11 @@ CXXFLAGS = -fPIC -Wall -ggdb3 -g -D_GNU_SOURCE
 CPPFLAGS = -I../../ -I../ -I/usr/include/mysql -I$(ROOT) -I$(ROOT)/DCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -DMULTI_THREADED -DUSE_MYSQL -DVIPSERVER -DBTSOCKET
 CXX = g++
 LDFLAGS = -L$(ROOT)/lib
-LDLIBS = -lmysqlclient_r
+LDLIBS = -lmysqlclient
 
 #<-mkr_B_use_mysql_wrapper_b->
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 #<-mkr_B_use_mysql_wrapper_e->
 
 #

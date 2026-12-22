@@ -27,7 +27,7 @@ INCLUDES+=`pkg-config --cflags dbus-c++-1` `pkg-config --cflags glib-2.0`
 CXXFLAGS +=
 CPPFLAGS += $(INCLUDES) $(CFLAGS)
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r `pkg-config --libs dbus-c++-1` `pkg-config --libs glib-2.0` -lX11 -lXmu
+XTRALDLIBS = -lmysqlclient `pkg-config --libs dbus-c++-1` `pkg-config --libs glib-2.0` -lX11 -lXmu
 
 Gen_Dev_Files +=
 sources += OMXPlayerStream.cpp \

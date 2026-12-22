@@ -22,7 +22,7 @@ sources = Main.cpp SmartQ_Media_Plugin.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += SmartQMediaStream.cpp

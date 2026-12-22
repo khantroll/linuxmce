@@ -9,7 +9,7 @@ CXX = g++
 CXXFLAGS = -Wall -fPIC -ggdb3
 CPPFLAGS = -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql $(SNR_CPPFLAGS)
 LDFLAGS = $(SNR_LDFLAGS) -L$(ROOT)/lib
-BASELDLIBS = -lSerializeClass -lDCECommon -lPlutoUtils -lmysqlclient_r -lpthread -lpng12 -lz
+BASELDLIBS = -lSerializeClass -lDCECommon -lPlutoUtils -lmysqlclient -lpthread -lpng12 -lz
 
 MYNAME = Bluetooth_Dongle
 VERSION = 2.0.0
@@ -26,7 +26,7 @@ XTRALDLIBS = -lVIPCommon -lBDCommon -lSDL_Helpers -lbluetooth -lSDL -lSDL_ttf -l
 
 #<-mkr_B_use_mysql_wrapper_b->
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 #<-mkr_B_use_mysql_wrapper_e->
 
 #

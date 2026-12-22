@@ -22,7 +22,7 @@ sources = Main.cpp Insteon_PLM_DCE.cpp InsteonAPI.cpp Serial.cpp $(Gen_Dev_Files
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += ../Generic_Serial_Device/IOUtils.cpp

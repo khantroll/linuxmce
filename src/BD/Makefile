@@ -3,7 +3,7 @@ CXXFLAGS = -fpermissive -fPIC -Wall -g -D_GNU_SOURCE
 CPPFLAGS = -I./ -I../../ -I../ -I/usr/include/mysql -I$(ROOT) -I$(ROOT)/DCE -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -DMULTI_THREADED -DUSE_MYSQL -DVIPSERVER -DXBTSOCKET -DBLUETOOTH_DONGLE -DMULTI_THREADED
 CXX = g++
 LDFLAGS = -L$(ROOT)/lib
-LDLIBS = -lmysqlclient_r
+LDLIBS = -lmysqlclient
 
 sources = BDCommand.cpp BDCommandProcessor.cpp BDCommandProcessor_Linux_Bluetooth.cpp sdpbrowse.cpp
 #sources = BDCommand.cpp BDCommandProcessor.cpp

@@ -21,7 +21,7 @@ sources = Main.cpp EIB.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=
-XTRALDLIBS = -lSerial -lrt -lmysqlclient_r
+XTRALDLIBS = -lSerial -lrt -lmysqlclient
 
 Gen_Dev_Files +=
 sources += messagepool.cpp busconnector.cpp message.cpp thread.cpp mutex.cpp event.cpp bauinitmessage.cpp ackmessage.cpp statemachine.cpp telegrammessage.cpp monitorrequestmessage.cpp timetracker.cpp extendedserialport.cpp duplicatefilterpoolinterceptor.cpp

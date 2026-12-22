@@ -5,7 +5,7 @@ LDFLAGS = -L$(ROOT)/lib
 LDLIBS = -ldl -lmysqlclient -lpthread -lpluto_main -lDCECommon -lSerializeClass -lPlutoUtils
 
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 
 #
 

@@ -22,7 +22,7 @@ sources = Main.cpp USB_Game_Pad.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lMessageTranslation -lIRBase 
+XTRALDLIBS = -lmysqlclient -lMessageTranslation -lIRBase 
 
 Gen_Dev_Files +=
 sources += ../LIRC_DCE/IRReceiverBase.cpp

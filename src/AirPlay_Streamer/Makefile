@@ -22,7 +22,7 @@ sources = Main.cpp AirPlay_Streamer.cpp $(Gen_Dev_Files)
 CXXFLAGS += `pkg-config --cflags avahi-client` `pkg-config --cflags glib-2.0` 
 CPPFLAGS +=
 LDFLAGS += `pkg-config --libs avahi-client` `pkg-config --libs glib-2.0`
-XTRALDLIBS = -lmysqlclient_r -lshairport -lao -lplist -lvlc -lX11 -lXmu
+XTRALDLIBS = -lmysqlclient -lshairport -lao -lplist -lvlc -lX11 -lXmu
 
 Gen_Dev_Files +=
 sources += AirPlay_Protocol_Factory.cpp \

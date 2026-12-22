@@ -5,7 +5,7 @@ CXX = g++
 CXXFLAGS = -Wall -ggdb3
 CPPFLAGS = -I$(ROOT) -I$(ROOT)/DCE -I$(ROOT)/Serial -I/libupnp/upnp/inc $(SNR_CPPFLAGS)
 LDFLAGS = -L$(ROOT)/lib
-EXTERNAL_LIBS_NAMES = pthread mysqlclient_r
+EXTERNAL_LIBS_NAMES = pthread mysqlclient
 INTERNAL_LIBS_NAMES = SerializeClass DCECommon Serial 
 
 MYNAME = upnp

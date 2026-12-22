@@ -22,7 +22,7 @@ sources = Main.cpp Generic_PC_Workstation.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lX11 -lXext -lmysqlclient_r
+XTRALDLIBS = -lX11 -lXext -lmysqlclient
 
 Gen_Dev_Files +=
 sources +=

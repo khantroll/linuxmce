@@ -21,7 +21,7 @@ sources = Main.cpp Text_To_Speech.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources +=

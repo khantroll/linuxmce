@@ -20,7 +20,7 @@ ifneq ($(strip $(have_httpfetcher)),)
 endif
 
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 
 #
 

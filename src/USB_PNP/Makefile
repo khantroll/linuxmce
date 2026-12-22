@@ -3,7 +3,7 @@ SNR_CPPFLAGS ?= -DKDE_LMCE -DDEBUG -DTHREAD_LOG -DLOG_ALL_QUERIES
 ROOT = ..
 CXXFLAGS = -Wall -g -pipe
 LDFLAGS = -L$(ROOT)/lib
-LDLIBS = -lpthread -lmysqlclient_r -lhttp_fetcher -ldbus-glib-1 -lgthread-2.0 -ldbus-1 -lglib-2.0 -lhal
+LDLIBS = -lpthread -lmysqlclient -lhttp_fetcher -ldbus-glib-1 -lgthread-2.0 -ldbus-1 -lglib-2.0 -lhal
 
 APPNAME = usbpnpd
 VERSION = 1.0.0

@@ -21,7 +21,7 @@ sources = Main.cpp CTX35.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=
-XTRALDLIBS = -lSerial -lmysqlclient_r
+XTRALDLIBS = -lSerial -lmysqlclient
 
 Gen_Dev_Files +=
 sources += thread.cpp mutex.cpp message.cpp devicepoll.cpp 

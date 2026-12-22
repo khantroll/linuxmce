@@ -22,7 +22,7 @@ sources = Main.cpp Weather.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lcurl -ljsoncpp
+XTRALDLIBS = -lmysqlclient -lcurl -ljsoncpp
 
 Gen_Dev_Files +=
 sources += NOAA.cpp OpenWM.cpp WWO.cpp

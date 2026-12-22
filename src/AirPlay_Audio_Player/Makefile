@@ -23,7 +23,7 @@ sources = Main.cpp AirPlay_Audio_Player.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lm $(shell pkg-config --libs openssl ao)
+XTRALDLIBS = -lmysqlclient -lm $(shell pkg-config --libs openssl ao)
 
 Gen_Dev_Files +=
 sources += 

@@ -22,7 +22,7 @@ sources = Main.cpp CM15A.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lusb
+XTRALDLIBS = -lmysqlclient -lusb
 
 Gen_Dev_Files +=
 sources += thread.cpp mutex.cpp message.cpp cm15usb.cpp

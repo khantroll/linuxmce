@@ -1,7 +1,7 @@
 ROOT = ..
 CXXFLAGS = -Wall -fmessage-length=0 -g -I./ `pkg-config --cflags glib-2.0` -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql -I$(ROOT)/Media_Plugin 
 LDFLAGS = -L. -L$(ROOT)/lib
-LDLIBS = -fmessage-length=0 `pkg-config --libs glib-2.0` -lattr -lpthread -lDCECommon -lpluto_media -lSerializeClass -lPlutoUtils -lmysqlclient_r
+LDLIBS = -fmessage-length=0 `pkg-config --libs glib-2.0` -lattr -lpthread -lDCECommon -lpluto_media -lSerializeClass -lPlutoUtils -lmysqlclient
 MY_DEVICE = medialibd
 SOURCES = main.cpp \
 	Controller.cpp \

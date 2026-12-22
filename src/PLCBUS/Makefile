@@ -22,7 +22,7 @@ sources = Main.cpp PLCBUS.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += ../Generic_Serial_Device/IOUtils.cpp

@@ -21,7 +21,7 @@ sources = lmce_game_utils.cpp \
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -llmce_game
+XTRALDLIBS = -lmysqlclient -llmce_game
 
 Gen_Dev_Files +=
 sources +=

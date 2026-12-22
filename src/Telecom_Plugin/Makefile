@@ -22,11 +22,11 @@ sources = Main.cpp Telecom_Plugin.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=  
-XTRALDLIBS = -lpluto_main -lpluto_telecom -lmysqlclient_r
+XTRALDLIBS = -lpluto_main -lpluto_telecom -lmysqlclient
 
 #<-mkr_B_use_mysql_wrapper_b->
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 #<-mkr_B_use_mysql_wrapper_e->
 
 #

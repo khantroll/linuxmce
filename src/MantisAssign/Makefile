@@ -5,7 +5,7 @@ CC=$(CXX)
 CPPFLAGS=-W -Wall -pipe -ggdb3
 CXXFLAGS=-I. -I.. -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql
 LDFLAGS=-L$(ROOT)/lib
-LDLIBS=-lDCECommon -lSerializeClass -lmysqlclient_r -lPlutoUtils
+LDLIBS=-lDCECommon -lSerializeClass -lmysqlclient -lPlutoUtils
 
 all: Main.o 
 	g++ Main.o -o MantisAssign $(LDFLAGS) $(LDLIBS)

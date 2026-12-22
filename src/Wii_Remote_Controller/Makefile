@@ -22,7 +22,7 @@ sources = Main.cpp Wii_Remote_Controller.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lxwiimote -lMessageTranslation -lIRBase
+XTRALDLIBS = -lmysqlclient -lxwiimote -lMessageTranslation -lIRBase
 
 Gen_Dev_Files +=
 sources += ../LIRC_DCE/IRReceiverBase.cpp

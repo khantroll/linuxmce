@@ -22,7 +22,7 @@ sources = Main.cpp OpenLightingArchitecture.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += `pkg-config --cflags libola`
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lprotobuf `pkg-config --libs libola`
+XTRALDLIBS = -lmysqlclient -lprotobuf `pkg-config --libs libola`
 
 
 Gen_Dev_Files +=

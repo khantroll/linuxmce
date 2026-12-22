@@ -23,7 +23,7 @@ sources = lmce_game_update_mame.cpp \
 CXXFLAGS += `pkg-config libxml++-2.6 --cflags`
 CPPFLAGS += 
 LDFLAGS += `pkg-config libxml++-2.6 --libs`
-XTRALDLIBS = -lmysqlclient_r -llmce_game
+XTRALDLIBS = -lmysqlclient -llmce_game
 
 Gen_Dev_Files +=
 sources +=

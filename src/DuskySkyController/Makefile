@@ -22,7 +22,7 @@ sources = Main.cpp DuskySkyController.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r -lsky-control
+XTRALDLIBS = -lmysqlclient -lsky-control
 
 Gen_Dev_Files +=
 sources +=

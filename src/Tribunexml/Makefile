@@ -6,7 +6,7 @@ CXX = g++
 CXXFLAGS = -Wall -fPIC -ggdb3
 CPPFLAGS = -I$(ROOT) -I$(ROOT)/DCE -I/usr/include/mysql -D_DEVEL_DEFINES
 LDFLAGS = -L$(ROOT)/lib
-BASELDLIBS = -lmysqlclient_r -lSerializeClass -lDCECommon -lPlutoUtils
+BASELDLIBS = -lmysqlclient -lSerializeClass -lDCECommon -lPlutoUtils
 
 LDLIBS = $(BASELDLIBS)
 

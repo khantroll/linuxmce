@@ -22,7 +22,7 @@ sources = Main.cpp Slim_Server_Streamer.cpp $(Gen_Dev_Files)
 CXXFLAGS += -fmessage-length=0
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += ../Xine_Player/XineMediaInfo.cpp SqueezeBox_Player.cpp $(GENDEV)/SqueezeBox_PlayerBase.cpp

@@ -21,7 +21,7 @@ sources = Main.cpp MythTV_Backend_Proxy.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS +=
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient_r
+XTRALDLIBS = -lmysqlclient
 
 Gen_Dev_Files +=
 sources += 	proxypeer.cpp \

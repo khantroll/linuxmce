@@ -21,7 +21,7 @@ sources = Main.cpp Speech.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql
 LDFLAGS +=
-XTRALDLIBS = -lsphinx2 -lsphinx2ad -lsphinx2fe -lm -lmysqlclient_r
+XTRALDLIBS = -lsphinx2 -lsphinx2ad -lsphinx2fe -lm -lmysqlclient
 
 Gen_Dev_Files +=
 sources +=

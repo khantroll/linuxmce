@@ -36,6 +36,8 @@ if ! BlacklistConfFiles "$MyCnf" ;then
 		query_cache_size=128M
 		# MySQL 5.7 (16.04) turned the cache off by default; LinuxMCE startup makes thousands of small queries
 		query_cache_type=1
+		# MySQL 5.7 (16.04) defaults to strict mode with ONLY_FULL_GROUP_BY; LinuxMCE queries were written for the permissive mode of MySQL 5.5 (14.04)
+		sql_mode=""
 		EOF
 
 	Q="GRANT ALL PRIVILEGES ON pluto_main.* to 'root'@'127.0.0.1';"

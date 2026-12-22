@@ -22,11 +22,11 @@ sources = Main.cpp General_Info_Plugin.cpp $(Gen_Dev_Files)
 CXXFLAGS +=
 CPPFLAGS += -I/usr/include/mysql #-DWEB_QUERY_DEBUG -DDEBUG
 LDFLAGS +=
-XTRALDLIBS = -lpluto_main -lmysqlclient_r -lpluto_media
+XTRALDLIBS = -lpluto_main -lmysqlclient -lpluto_media
 
 #<-mkr_B_use_mysql_wrapper_b->
 CPPFLAGS += -I/usr/include/mysql
-LDFLAGS += -lmysqlclient_r
+LDFLAGS += -lmysqlclient
 #<-mkr_B_use_mysql_wrapper_e->
 
 #
