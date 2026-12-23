@@ -39,6 +39,16 @@
 	$dbTransmissionServer = $DB_HOST;
 	$dbTransmissionDatabase = "transmission_links";
 
+// MythTV (mythconverg) and pluto_myth. mythSettings and the sqlCVS pages use these.
+// Use the LinuxMCE database account from /etc/pluto.conf: the web server user cannot
+// read /etc/mythtv/mysql.txt (mythtv:mythtv 0660).
+$dbMythType = 'mysql';
+$dbMythUser = $DB_USER;
+$dbMythPass = $DB_PASS;
+$dbMythServer = $DB_HOST;
+$dbMythDatabase = 'mythconverg';
+$dbPlutoMythDatabase = 'pluto_myth';
+
 function LoadConfig($configFile,$configKey) {
 	//LoadConfig()
 	//Looks for the assigned value of $configKey within $configFile,

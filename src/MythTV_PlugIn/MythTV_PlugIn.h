@@ -53,8 +53,8 @@ class DBHelper;
 #define MYTHTV_SCHEDULE_RECORD_ONE_SHOWING_DAILY		9
 #define MYTHTV_SCHEDULE_RECORD_ONE_SHOWING_WEEKLY		10
 
-#define MYTH_PROTOCOL "77"
-#define MYTH_TOKEN "WindMark"
+#define MYTH_PROTOCOL "88"
+#define MYTH_TOKEN "XmasGift"
 
 namespace DCE
 {
