@@ -581,6 +581,14 @@ if [ -e /etc/ipsec.secrets ] ;then
 	rm /etc/ipsec.secrets
 fi
 
+# strongSwan (Ubuntu 16.04 replacement for Openswan) fails to start when /etc/ipsec.conf is
+# missing. When the VPN server is disabled, restore the stock strongSwan config (no connections)
+# instead of leaving the files deleted. (SysAdmin, 2026-12-23)
+if [[ "$VPNenabled" != "on" ]]; then
+	[ -e /etc/ipsec.conf ] || cp -a /etc/ipsec.conf.dpkg-dist /etc/ipsec.conf
+	[ -e /etc/ipsec.secrets ] || cp -a /etc/ipsec.secrets.dpkg-dist /etc/ipsec.secrets
+fi
+
 if [[ "$VPNenabled" == "on" ]]; then
     # Config L2TP/IPSEC VPN server
     echo "L2TP/IPSEC VPN server enabled, setting up"
