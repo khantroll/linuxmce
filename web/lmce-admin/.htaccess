@@ -1,2 +1,5 @@
 AddType application/x-httpd-php .php4 .php .wml
-php_flag magic_quotes_gpc off
+# PHP 7 removed magic_quotes_gpc; the old "php_flag magic_quotes_gpc off" line is commented out (SysAdmin 2026-12-23)
+#php_flag magic_quotes_gpc off
+# PHP 7 compat layer: mysql_* over mysqli, ereg/eregi/split over PCRE (SysAdmin 2026-12-23)
+php_value auto_prepend_file /var/www/lmce-admin/include/php7-compat.inc.php
