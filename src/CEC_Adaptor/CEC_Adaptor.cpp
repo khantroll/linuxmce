@@ -201,6 +201,29 @@ void CecSourceActivated(void *cbParam, const cec_logical_address, const uint8_t 
       LoggerWrapper::GetInstance()->Write(LV_STATUS,"CECSourceActivated: CALLBACK! Unhandled!");
 }
 
+#if defined(CEC_LIB_VERSION_MAJOR) && CEC_LIB_VERSION_MAJOR >= 4
+static void CecLogMessage4(void *cbParam, const cec_log_message *message)
+{
+  if (message) CecLogMessage(cbParam, *message);
+}
+static void CecKeyPress4(void *cbParam, const cec_keypress *key)
+{
+  if (key) CecKeyPress(cbParam, *key);
+}
+static void CecCommand4(void *cbParam, const cec_command *command)
+{
+  if (command) CecCommand(cbParam, *command);
+}
+static void CecConfigurationChanged4(void *cbParam, const libcec_configuration *config)
+{
+  if (config) CecConfigurationChanged(cbParam, *config);
+}
+static void CecAlert4(void *cbParam, const libcec_alert type, const libcec_parameter param)
+{
+  CecAlert(cbParam, type, param);
+}
+#endif
+
 //<-dceag-const-b->
 // The primary constructor when the class is created as a stand-alone device
 CEC_Adaptor::CEC_Adaptor(int DeviceID, string ServerAddress,bool bConnectEventHandler,bool bLocalMode,class Router *pRouter)
@@ -409,6 +432,15 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 	snprintf(g_config.strDeviceName, 13, "LinuxMCE");
 	g_config.clientVersion = _LIBCEC_VERSION_CURRENT;
 	g_config.bActivateSource = 0;
+#if defined(CEC_LIB_VERSION_MAJOR) && CEC_LIB_VERSION_MAJOR >= 4
+	g_callbacks.logMessage = &CecLogMessage4;
+	g_callbacks.keyPress = &CecKeyPress4;
+	g_callbacks.commandReceived = &CecCommand4;
+	g_callbacks.configurationChanged = &CecConfigurationChanged4;
+	g_callbacks.alert = &CecAlert4;
+	g_callbacks.menuStateChanged = &CecMenuStateChanged;
+	g_callbacks.sourceActivated = &CecSourceActivated;
+#else
 	g_callbacks.CBCecLogMessage = &CecLogMessage;
 	g_callbacks.CBCecKeyPress = &CecKeyPress;
 	g_callbacks.CBCecCommand = &CecCommand;
@@ -416,6 +448,7 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 	g_callbacks.CBCecAlert = &CecAlert;
 	g_callbacks.CBCecMenuStateChanged = &CecMenuStateChanged;
 	g_callbacks.CBCecSourceActivated = &CecSourceActivated;
+#endif
 	g_config.callbacks = &g_callbacks;
 	g_config.callbackParam = this;
 
@@ -443,6 +476,21 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 	{
 		LoggerWrapper::GetInstance()->Write(LV_WARNING,"No COM Port specified. Trying autodetect.  Please set a port in the Interfaces section of Web Admin, or re-detect device.");
 
+#if defined(CEC_LIB_VERSION_MAJOR) && CEC_LIB_VERSION_MAJOR >= 4
+		cec_adapter_descriptor devices[10];
+		int8_t iDevicesFound = m_pParser->DetectAdapters(devices, 10, NULL, true);
+		if (iDevicesFound <= 0)
+		{
+			LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"No devices found with autodetect");
+			UnloadLibCec(m_pParser);
+			return false;
+		}
+		else
+		{
+			LoggerWrapper::GetInstance()->Write(LV_STATUS,"Device path: %s, port: %s",devices[0].strComPath,devices[0].strComName);
+			m_sPort = devices[0].strComName;
+		}
+#else
 		cec_adapter devices[10];
 		uint8_t iDevicesFound = m_pParser->FindAdapters(devices, 10, NULL);
 		if (iDevicesFound <= 0)
@@ -456,6 +504,7 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 			LoggerWrapper::GetInstance()->Write(LV_STATUS,"Device path: %s, port: %s",devices[0].path,devices[0].comm);
 			m_sPort = devices[0].comm;
 		}
+#endif
 	}
 
 	if (!m_pParser->Open(m_sPort.c_str()))
@@ -498,10 +547,19 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 			device.bActive = m_pParser->IsActiveSource((cec_logical_address)iPtr);
 			device.iCecVersion = m_pParser->GetDeviceCecVersion((cec_logical_address)iPtr);
 			device.power = m_pParser->GetDevicePowerStatus((cec_logical_address)iPtr);
+#if defined(CEC_LIB_VERSION_MAJOR) && CEC_LIB_VERSION_MAJOR >= 4
+			{
+				std::string sOsdName = m_pParser->GetDeviceOSDName((cec_logical_address)iPtr);
+				snprintf(device.osdName, sizeof(device.osdName), "%s", sOsdName.c_str());
+				std::string sLang = m_pParser->GetDeviceMenuLanguage((cec_logical_address)iPtr);
+				snprintf(device.lang, sizeof(device.lang), "%s", sLang.c_str());
+			}
+#else
 			device.osdName = m_pParser->GetDeviceOSDName((cec_logical_address)iPtr);
 
 //			device.lang = CECDEVICE_UNKNOWN;
 			m_pParser->GetDeviceMenuLanguage((cec_logical_address)iPtr, &device.lang);
+#endif
 
 			LoggerWrapper::GetInstance()->Write(LV_STATUS,"Active CEC Logical Address: %s, at Physical Address: %X, by Vendor: %s",m_pParser->ToString( (cec_logical_address) iPtr ), device.iPhysicalAddress, m_pParser->ToString( (cec_vendor_id) device.iVendorId ) );
 
