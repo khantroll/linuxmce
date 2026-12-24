@@ -23,7 +23,8 @@ while [[ $(( start_date + 5 )) -ge $(date +%s) ]] && [[ -e /proc/$umount_pid ]] 
 done
 
 sleep 0.2
-cat /proc/mounts > /etc/mtab
+# On Ubuntu 16.04 /etc/mtab is a symlink to /proc/self/mounts; writing it fails
+[[ ! -L /etc/mtab ]] && cat /proc/mounts > /etc/mtab
 
 Unlock "mtab" "umount-wrapper"	>> /var/log/pluto/umount-wrapper.log
 echo "$$ EXIT WITH STATUS $mount_status" >> /var/log/pluto/umount-wrapper.log

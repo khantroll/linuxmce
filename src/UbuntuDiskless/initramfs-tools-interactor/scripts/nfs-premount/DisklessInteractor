@@ -17,6 +17,12 @@ esac
 
 exec 1>&2
 
+# Ubuntu 16.04 initramfs-tools runs mount_premount (this nfs-premount hook)
+# before mountroot, and configure_networking only runs inside mountroot
+# (nfs_mount_root_impl). Bring the network up here so IP/MAC/gateway are set.
+. /scripts/functions
+configure_networking
+
 DT=$(/scripts/DeviceTemplate)
 
 NICS=$(ip -o link | grep "link/ether" | awk '{ print $2; }' | cut -d':' -f1)
