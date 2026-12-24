@@ -11,3 +11,29 @@ if [[ -f "$File" ]] ;then
 	cp "${File}" "${Parm_RootLocation}/${File}"
 	sed -i "s/^DBHostName.*/DBHostName=dcerouter/g" "${Parm_RootLocation}/${File}"
 fi
+
+# MythTV 0.28 reads its database login from /etc/mythtv/config.xml, not from the
+# legacy mysql.txt. Give the MD the core's config.xml with <Host> pointing at the
+# core, so the MD backend does not try the local MySQL socket.
+XmlFile="/etc/mythtv/config.xml"
+if [[ -f "$XmlFile" ]] ;then
+	MDXml="${Parm_RootLocation}${XmlFile}"
+	mkdir -p "${Parm_RootLocation}/$(dirname $XmlFile)"
+	cp "${XmlFile}" "$MDXml"
+	sed -i "s#<Host>.*</Host>#<Host>dcerouter</Host>#" "$MDXml"
+
+	# Use the MD rootfs numeric IDs: the mythtv uid/gid differ between the core and the MD image
+	MDUser=$(awk -F: '$1 == "mythtv" { print $3 }' "${Parm_RootLocation}/etc/passwd")
+	MDGroup=$(awk -F: '$1 == "mythtv" { print $3 }' "${Parm_RootLocation}/etc/group")
+	if [[ -n "$MDUser" && -n "$MDGroup" ]] ;then
+		chown "${MDUser}:${MDGroup}" "$MDXml"
+	else
+		chown --reference="${XmlFile}" "$MDXml" || :
+	fi
+	chmod 660 "$MDXml"
+
+	# MythTV also looks in ~mythtv/.mythtv/config.xml; keep it pointing at /etc/mythtv/config.xml
+	if [[ -d "${Parm_RootLocation}/home/mythtv/.mythtv" && ! -e "${Parm_RootLocation}/home/mythtv/.mythtv/config.xml" ]] ;then
+		ln -s "$XmlFile" "${Parm_RootLocation}/home/mythtv/.mythtv/config.xml"
+	fi
+fi
