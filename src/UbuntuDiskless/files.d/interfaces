@@ -24,15 +24,13 @@ if [[ -z "$IPaddress" ]]; then
 	exit 1
 fi
 
-# FIXME: this will break with kernel 4.0/xenial, MD may need to announce its' NIC name to interactor
+# Diskless NFS-root MDs already have eth0 configured by the initramfs (with net.ifnames=0);
+# using inet static fails ifup with "RTNETLINK answers: File exists".
 Content="auto lo
 iface lo inet loopback
 
 auto eth0
-iface eth0 inet static
-	address $IPaddress
-	netmask $IntNetmask
-	gateway $IntIP"
+iface eth0 inet manual"
 mkdir -p "${Parm_RootLocation}/$(dirname $File)"
 
 echo -e  "${Content}" > "${Parm_RootLocation}/${File}"

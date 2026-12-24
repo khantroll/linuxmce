@@ -23,13 +23,17 @@ if [ ! -e /root/.ssh/config.pbackup ] ;then
 	cp /root/.ssh/config /root/.ssh/config.pbackup
 fi
 
-if ! grep -q "^ *StrictHostKeyChecking no *$" /etc/ssh/ssh_config ;then
+if ! grep -q "^ *StrictHostKeyChecking no *$" /etc/ssh/ssh_config || grep -qE "^ *Cipher 3des|^ *Ciphers .*arcfour" /etc/ssh/ssh_config || ! grep -q "^ *PubkeyAcceptedKeyTypes.*ssh-dss" /etc/ssh/ssh_config ;then
 	echo "Writing defaults to ssh_config"
 	cp /usr/pluto/templates/ssh_config.tmpl /etc/ssh/ssh_config
 fi
 
 if ! grep -q "^ *UseDNS no *$" /etc/ssh/sshd_config ;then
 	echo "UseDNS no" >> /etc/ssh/sshd_config
+fi
+
+if ! grep -q "^ *PubkeyAcceptedKeyTypes.*ssh-dss" /etc/ssh/sshd_config ;then
+	echo "PubkeyAcceptedKeyTypes +ssh-dss" >> /etc/ssh/sshd_config
 fi
 
 for i in /etc/ssh/ssh_config /root/.ssh/config; do

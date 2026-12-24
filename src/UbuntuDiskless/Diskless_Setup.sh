@@ -87,7 +87,7 @@ function setup_tftp_boot
 			BootConf="${BootConf}DEFAULT LinuxMCE\n"
 			BootConf="${BootConf}LABEL LinuxMCE\n"
 			BootConf="${BootConf}KERNEL ${Moon_DeviceID}/$DefaultBootName/vmlinuz\n"
-			BootConf="${BootConf}APPEND initrd=${Moon_DeviceID}/$DefaultBootName/initrd.img ramdisk=10240 rw root=/dev/nfs boot=nfs nfsroot=${IntIP}:/usr/pluto/diskless/${Moon_DeviceID}/$DefaultBootName,intr,nolock,udp,rsize=32768,wsize=32768,retrans=10,timeo=50 ${BootParams}\n"
+			BootConf="${BootConf}APPEND initrd=${Moon_DeviceID}/$DefaultBootName/initrd.img ramdisk=10240 rw root=/dev/nfs boot=nfs nfsroot=${IntIP}:/usr/pluto/diskless/${Moon_DeviceID}/$DefaultBootName,intr,nolock,udp,rsize=32768,wsize=32768,retrans=10,timeo=50 net.ifnames=0 biosdevname=0 ${BootParams}\n"
 			echo -e "$BootConf" > "$Moon_BootConfFile"
 		fi
 
@@ -150,7 +150,7 @@ function setup_tftp_boot
 		BootConf="${BootConf}DEFAULT LinuxMCE\n"
 		BootConf="${BootConf}LABEL LinuxMCE\n"
 		BootConf="${BootConf}KERNEL ${Moon_DeviceID}/vmlinuz\n"
-		BootConf="${BootConf}APPEND ${initrd} root=/dev/nfs boot=nfs nfsroot=${nfsroot} ${BootParams}\n"
+		BootConf="${BootConf}APPEND ${initrd} root=/dev/nfs boot=nfs nfsroot=${nfsroot} net.ifnames=0 biosdevname=0 ${BootParams}\n"
 		echo -e "$BootConf" > "$Moon_BootConfFile"
 	fi
 }

@@ -35,3 +35,34 @@ done
 mkdir -p ${Parm_RootLocation}/root/.mythtv/ || :
 touch ${Parm_RootLocation}/root/.mythtv/ignoregroup || :
 
+# Wait for NFS (/home) and NIS (group public) before starting slave mythbackend on systemd (16.04+)
+DropInDir="${Parm_RootLocation}/etc/systemd/system/mythtv-backend.service.d"
+mkdir -p "$DropInDir"
+cat <<-'EOD' >"${DropInDir}/10-lmce-diskless.conf"
+[Unit]
+After=remote-fs.target nis.service
+Wants=remote-fs.target
+EOD
+
+# Align MD mythtv UID/GID with the Core so NFSv4 --manage-gids resolves mythtv's Core groups (including public)
+CoreMythUid=$(awk -F: '$1=="mythtv"{print $3; exit}' /etc/passwd)
+CoreMythGid=$(awk -F: '$1=="mythtv"{print $4; exit}' /etc/passwd)
+MdPasswd="${Parm_RootLocation}/etc/passwd"
+MdGroup="${Parm_RootLocation}/etc/group"
+if [[ -n "$CoreMythUid" && -n "$CoreMythGid" && -f "$MdPasswd" && -f "$MdGroup" ]]; then
+	MdMythUid=$(awk -F: '$1=="mythtv"{print $3; exit}' "$MdPasswd")
+	MdMythGid=$(awk -F: '$1=="mythtv"{print $4; exit}' "$MdPasswd")
+	UidOwner=$(awk -F: -v u="$CoreMythUid" '$3==u{print $1; exit}' "$MdPasswd")
+	if [[ -n "$MdMythUid" && ( "$MdMythUid" != "$CoreMythUid" || "$MdMythGid" != "$CoreMythGid" ) ]]; then
+		if [[ -z "$UidOwner" || "$UidOwner" == "mythtv" ]]; then
+			TargetGid="$MdMythGid"
+			if awk -F: -v g="$CoreMythGid" '$3==g && $1=="mythtv"{found=1} END{exit !found}' "$MdGroup"; then
+				TargetGid="$CoreMythGid"
+			fi
+			awk -F: -v OFS=: -v u="$CoreMythUid" -v g="$TargetGid" '$1=="mythtv"{$3=u;$4=g} {print}' "$MdPasswd" > "${MdPasswd}.tmp" && mv "${MdPasswd}.tmp" "$MdPasswd"
+			if [[ "$MdMythUid" != "$CoreMythUid" ]]; then
+				find "${Parm_RootLocation}" -xdev -uid "$MdMythUid" -exec chown -h "${CoreMythUid}:${TargetGid}" {} + 2>/dev/null || :
+			fi
+		fi
+	fi
+fi
