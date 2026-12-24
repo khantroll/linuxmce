@@ -18,11 +18,12 @@ default=LinuxMCE.conf
 defaultssl=LinuxMCE-ssl.conf
 
 PHP_CONFIG_FILE=
-if [[ -e /etc/php5/apache2/php.ini ]] ;then
-	PHP_CONFIG_FILE=/etc/php5/apache2/php.ini
-else
-	PHP_CONFIG_FILE=/etc/php4/apache2/php.ini
-fi
+for cand in /etc/php/7.2/apache2/php.ini /etc/php/7.0/apache2/php.ini /etc/php5/apache2/php.ini /etc/php4/apache2/php.ini; do
+	if [[ -e "$cand" ]] ;then
+		PHP_CONFIG_FILE="$cand"
+		break
+	fi
+done
 
 # clean out old pluto-admin links
 rm -f /var/www/pluto-admin/floorplans

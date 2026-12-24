@@ -14,9 +14,16 @@ echo "UPDATE user SET Create_view_priv = 'Y', Show_view_priv = 'Y', \
 	" | mysql --defaults-extra-file=/etc/mysql/debian.cnf mysql
 
 # Raise max char limit on php.ini
-if ! BlacklistConfFiles '/etc/php5/apache2/php.ini' ;then
-	if ! grep -q 'max_input_vars' /etc/php5/apache2/php.ini; then
-		echo "max_input_vars = 15000" >> /etc/php5/apache2/php.ini
+PHP_CONFIG_FILE=
+for cand in /etc/php/7.2/apache2/php.ini /etc/php/7.0/apache2/php.ini /etc/php5/apache2/php.ini; do
+	if [[ -e "$cand" ]]; then
+		PHP_CONFIG_FILE="$cand"
+		break
+	fi
+done
+if [[ -n "$PHP_CONFIG_FILE" ]] && ! BlacklistConfFiles "$PHP_CONFIG_FILE" ;then
+	if ! grep -q 'max_input_vars' "$PHP_CONFIG_FILE"; then
+		echo "max_input_vars = 15000" >> "$PHP_CONFIG_FILE"
 	fi
 fi
 

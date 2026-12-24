@@ -11,6 +11,7 @@ GetCurrentDistro() {
 		precise) CurDistro="20" ;;
 		trusty) CurDistro="21" ;;
 		xenial) CurDistro="23" ;;
+		bionic) CurDistro="24" ;;
 		wheezy) CurDistro="19" ;;
 		jessie) CurDistro="22" ;;
 		stretch) : ;;

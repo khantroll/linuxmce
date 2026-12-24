@@ -580,6 +580,12 @@ Setup_Pluto_Conf () {
 		"trusty")
 			PK_DISTRO=21
 			;;
+		"xenial")
+			PK_DISTRO=23
+			;;
+		"bionic")
+			PK_DISTRO=24
+			;;
 	esac
 
 
@@ -841,6 +847,12 @@ VideoDriverSetup () {
 }
 
 addAdditionalTTYStart () {
+	if [[ "$DISTRO" == "xenial" ]] || [[ "$DISTRO" == "bionic" ]]; then
+		if [[ -f /etc/default/grub ]] && ! grep -q 'net.ifnames=0' /etc/default/grub; then
+			sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 net.ifnames=0 biosdevname=0"/' /etc/default/grub
+			update-grub || true
+		fi
+	fi
 	if [[ "$DISTRO" = "lucid" ]] || [[ "$DISTRO" = "precise" ]] || [[ "$DISTRO" == "trusty" ]]; then
 		sed -i 's/23/235/' /etc/init/tty2.conf
 		sed -i 's/23/235/' /etc/init/tty3.conf

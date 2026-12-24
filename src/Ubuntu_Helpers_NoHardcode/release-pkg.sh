@@ -45,6 +45,11 @@ case "${flavor}" in
                                 RepositorySource=25
 				Main_Version="2.0.0.48."
                                 ;;
+                        "bionic")
+                                Distro_ID="24"
+                                RepositorySource=25
+				Main_Version="2.0.0.49."
+                                ;;
                 esac
                 ;;
         "raspbian")

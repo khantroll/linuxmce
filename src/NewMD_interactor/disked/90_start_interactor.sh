@@ -45,6 +45,7 @@ DEVICEDATA_DISTRO_Raspbian_Jessie_CONST=22
 DEVICEDATA_DISTRO_Ubuntu_Precise_CONST=20
 DEVICEDATA_DISTRO_Ubuntu_Trusty_CONST=21
 DEVICEDATA_DISTRO_Ubuntu_Xenial_CONST=23
+DEVICEDATA_DISTRO_Ubuntu_Bionic_CONST=24
 
 DEVICETEMPLATE_Generic_PC_as_MD_CONST=28
 
@@ -66,6 +67,8 @@ case "$RELEASE" in
 		release=$DEVICEDATA_DISTRO_Ubuntu_Trusty_CONST ;;
 	xenial)
 		release=$DEVICEDATA_DISTRO_Ubuntu_Xenial_CONST ;;
+	bionic)
+		release=$DEVICEDATA_DISTRO_Ubuntu_Bionic_CONST ;;
 	*)
 		echo "ERR: Unknown release (distro)" ;;
 esac

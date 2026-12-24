@@ -21,6 +21,8 @@ if [ $PROCESS = "install" ]; then
 	Q="alter table \`Document_Comment\` ,change \`Date\` \`Date\` datetime   NOT NULL "
 	mysql $MYSQL_DB_CRED $MySqlDBName -e "$Q" || /bin/true
 	
+	# Ensure permissive sql_mode on MySQL 5.7+ before sqlCVS schema import
+	mysql $MYSQL_DB_CRED -e "SET GLOBAL sql_mode='';" 2>/dev/null || true
 	(
 		cd /usr/pluto/database
 		/usr/pluto/bin/sqlCVS $PLUTO_DB_CRED -n -D $MySqlDBName -r constants,dce,designer,document,ir,website import

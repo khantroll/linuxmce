@@ -16,6 +16,7 @@
 DD_DISTRO_Raspbian_Wheezy_CONST=19
 DD_DISTRO_Raspbian_Jessie_CONST=22
 DD_DISTRO_Ubuntu_Xenial_CONST=23
+DD_DISTRO_Ubuntu_Bionic_CONST=24
 DD_DEVICETEMPLATE_Core=7
 DD_DEVICETEMPLATE_GenericPC_as_MD=28
 DD_DEVICETEMPLATE_GenericPC_as_qMD=2277
@@ -251,7 +252,7 @@ start() {
 		StartService "Starting DHCP Server" "service isc-dhcp-server start" "&"
 		StartService "Starting DNS Server" "service bind9 start" "&"
 
-		if [[ "$PK_Distro" == "$DD_DISTRO_Ubuntu_Xenial_CONST" ]] ; then
+		if [[ "$PK_Distro" == "$DD_DISTRO_Ubuntu_Xenial_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Bionic_CONST" ]] ; then
 			while ! systemctl is-active mysql ; do
 				sleep 1
 			done
