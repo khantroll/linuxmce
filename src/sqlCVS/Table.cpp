@@ -460,8 +460,8 @@ int k=2;
 						string FieldName = row[0];
 						class Table *pTable = m_pDatabase->GetTableFromForeignKeyString( this, FieldName );
 						Field *pField_PrimaryKey = pTable->m_mapField_Find( "PK_" + pTable->Name_get( ) );
-						pField->m_listField_IReferTo_Indirectly.push_back( make_pair<string,Field *> (FieldName,pField_PrimaryKey) );
-						pField_PrimaryKey->m_listField_ReferringToMe_Indirectly.push_back(  make_pair<string,Field *> (FieldName,pField) );
+						pField->m_listField_IReferTo_Indirectly.push_back( make_pair (FieldName,pField_PrimaryKey) );
+						pField_PrimaryKey->m_listField_ReferringToMe_Indirectly.push_back(  make_pair (FieldName,pField) );
 					}
 				}
 			}

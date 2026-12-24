@@ -86,8 +86,8 @@ endif
 
 # needs gsoap >=2.8.16
 onvif-get:
-	wsdl2h -P -x -I/usr/share/gsoap/WS -o onvif/onvif.h http://www.onvif.org/onvif/ver10/device/wsdl/devicemgmt.wsdl http://www.onvif.org/onvif/ver20/ptz/wsdl/ptz.wsdl http://www.onvif.org/onvif/ver10/media/wsdl/media.wsdl
-	sed -i '/#import "stl\(vector\)\?\.h"/a#import "wsse.h"' onvif/onvif.h
+	wsdl2h -P -x -I/usr/share/gsoap/WS -o onvif/onvif.h https://www.onvif.org/ver10/device/wsdl/devicemgmt.wsdl https://www.onvif.org/ver20/ptz/wsdl/ptz.wsdl https://www.onvif.org/ver10/media/wsdl/media.wsdl
+	sed -i '/#import "wsa5\.h"/a#import "wsse.h"' onvif/onvif.h
 
 onvif-gen: onvif-get
 	soapcpp2 -j -C -I/usr/share/gsoap -I/usr/share/gsoap/import -d onvif -i onvif/onvif.h

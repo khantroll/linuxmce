@@ -69,7 +69,8 @@ function build_main_debs() {
 
 	# Prepare some params values for MakeRelease
 	DisplayMessage "Compiling and building packages"
-	SVNrevision=$(svn info "${svn_dir}"/${svn_branch_name}/src |grep ^Revision | cut -d" " -f2)
+	SVNrevision=$(svn info "${svn_dir}"/${svn_branch_name}/src 2>/dev/null | grep ^Revision | cut -d" " -f2)
+	[[ -z "$SVNrevision" ]] && SVNrevision=$(git -C "${svn_dir}/${svn_branch_name}" rev-list --count HEAD 2>/dev/null || echo 0)
 
 	exclude_list=$mkr_videolan_plugin_common
 	exclude_list=$exclude_list,$mkr_videolan_plugin_server
