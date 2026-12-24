@@ -37,7 +37,7 @@ namespace DCE
 
       void ServerThread();
 
-      char* m_argv[];
+      char** m_argv;
       char* m_cPortStr;
       char* m_cMacAddress;
 

@@ -15,6 +15,7 @@
 */
 #include "SDL_SavePNG.h"
 #include "png.h"
+#include <zlib.h>
 
 bool IMG_SavePNG(SDL_Surface *pSurface, FILE * FileHandle, bool bPrependSignature)
 {

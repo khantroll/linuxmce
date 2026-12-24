@@ -71,11 +71,11 @@ Generic_Serial_Device: $(sources:.cpp=.o)
 
 Ruby_$(MYNAME).so: Ruby_$(MYNAME)_wrap.o
 	ln -s /usr/lib/libtcl8.4.so.0 /usr/lib/libtcl8.4.so | true
-	$(CXX) -shared -o Ruby_$(MYNAME).so $(LDFLAGS) $(LDLIBS) Ruby_$(MYNAME)_wrap.o RubySerialWrapper.o RubySerialIOWrapper.o RubyDeviceWrapper.o RubyCommandWrapper.o RubySerialIOConnectionWrapper.o BufferedIOConnection.o -ltcl8.4 -lstdc++
+	$(CXX) -shared -o Ruby_$(MYNAME).so $(LDFLAGS) $(LDLIBS) Ruby_$(MYNAME)_wrap.o RubySerialWrapper.o RubySerialIOWrapper.o RubyDeviceWrapper.o RubyCommandWrapper.o RubySerialIOConnectionWrapper.o BufferedIOConnection.o -ltcl -lstdc++
 	cp $@ ../bin
 
 Ruby_$(MYNAME)_wrap.o: Ruby_$(MYNAME)_wrap.cxx
-	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) Ruby_$(MYNAME)_wrap.cxx RubySerialWrapper.cpp RubySerialIOWrapper.cpp RubyDeviceWrapper.cpp RubyCommandWrapper.cpp RubySerialIOConnectionWrapper.cpp BufferedIOConnection.cpp -I/usr/include/tcl8.4
+	$(CXX) -c $(CPPFLAGS) $(CXXFLAGS) Ruby_$(MYNAME)_wrap.cxx RubySerialWrapper.cpp RubySerialIOWrapper.cpp RubyDeviceWrapper.cpp RubyCommandWrapper.cpp RubySerialIOConnectionWrapper.cpp BufferedIOConnection.cpp -I/usr/include/tcl
 
 Ruby_Generic_Serial_Device_wrap.cxx:
 	swig -ruby -c++ Ruby_Generic_Serial_Device.i
