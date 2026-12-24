@@ -12,7 +12,7 @@ MAKE_OPTIONS = NOSIGNAL_IMAGE_FILE=/usr/share/libxine1-xvdr/nosignal.mpg
 	dh $@ --with vdrplugin
 
 override_dh_auto_configure:
-	./configure
+	./configure --disable-libcec
 
 override_dh_auto_build:
 	dh_auto_build -- all $(MAKE_OPTIONS)

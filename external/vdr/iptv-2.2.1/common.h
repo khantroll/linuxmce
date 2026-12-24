@@ -36,7 +36,7 @@
   do {                                                              \
      if (exp) {                                                     \
         char tmp[64];                                               \
-        esyslog("[%s,%d]: "errstr": %s", __FILE__, __LINE__,        \
+        esyslog("[%s,%d]:  " errstr ": %s", __FILE__, __LINE__,        \
                 strerror_r(errno, tmp, sizeof(tmp)));               \
         func;                                                       \
         ret;                                                        \

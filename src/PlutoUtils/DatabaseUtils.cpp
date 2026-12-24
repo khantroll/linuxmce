@@ -118,7 +118,7 @@ void DatabaseUtils::GetUnusedPortsOnAllPCs(DBHelper *pDBHelper,vector< pair<int,
 				// this is c++11
 				vectAllPorts.push_back(make_pair (PK_Device, vectPorts[s]));
 #else
-				vectAllPorts.push_back(make_pair<int, string>(PK_Device, vectPorts[s]));
+				vectAllPorts.push_back(make_pair(PK_Device, vectPorts[s]));
 #endif // WIN32
 			}
 		}
@@ -222,7 +222,7 @@ void DatabaseUtils::GetAllDevicesInTree(DBHelper *pDBHelper,int PK_Device,map<in
 #ifdef WIN32
 			mapDeviceTree[PK_Device] = make_pair (atoi(row[0]), Generation);
 #else
-			mapDeviceTree[PK_Device] = make_pair<int, int>(atoi(row[0]), Generation);
+			mapDeviceTree[PK_Device] = make_pair(atoi(row[0]), Generation);
 #endif
 		}
 	}

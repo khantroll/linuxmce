@@ -1,4 +1,7 @@
 #!/usr/bin/make -f
+export DEB_BUILD_MAINT_OPTIONS = hardening=-stackprotector reproducible=-fixdebugpath
+export DEB_CPPFLAGS_MAINT_STRIP = -Wdate-time
+export DEB_LDFLAGS_MAINT_APPEND = -Wl,--no-as-needed -lpthread -Wl,--as-needed
 
 ruby_ver = 1.8
 
@@ -18,9 +21,9 @@ include /usr/share/cdbs/1/class/autotools.mk
 include /usr/share/cdbs/1/rules/patchsys-quilt.mk
 
 DEB_AUTO_UPDATE_AUTOCONF = YES
-gcc46 := $(shell which gcc-4.6)
+gcc46 := $(shell which gcc-4.6 || which gcc-4.8)
 ifdef gcc46
-CC = gcc-4.6 # see #674541; same version must be in Depends of ruby1.8-dev
+CC = $(gcc46) # see #674541; same version must be in Depends of ruby1.8-dev
 else
 CC = gcc
 endif
