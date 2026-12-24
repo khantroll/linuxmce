@@ -212,7 +212,7 @@ bool PlutoHIDInterface::ProcessBindRequest(char *inPacket)
 			RemoteID=255; // A bogus number
 		}
 		m_pOrbiter->m_pOrbiterFileBrowser_Collection->m_mapRemoteID_Device[ RemoteID ] = PK_Device;
-		m_pOrbiter->m_pOrbiterFileBrowser_Collection->m_mapRemoteControls[ sSerialNumber ] = make_pair<int,int> (PK_Device,RemoteID);
+		m_pOrbiter->m_pOrbiterFileBrowser_Collection->m_mapRemoteControls[ sSerialNumber ] = std::pair<int,int> (PK_Device,RemoteID);
 	}
 	else
 		PK_Device=m_pOrbiter->m_pOrbiterFileBrowser_Collection->m_mapRemoteID_Device_Find(RemoteID);

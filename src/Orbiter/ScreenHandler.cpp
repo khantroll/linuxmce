@@ -1135,7 +1135,7 @@ void MediaFileBrowserOptions::SelectArrays(DesignObj_Orbiter *pObj,int PK_Array,
 #ifdef WIN32
 		m_mapObjectsValues[make_pair (pDesignObj_Orbiter->m_iBaseObjectID, sArrayValue)] = pDesignObj_Orbiter;
 #else
-		m_mapObjectsValues[ make_pair<int,string> (pDesignObj_Orbiter->m_iBaseObjectID,sArrayValue) ] = pDesignObj_Orbiter;
+		m_mapObjectsValues[ std::pair<int,string> (pDesignObj_Orbiter->m_iBaseObjectID,sArrayValue) ] = pDesignObj_Orbiter;
 #endif
 		if( sArrayValue.size() && sArrayValue==sValues || StringUtils::StartsWith(sValues,sArrayValue + ",") )  // If it's the only one, or the first one
 			pDesignObj_Orbiter->m_GraphicToDisplay_set("sh0",GRAPHIC_SELECTED,false,true);
@@ -1164,7 +1164,7 @@ void MediaFileBrowserOptions::SelectArrays(DesignObj_Orbiter *pObj,int PK_Array,
 #ifdef WIN32
 		m_mapObjectsValues[make_pair (pDesignObj_Orbiter->m_iBaseObjectID, sArrayValue)] = pDesignObj_Orbiter;
 #else
-		m_mapObjectsValues[ make_pair<int,string> (pDesignObj_Orbiter->m_iBaseObjectID,sArrayValue) ] = pDesignObj_Orbiter;
+		m_mapObjectsValues[ std::pair<int,string> (pDesignObj_Orbiter->m_iBaseObjectID,sArrayValue) ] = pDesignObj_Orbiter;
 #endif // WIN32
 if( atoi(sArrayValue.c_str())==iValue )
 			pDesignObj_Orbiter->m_GraphicToDisplay_set("sh4",GRAPHIC_SELECTED,false,true);
@@ -1211,7 +1211,7 @@ void MediaFileBrowserOptions::SelectedArray(DesignObj_Orbiter *pObj,int PK_Array
 #ifdef WIN32
 		map< pair<int,string>, DesignObj_Orbiter * >::iterator it = m_mapObjectsValues.find( make_pair ( pObj->m_iBaseObjectID, "0" ) );
 #else
-		map< pair<int,string>, DesignObj_Orbiter * >::iterator it = m_mapObjectsValues.find( make_pair<int,string> ( pObj->m_iBaseObjectID, "0" ) );
+		map< pair<int,string>, DesignObj_Orbiter * >::iterator it = m_mapObjectsValues.find( std::pair<int,string> ( pObj->m_iBaseObjectID, "0" ) );
 #endif
 		if( it != m_mapObjectsValues.end() )
 		{
@@ -1264,7 +1264,7 @@ void MediaFileBrowserOptions::SelectedArray(DesignObj_Orbiter *pObj,int PK_Array
 #ifdef WIN32
 	map< pair<int, string>, DesignObj_Orbiter * >::iterator it = m_mapObjectsValues.find(make_pair (pObj->m_iBaseObjectID, StringUtils::itos(iValue)));
 #else
-	map< pair<int,string>, DesignObj_Orbiter * >::iterator it= m_mapObjectsValues.find( make_pair<int,string> (pObj->m_iBaseObjectID,StringUtils::itos(iValue)) );
+	map< pair<int,string>, DesignObj_Orbiter * >::iterator it= m_mapObjectsValues.find( std::pair<int,string> (pObj->m_iBaseObjectID,StringUtils::itos(iValue)) );
 #endif // WIN32
 	if( it!=m_mapObjectsValues.end() )
 	{

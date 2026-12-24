@@ -284,7 +284,7 @@ private:
 	time_t m_tLastScanOfOnlineDevices,m_tLastSearchTokenUpdate;
 	map< pair<int,int>,bool > m_mapMediaType_AttributeType_Identifier;  // MediaType/AttributeType Combinations that uniquely identify a media file
 	map< int, pair<time_t,bool> > m_mapMediaDevicesOnline; // PK_Device (for NAS, drives, etc.) with the last time the status was checked and true if it's online
-	pair<time_t,bool> m_mapMediaDevicesOnline_Find(int iPK_Device) { map< int, pair<time_t,bool> >::iterator it = m_mapMediaDevicesOnline.find(iPK_Device); return it==m_mapMediaDevicesOnline.end() ? make_pair<time_t,bool> (0,false) : (*it).second; }
+	pair<time_t,bool> m_mapMediaDevicesOnline_Find(int iPK_Device) { map< int, pair<time_t,bool> >::iterator it = m_mapMediaDevicesOnline.find(iPK_Device); return it==m_mapMediaDevicesOnline.end() ? std::pair<time_t,bool> (0,false) : (*it).second; }
 
 //  Have to always include it so all plugins see the same header.  Delete the following when removing sim_jukebox #ifdef SIM_JUKEBOX
 	map< int, string > m_mapPK_FilesForSimulatedPurchase;   // Simulate downloadable premium content
@@ -336,14 +336,14 @@ protected:
 
 			// The first 2 maps will see if the user directly specified a remote control to use for the given remote
 			map< pair<int,pair<int,int> >, class RemoteControlSet *>::iterator it1;
-			pair<int,pair<int,int> > p1 = make_pair< int,pair<int,int> > (
+			pair<int,pair<int,int> > p1 = std::pair< int,pair<int,int> > (
 				PK_Orbiter,
-				make_pair< int,int > ( iPK_DeviceTemplate, PK_MediaType ) );
+				std::pair< int,int > ( iPK_DeviceTemplate, PK_MediaType ) );
 			if( (it1=m_mapOrbiter_DeviceTemplate_MediaType_RemoteControl[UIVersion-1].find(p1))!=m_mapOrbiter_DeviceTemplate_MediaType_RemoteControl[UIVersion-1].end() )
 				return it1->second;
 
 			map< pair<int,int>, class RemoteControlSet *>::iterator it2;
-			pair<int,int> p2 = make_pair< int,int > (
+			pair<int,int> p2 = std::pair< int,int > (
 				PK_Orbiter,
 				PK_MediaType );
 			if( (it2=m_mapOrbiter_MediaType_RemoteControl[UIVersion-1].find(p2))!=m_mapOrbiter_MediaType_RemoteControl[UIVersion-1].end() )
@@ -352,7 +352,7 @@ protected:
 
 		// Next if a remote is specified for this particular type of media device
 		map< pair<int,int>, class RemoteControlSet *>::iterator it3;
-		pair<int,int> p3 = make_pair< int,int > (
+		pair<int,int> p3 = std::pair< int,int > (
 			iPK_DeviceTemplate,
 			PK_MediaType );
 

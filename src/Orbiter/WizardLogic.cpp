@@ -63,7 +63,7 @@ bool WizardLogic::Setup()
 		if( (result_set_roomtypes.r=db_wrapper_query_result(sSQL)) )
 			while ((row = db_wrapper_fetch_row(result_set_roomtypes.r)))
 			{
-				m_listRoomTypes.push_back( make_pair<int,string> (atoi(row[0]),row[1]) );
+				m_listRoomTypes.push_back( std::pair<int,string> (atoi(row[0]),row[1]) );
 				m_mapRoomTypes[atoi(row[0])] = row[1];
 			}
 	}
@@ -1011,7 +1011,7 @@ int WizardLogic::GetNumLights()
 		while ((row = db_wrapper_fetch_row(result_set.r)))
 		{
 			if( !row[1] || !atoi(row[1]) )
-				m_dequeNumLights.push_back(make_pair<int,string> (atoi(row[0]),row[2] ? row[2] : ""));
+				m_dequeNumLights.push_back(std::pair<int,string> (atoi(row[0]),row[2] ? row[2] : ""));
 		}
 
 	return (int) result_set.r->row_count;
@@ -1033,7 +1033,7 @@ int WizardLogic::GetNumSensors()
 		while ((row = db_wrapper_fetch_row(result_set.r)))
 		{
 			if( !row[1] || !atoi(row[1]) || atoi(row[3])==DEVICETEMPLATE_Generic_Sensor_CONST )
-				m_dequeNumSensors.push_back(make_pair<int,string> (atoi(row[0]),row[2] ? row[2] : ""));
+				m_dequeNumSensors.push_back(std::pair<int,string> (atoi(row[0]),row[2] ? row[2] : ""));
 		}
 
 	return (int) result_set.r->row_count;

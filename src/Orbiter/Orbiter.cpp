@@ -778,7 +778,7 @@ bool Orbiter::GetConfig()
 #ifdef WIN32
 					m_mapScanCodeToRemoteButton[make_pair (ScanCode, Action)] = StringUtils::ToUpper(it2->substr(0, pos));
 #else
-					m_mapScanCodeToRemoteButton[ make_pair<int,char> (ScanCode,Action) ] = StringUtils::ToUpper(it2->substr(0,pos));
+					m_mapScanCodeToRemoteButton[ std::pair<int,char> (ScanCode,Action) ] = StringUtils::ToUpper(it2->substr(0,pos));
 #endif // WIN32
 
 					LoggerWrapper::GetInstance()->Write(LV_STATUS, "Added scan code %d -> %s Action: %d", 
@@ -808,7 +808,7 @@ bool Orbiter::GetConfig()
 #ifdef WIN32
 					m_mapEventToSubstitute[make_pair (EventType1, EventID1)] = make_pair (EventType2, EventID2);
 #else
-					m_mapEventToSubstitute[ make_pair<int,int> (EventType1,EventID1) ] = make_pair<int,int> (EventType2,EventID2);
+					m_mapEventToSubstitute[ std::pair<int,int> (EventType1,EventID1) ] = std::pair<int,int> (EventType2,EventID2);
 #endif
 
 					LoggerWrapper::GetInstance()->Write(LV_STATUS, "Added replacement %d,%d = %d,%d",EventType1,EventID1,EventType2,EventID2);
@@ -2841,7 +2841,7 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 #ifdef WIN32
 	map< pair<int, int>, pair<int, int> >::iterator it = m_mapEventToSubstitute.find(make_pair (spEvent->type, iButton));
 #else
-	map< pair<int,int>,pair<int,int> >::iterator it = m_mapEventToSubstitute.find( make_pair<int,int> (spEvent->type,iButton) );
+	map< pair<int,int>,pair<int,int> >::iterator it = m_mapEventToSubstitute.find( std::pair<int,int> (spEvent->type,iButton) );
 #endif
 	if( it!=m_mapEventToSubstitute.end() )
 	{
@@ -2899,7 +2899,7 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 #ifdef WIN32
 				it = m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'H'));
 #else				
-				it = m_mapScanCodeToRemoteButton.find(make_pair<int, char>(spEvent->data.button.m_iKeycode, 'H'));
+				it = m_mapScanCodeToRemoteButton.find(std::pair<int, char>(spEvent->data.button.m_iKeycode, 'H'));
 #endif
 			}
 
@@ -2908,7 +2908,7 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 #ifdef WIN32
 				it = m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'U'));
 #else				
-				it = m_mapScanCodeToRemoteButton.find(make_pair<int, char>(spEvent->data.button.m_iKeycode, 'U'));
+				it = m_mapScanCodeToRemoteButton.find(std::pair<int, char>(spEvent->data.button.m_iKeycode, 'U'));
 #endif
 			}
 
@@ -2923,8 +2923,8 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 				if (m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'D')) != m_mapScanCodeToRemoteButton.end() ||
 					m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'R')) != m_mapScanCodeToRemoteButton.end())
 #else
-				if( m_mapScanCodeToRemoteButton.find( make_pair<int,char> (spEvent->data.button.m_iKeycode, 'D'))!=m_mapScanCodeToRemoteButton.end() ||
-					m_mapScanCodeToRemoteButton.find( make_pair<int,char> (spEvent->data.button.m_iKeycode, 'R'))!=m_mapScanCodeToRemoteButton.end() )
+				if( m_mapScanCodeToRemoteButton.find( std::pair<int,char> (spEvent->data.button.m_iKeycode, 'D'))!=m_mapScanCodeToRemoteButton.end() ||
+					m_mapScanCodeToRemoteButton.find( std::pair<int,char> (spEvent->data.button.m_iKeycode, 'R'))!=m_mapScanCodeToRemoteButton.end() )
 #endif
 				{
 #ifdef DEBUG
@@ -2943,13 +2943,13 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 #ifdef WIN32
 			it = m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'D'));
 #else
-			it = m_mapScanCodeToRemoteButton.find( make_pair<int,char> (spEvent->data.button.m_iKeycode, 'D') );
+			it = m_mapScanCodeToRemoteButton.find( std::pair<int,char> (spEvent->data.button.m_iKeycode, 'D') );
 #endif
 
 #ifdef WIN32
 			map< pair<int, char>, string>::iterator itRepeat = m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'R'));
 #else
-			map< pair<int,char>, string>::iterator itRepeat = m_mapScanCodeToRemoteButton.find( make_pair<int,char> (spEvent->data.button.m_iKeycode, 'R'));
+			map< pair<int,char>, string>::iterator itRepeat = m_mapScanCodeToRemoteButton.find( std::pair<int,char> (spEvent->data.button.m_iKeycode, 'R'));
 #endif
 			if( itRepeat!=m_mapScanCodeToRemoteButton.end() )
 			{
@@ -2964,7 +2964,7 @@ void Orbiter::QueueEventForProcessing( void *eventData )
 #ifdef WIN32
 				m_mapScanCodeToRemoteButton.find(make_pair (spEvent->data.button.m_iKeycode, 'U')) != m_mapScanCodeToRemoteButton.end())
 #else
-				m_mapScanCodeToRemoteButton.find( make_pair<int,char> (spEvent->data.button.m_iKeycode, 'U') )!=m_mapScanCodeToRemoteButton.end() )
+				m_mapScanCodeToRemoteButton.find( std::pair<int,char> (spEvent->data.button.m_iKeycode, 'U') )!=m_mapScanCodeToRemoteButton.end() )
 #endif
 			{
 #ifdef DEBUG
@@ -9411,7 +9411,7 @@ void Orbiter::CMD_Goto_Screen(string sID,int iPK_Screen,int iInterruption,bool b
 #ifdef WIN32
 			m_listPendingGotoScreens.push_back(make_pair (iInterruption, new Message(pMessage)));
 #else
-			m_listPendingGotoScreens.push_back(make_pair<int, Message *>(iInterruption, new Message(pMessage)));
+			m_listPendingGotoScreens.push_back(std::pair<int, Message *>(iInterruption, new Message(pMessage)));
 #endif
 		}
 		return;

@@ -521,7 +521,7 @@ bool DesignObj_Data::Serialize( bool bWriting, char *&pcDataBlock, unsigned long
 #ifdef WIN32
 				mapDgObjects[sObjectID] = make_pair (Col, Row);
 #else
-				mapDgObjects[sObjectID] = make_pair<int,int> (Col,Row);
+				mapDgObjects[sObjectID] = std::pair<int,int> (Col,Row);
 #endif
 			}
 		}
@@ -557,7 +557,7 @@ bool DesignObj_Data::Serialize( bool bWriting, char *&pcDataBlock, unsigned long
 #ifdef WIN32
 						pDesignObj_Data->m_pDesignObj_DataGrid->m_mapChildDgObjects[make_pair (it->second.first, it->second.second)] = pDesignObj_Data;
 #else
-						pDesignObj_Data->m_pDesignObj_DataGrid->m_mapChildDgObjects[ make_pair<int,int> (it->second.first,it->second.second) ] = pDesignObj_Data;
+						pDesignObj_Data->m_pDesignObj_DataGrid->m_mapChildDgObjects[ std::pair<int,int> (it->second.first,it->second.second) ] = pDesignObj_Data;
 #endif
 					}
 				}
@@ -568,7 +568,7 @@ bool DesignObj_Data::Serialize( bool bWriting, char *&pcDataBlock, unsigned long
 					map<string, pair<int,int> >::iterator it=mapDgObjects.find( pDesignObj_Data->m_ObjectID );
 					if( it!=mapDgObjects.end() )
 					{
-						((DesignObj_Generator *) this)->m_mapChildDgObjects[ make_pair<int,int> (it->second.first,it->second.second) ] = pDesignObj_Data;
+						((DesignObj_Generator *) this)->m_mapChildDgObjects[ std::pair<int,int> (it->second.first,it->second.second) ] = pDesignObj_Data;
 					}
 				}
 #endif

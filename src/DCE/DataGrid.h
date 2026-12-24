@@ -168,7 +168,7 @@ This class is ???
 		//used by opengl; the engine will handle cells' graphic objects
 		virtual void DetachGraphics();
 
-		static pair<int,int> CovertColRowType(ColRowType colRowType) { return make_pair<int,int> (colRowType >> 14,colRowType & 0x3FFF); };
+		static pair<int,int> CovertColRowType(ColRowType colRowType) { return std::pair<int,int> (colRowType >> 14,colRowType & 0x3FFF); };
 	};
 }
 

@@ -118,7 +118,7 @@ void IRReceiverBase::GetConfig(DeviceData_Impl *pData)
 #ifdef WIN32
 						(*pMapKeysToMessages)[make_pair (cRemoteLayout, cScreenType)] = pMessage;
 #else
-						(*pMapKeysToMessages)[ make_pair<char,char> (cRemoteLayout,cScreenType) ] = pMessage;
+						(*pMapKeysToMessages)[ std::pair<char,char> (cRemoteLayout,cScreenType) ] = pMessage;
 #endif
 					}
 					if( posSlash<=pos )
@@ -184,14 +184,14 @@ void IRReceiverBase::ReceivedCode(int PK_Device_Remote,const char *pCode,const c
 #ifdef WIN32
 		itMessage = pMapKeysToMessages->find(make_pair (cRemoteLayout, m_cCurrentScreen));
 #else
-		itMessage = pMapKeysToMessages->find(make_pair<char,char> (cRemoteLayout,m_cCurrentScreen) );
+		itMessage = pMapKeysToMessages->find(std::pair<char,char> (cRemoteLayout,m_cCurrentScreen) );
 #endif
 		if (itMessage == pMapKeysToMessages->end())
 		{
 #ifdef WIN32
 			itMessage = pMapKeysToMessages->find(make_pair (cRemoteLayout, 0));
 #else
-			itMessage = pMapKeysToMessages->find(make_pair<char, char>(cRemoteLayout, 0));
+			itMessage = pMapKeysToMessages->find(std::pair<char, char>(cRemoteLayout, 0));
 #endif
 		}
 		if (itMessage == pMapKeysToMessages->end())
@@ -199,7 +199,7 @@ void IRReceiverBase::ReceivedCode(int PK_Device_Remote,const char *pCode,const c
 #ifdef WIN32
 			itMessage = pMapKeysToMessages->find(make_pair (0, m_cCurrentScreen));
 #else
-			itMessage = pMapKeysToMessages->find(make_pair<char, char>(0, m_cCurrentScreen));
+			itMessage = pMapKeysToMessages->find(std::pair<char, char>(0, m_cCurrentScreen));
 #endif
 		}
 		if (itMessage == pMapKeysToMessages->end())
@@ -207,7 +207,7 @@ void IRReceiverBase::ReceivedCode(int PK_Device_Remote,const char *pCode,const c
 #ifdef WIN32
 			itMessage = pMapKeysToMessages->find(make_pair (0, 0));
 #else
-			itMessage = pMapKeysToMessages->find(make_pair<char, char>(0, 0));
+			itMessage = pMapKeysToMessages->find(std::pair<char, char>(0, 0));
 #endif
 		}
 

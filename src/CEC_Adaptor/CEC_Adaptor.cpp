@@ -292,7 +292,7 @@ bool CEC_Adaptor::GetConfig()
 			while(pos<vectCodes[s].size())
 			  {
 			    string sCode = StringUtils::Tokenize(vectCodes[s]," ",pos);
-			    m_mapCodesToButtons[sCode] = make_pair<string,int> (sButton,PK_DeviceRemote);
+			    m_mapCodesToButtons[sCode] = std::pair<string,int> (sButton,PK_DeviceRemote);
 			    LoggerWrapper::GetInstance()->Write(LV_STATUS,"Code: %s will fire button %s",sCode.c_str(),sButton.c_str());
 			  }
 		      }
@@ -396,12 +396,12 @@ m_mapLMCEtoCECcodes[COMMAND_Yellow_CONST] = CEC_USER_CONTROL_CODE_F4_YELLOW; // 
 	    // Local Mode, hard code values to lookup.
 	    // This may be expanded later, but I merely want
 	    // to implement the bare minimum for a direction pad. -tschak
-	    m_mapCodesToButtons["0x0"] = make_pair<string,int>("ok",0);
-	    m_mapCodesToButtons["0x1"] = make_pair<string,int>("up",0);
-	    m_mapCodesToButtons["0x2"] = make_pair<string,int>("down",0);
-	    m_mapCodesToButtons["0x3"] = make_pair<string,int>("left",0);
-	    m_mapCodesToButtons["0x4"] = make_pair<string,int>("right",0);
-	    m_mapCodesToButtons["0xd"] = make_pair<string,int>("back",0);
+	    m_mapCodesToButtons["0x0"] = std::pair<string,int>("ok",0);
+	    m_mapCodesToButtons["0x1"] = std::pair<string,int>("up",0);
+	    m_mapCodesToButtons["0x2"] = std::pair<string,int>("down",0);
+	    m_mapCodesToButtons["0x3"] = std::pair<string,int>("left",0);
+	    m_mapCodesToButtons["0x4"] = std::pair<string,int>("right",0);
+	    m_mapCodesToButtons["0xd"] = std::pair<string,int>("back",0);
 	  }
 
 	g_config.Clear();

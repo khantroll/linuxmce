@@ -124,7 +124,7 @@ bool Tira::GetConfig()
 					while(pos<vectCodes[s].size())
 					{
 						string sCode = StringUtils::Tokenize(vectCodes[s]," ",pos);
-						m_mapCodesToButtons[sCode] = make_pair<string,int> (sButton,pDevice->m_dwPK_Device);
+						m_mapCodesToButtons[sCode] = std::pair<string,int> (sButton,pDevice->m_dwPK_Device);
 						LoggerWrapper::GetInstance()->Write(LV_STATUS,"Code: %s will fire button %s",sCode.c_str(),sButton.c_str());
 					}
 				}

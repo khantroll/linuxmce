@@ -108,7 +108,7 @@ g_PlutoProfiler->Start("RequestDatagridContents");
 g_PlutoProfiler->Stop("RequestDatagridContents");
 	if( m_bCacheGrid )
 		m_pOrbiter->CallMaintenanceInMiliseconds(100,&Orbiter::StartCachingGrid,this,pe_Match_Data);
-	m_PagesCached = make_pair<int,int> (0,0); // Start caching again
+	m_PagesCached = std::pair<int,int> (0,0); // Start caching again
 
 LoggerWrapper::GetInstance()->Write(LV_ACTION, "Orbiter::AcquireGrid orbiter grid %s max row %d max col %d cur row %d cur col %d", m_sGridID.c_str(),m_MaxRow,m_MaxCol,m_GridCurRow,m_GridCurCol);
 #ifdef DEBUG
@@ -222,7 +222,7 @@ g_PlutoProfiler->Stop("send command");
 #ifdef WIN32
 							m_pOrbiter->Renderer()->BackgroundImageLoad(pPath, this, m_pOrbiter->m_dwIDataGridRequestCounter, make_pair (GridCurRow, GridCurCol), pCell, pDataGridTable->CovertColRowType(it->first), !bCache);
 #else
-							m_pOrbiter->Renderer()->BackgroundImageLoad(pPath, this, m_pOrbiter->m_dwIDataGridRequestCounter, make_pair<int, int>(GridCurRow, GridCurCol), pCell, pDataGridTable->CovertColRowType(it->first), !bCache);
+							m_pOrbiter->Renderer()->BackgroundImageLoad(pPath, this, m_pOrbiter->m_dwIDataGridRequestCounter, std::pair<int, int>(GridCurRow, GridCurCol), pCell, pDataGridTable->CovertColRowType(it->first), !bCache);
 #endif // WIN32
 						}
 					}
@@ -302,7 +302,7 @@ DataGridTable *DesignObj_DataGrid::DataGridTable_Get(int CurRow,int CurCol)
 #ifdef WIN32
 		map< pair<int, int>, DataGridTable *>::iterator it = m_mapDataGridTable_Cache.find(make_pair (CurRow, CurCol));
 #else
-		map< pair<int,int>, DataGridTable *>::iterator it=m_mapDataGridTable_Cache.find( make_pair<int,int> (CurRow,CurCol) );
+		map< pair<int,int>, DataGridTable *>::iterator it=m_mapDataGridTable_Cache.find( std::pair<int,int> (CurRow,CurCol) );
 #endif
 		if( it==m_mapDataGridTable_Cache.end() )
 			return NULL;
@@ -318,7 +318,7 @@ void DesignObj_DataGrid::DataGridTable_Set(DataGridTable *pDataGridTable,int Cur
 #ifdef WIN32
 	map< pair<int, int>, DataGridTable *>::iterator it = m_mapDataGridTable_Cache.find(make_pair (CurRow, CurCol));
 #else
-	map< pair<int,int>, DataGridTable *>::iterator it=m_mapDataGridTable_Cache.find( make_pair<int,int> (CurRow,CurCol) );
+	map< pair<int,int>, DataGridTable *>::iterator it=m_mapDataGridTable_Cache.find( std::pair<int,int> (CurRow,CurCol) );
 #endif
 	if( it!=m_mapDataGridTable_Cache.end() )
 	{
@@ -330,7 +330,7 @@ void DesignObj_DataGrid::DataGridTable_Set(DataGridTable *pDataGridTable,int Cur
 #ifdef WIN32
 	m_mapDataGridTable_Cache[make_pair (CurRow, CurCol)] = pDataGridTable;
 #else
-	m_mapDataGridTable_Cache[ make_pair<int,int> (CurRow,CurCol) ] = pDataGridTable;
+	m_mapDataGridTable_Cache[ std::pair<int,int> (CurRow,CurCol) ] = pDataGridTable;
 #endif
 	if( CurRow==m_GridCurRow && CurCol==m_GridCurCol )
 		m_pDataGridTable_Current = pDataGridTable;
@@ -356,8 +356,8 @@ void DesignObj_DataGrid::DataGridTable_Set(DataGridTable *pDataGridTable,int Cur
 	for(map< pair<int,int>, DataGridTable *>::iterator itm=m_mapDataGridTable_Cache.begin();itm!=m_mapDataGridTable_Cache.end();++itm)
 		delete itm->second;
 	m_mapDataGridTable_Cache.clear();
-	m_PagesCached = make_pair<int,int> (0,0);
-	m_CurrentLocation = make_pair<int,int> (0,0);
+	m_PagesCached = std::pair<int,int> (0,0);
+	m_CurrentLocation = std::pair<int,int> (0,0);
 }
 
 void DesignObj_DataGrid::CacheGrid()
@@ -371,7 +371,7 @@ void DesignObj_DataGrid::CacheGrid()
 #ifdef WIN32
 		m_CurrentLocation = make_pair (m_GridCurRow, m_GridCurCol);
 #else
-		m_CurrentLocation = make_pair<int,int> (m_GridCurRow,m_GridCurCol);
+		m_CurrentLocation = std::pair<int,int> (m_GridCurRow,m_GridCurCol);
 #endif
 	}
 	else if( m_PagesCached.first==DIRECTION_Down_CONST && m_PagesCached.second>=m_mapNumberOfPagesToCache[DIRECTION_Down_CONST] )
@@ -381,7 +381,7 @@ void DesignObj_DataGrid::CacheGrid()
 #ifdef WIN32
 		m_CurrentLocation = make_pair (m_GridCurRow, m_GridCurCol);
 #else
-		m_CurrentLocation = make_pair<int,int> (m_GridCurRow,m_GridCurCol);
+		m_CurrentLocation = std::pair<int,int> (m_GridCurRow,m_GridCurCol);
 #endif
 	}
 	else if( m_PagesCached.first==DIRECTION_Right_CONST && m_PagesCached.second>=m_mapNumberOfPagesToCache[DIRECTION_Right_CONST] )
@@ -391,7 +391,7 @@ void DesignObj_DataGrid::CacheGrid()
 #ifdef WIN32
 		m_CurrentLocation = make_pair (m_GridCurRow, m_GridCurCol);
 #else
-		m_CurrentLocation = make_pair<int,int> (m_GridCurRow,m_GridCurCol);
+		m_CurrentLocation = std::pair<int,int> (m_GridCurRow,m_GridCurCol);
 #endif
 	}
 	else if( m_PagesCached.first==DIRECTION_Up_CONST && m_PagesCached.second>=m_mapNumberOfPagesToCache[DIRECTION_Up_CONST] )
@@ -401,7 +401,7 @@ void DesignObj_DataGrid::CacheGrid()
 #ifdef WIN32
 		m_CurrentLocation = make_pair (m_GridCurRow, m_GridCurCol);
 #else
-		m_CurrentLocation = make_pair<int,int> (m_GridCurRow,m_GridCurCol);
+		m_CurrentLocation = std::pair<int,int> (m_GridCurRow,m_GridCurCol);
 #endif
 	}
 	else if( m_PagesCached.first==DIRECTION_Left_CONST && m_PagesCached.second>=m_mapNumberOfPagesToCache[DIRECTION_Left_CONST] )

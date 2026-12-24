@@ -73,7 +73,7 @@ public:
 #ifdef WIN32
 			m_MapProfiles[pName] = make_pair (tStart, 0);
 #else
-			m_MapProfiles[pName] = make_pair<LARGE_INTEGER, int>(tStart, 0);
+			m_MapProfiles[pName] = std::pair<LARGE_INTEGER, int>(tStart, 0);
 #endif
 		}
 		else if( it->second.first.QuadPart!=0 )

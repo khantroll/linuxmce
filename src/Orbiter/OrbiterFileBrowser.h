@@ -51,7 +51,7 @@ public:
 	map<int,string> m_mapUsernames;
 
 	int m_mapRemoteID_Device_Find(int RemoteID)	{ map<int,int>::iterator it = m_mapRemoteID_Device.find(RemoteID); return it==m_mapRemoteID_Device.end() ? 0 : (*it).second; }
-	pair<int,int> m_mapRemoteControls_Find(string sSerialNumber) { map<string, pair<int,int> >::iterator it = m_mapRemoteControls.find(sSerialNumber); return it==m_mapRemoteControls.end() ? make_pair<int,int> (0,0) : (*it).second; }
+	pair<int,int> m_mapRemoteControls_Find(string sSerialNumber) { map<string, pair<int,int> >::iterator it = m_mapRemoteControls.find(sSerialNumber); return it==m_mapRemoteControls.end() ? std::pair<int,int> (0,0) : (*it).second; }
 	string m_mapUsernames_Find(int PK_Users)	{ map<int,string>::iterator it = m_mapUsernames.find(PK_Users); return it==m_mapUsernames.end() ? "" : (*it).second; }
 
 

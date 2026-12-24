@@ -1100,7 +1100,7 @@ int k=2;
 
 			// If we have a mask file, only check in the changes in that file
 			if( g_GlobalConfig.m_mapMaskedChanges.size() &&
-					g_GlobalConfig.m_mapMaskedChanges.find( make_pair<string,string> (m_pRepository->Name_get()+":"+m_sName,pChangedRow->GetWhereClause()) )
+					g_GlobalConfig.m_mapMaskedChanges.find( std::pair<string,string> (m_pRepository->Name_get()+":"+m_sName,pChangedRow->GetWhereClause()) )
 					== g_GlobalConfig.m_mapMaskedChanges.end() )
 				continue;
 
