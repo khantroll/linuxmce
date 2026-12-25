@@ -1,4 +1,4 @@
-vdr-plugin-svdrpservice (1.0.0-5~bionic1) unstable; urgency=medium
+vdr-plugin-svdrpservice (1.0.0-5~bionic1~focal1) unstable; urgency=medium
 
   * Now supporting the /etc/vdr/conf.d mechanism
 

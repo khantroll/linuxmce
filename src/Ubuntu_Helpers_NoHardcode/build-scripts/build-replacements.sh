@@ -367,9 +367,10 @@ function Build_Replacements_ubuntu_focal
 	#Package: vdr-iptv
 	Build_Replacement_Package iptv external/vdr/iptv-2.2.1
 
-	if [[ "$arch" != "armhf" ]]; then
-		Build_Replacement_Package softhddevice external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812
-	fi
+	# softhddevice 0.6.1rc1 (2015) uses legacy FFmpeg 3.x vdpau_render_state / PIX_FMT_VDPAU_* API removed in FFmpeg 4.2 (focal)
+	#if [[ "$arch" != "armhf" ]]; then
+	#	Build_Replacement_Package softhddevice external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812
+	#fi
 
 	#Package: ruby1.8-1.8.7.375
 	Build_Replacement_Package ruby1.8 ubuntu/ruby1.8-1.8.7.375

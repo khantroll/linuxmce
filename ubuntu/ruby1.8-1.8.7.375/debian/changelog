@@ -1,4 +1,4 @@
-ruby1.8 (1:1.8.7.375-1bbox2lmce1) unstable; urgency=medium
+ruby1.8 (1:1.8.7.375-1bbox2lmce1~focal1) unstable; urgency=medium
 
   * add gcc-4.8 as possible depends
 

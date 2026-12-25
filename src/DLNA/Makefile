@@ -20,9 +20,9 @@ sources = Main.cpp DLNA.cpp $(Gen_Dev_Files)
 #<-dceag-mh-e->
 
 CXXFLAGS +=
-CPPFLAGS += -I/usr/include/qt4/ 
+CPPFLAGS += -I/usr/include/x86_64-linux-gnu/qt5 -I/usr/include/x86_64-linux-gnu/qt5/QtCore -I/usr/include/x86_64-linux-gnu/qt5/QtNetwork -I/usr/include/x86_64-linux-gnu/qt5/QtGui -fPIC
 LDFLAGS +=
-XTRALDLIBS = -lmysqlclient -lQtGui -lQtCore -lHUpnp -lHUpnpAv -lpluto_main -lQtNetwork
+XTRALDLIBS = -lmysqlclient -lQt5Gui -lQt5Core -lHUpnp -lHUpnpAv -lpluto_main -lQt5Network
 
 Gen_Dev_Files +=
 sources += DLNAEngine.cpp LMCERenderer.cpp LMCERendererConnectionManager.cpp moc_LMCERenderer.cpp
@@ -40,7 +40,7 @@ bin: DLNA
 so: DLNA.so
 
 moc_LMCERenderer.cpp:
-	QT_SELECT=4 moc -o moc_LMCERenderer.cpp LMCERenderer.h
+	QT_SELECT=5 moc -o moc_LMCERenderer.cpp LMCERenderer.h
 
 DLNA.so: $(sources:.cpp=.o)
 	$(CXX) -shared -o $(MYNAME).so $(call cpath,$+) $(LDFLAGS) $(LDLIBS)

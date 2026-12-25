@@ -12,6 +12,14 @@
 #include "SIP_Thread.h"
 #include <lpconfig.h>
 #include <linphonecore.h>
+/* liblinphone >= 3.7 (Ubuntu 20.04 ships 3.12) marks deprecated API with
+   LINPHONE_DEPRECATED and adds a domain argument to the auth callback and
+   linphone_auth_info_new(). Its display callbacks take const char *. */
+#ifdef LINPHONE_DEPRECATED
+#define LINPHONE_312_API
+#undef LINPHONE_CONST
+#define LINPHONE_CONST const
+#endif
 #include "DCE/Logger.h"
 #include "DCE/DCEConfig.h"
 using namespace DCE;
@@ -34,7 +42,11 @@ static void call_state_changed(LinphoneCore *linphoneCore, LinphoneCall *call, L
 static void call_received(LinphoneCore *linphoneCore, const char *from);
 static void bye_received(LinphoneCore *linphoneCore, const char *from);
 #endif
+#ifdef LINPHONE_312_API
+static void auth_requested(LinphoneCore *linphoneCore, const char *realm, const char *username, const char *domain);
+#else
 static void auth_requested(LinphoneCore *linphoneCore, const char *realm, const char *username);
+#endif
 static void display_something(LinphoneCore * linphoneCore, LINPHONE_CONST char *something);
 static void display_url(LinphoneCore * linphoneCore, LINPHONE_CONST char *something, LINPHONE_CONST char *url);
 static void display_warning (LinphoneCore * linphoneCore, LINPHONE_CONST char *something);
@@ -299,7 +311,11 @@ static void bye_received(LinphoneCore *linphoneCore, const char *from)
 	LS_DropCall_nolock(); // lock is already taken in LS_Main_Loop
 }
 #endif
+#ifdef LINPHONE_312_API
+static void auth_requested(LinphoneCore *linphoneCore, const char *realm, const char *username, const char *domain)
+#else
 static void auth_requested(LinphoneCore *linphoneCore, const char *realm, const char *username)
+#endif
 {
 	func_enter("callback: auth_requested");
 	LoggerWrapper::GetInstance()->Write(LV_STATUS, "SimplePhone: Authorisation requested, realm: '%s', username '%s'", realm, username);
@@ -314,7 +330,11 @@ static void auth_requested(LinphoneCore *linphoneCore, const char *realm, const 
 	LS_Auth_Realm = realm;
 	LS_Auth_Received = 1;
 	
+#ifdef LINPHONE_312_API
+	LS_pLinphoneAuthInfo = linphone_auth_info_new(username, NULL, LS_pSimplePhone->GetPassword().c_str(), NULL, realm, NULL);
+#else
 	LS_pLinphoneAuthInfo = linphone_auth_info_new(username, NULL, LS_pSimplePhone->GetPassword().c_str(), NULL, realm);
+#endif
 	func_exit("callback: auth_requested");
 }
 static void display_something(LinphoneCore * linphoneCore, LINPHONE_CONST char *something)

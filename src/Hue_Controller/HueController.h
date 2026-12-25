@@ -20,8 +20,8 @@
 #include "Gen_Devices/HueControllerBase.h"
 //<-dceag-d-e->
 #include <QObject>
-#include <qjson/serializer.h>
-#include <qjson/parser.h>
+#include <QJsonDocument>
+#include <QJsonParseError>
 #include <QNetworkAccessManager>
 #include <QVariant>
 #include <QTimer>

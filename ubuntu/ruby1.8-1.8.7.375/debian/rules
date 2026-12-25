@@ -27,7 +27,7 @@ CC = $(gcc46) # see #674541; same version must be in Depends of ruby1.8-dev
 else
 CC = gcc
 endif
-CFLAGS += -fno-strict-aliasing -g
+CFLAGS += -fno-strict-aliasing -fwrapv -g
 CXXFLAGS += -fno-strict-aliasing -g
 ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
 	CFLAGS += -g -O0

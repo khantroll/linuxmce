@@ -226,3 +226,13 @@ libxcb-icccm4-dev
 libxcb-keysyms1-dev
 libxcb-ewmh-dev
 libqt5opengl5-dev
+python-is-python2
+libx11-xcb-dev
+libxcb-glx0-dev
+libxcb-randr0-dev
+i965-va-driver
+vdpau-driver-all
+unzip
+asterisk
+libncurses5
+dh-python

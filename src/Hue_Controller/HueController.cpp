@@ -26,13 +26,13 @@ using namespace DCE;
 //<-dceag-d-e->
 
 #include <QDebug>
-#include <qjson/parser.h>
-#include <qjson/serializer.h>
+#include <QJsonDocument>
+#include <QJsonParseError>
 #include <qnetworkreply.h>
 #include <qnetworkrequest.h>
 #include <qeventloop.h>
 #include <QVariantMap>
-#include <Qt/qapplication.h>
+#include <QCoreApplication>
 #include <QStringList>
 #include <huecontrollerhardware.h>
 #include <huebulb.h>
@@ -131,12 +131,13 @@ bool HueController::checkLinkButton(){
     respWait.exec();
 
     QByteArray setupResponse = setupReply->readAll();
-    QJson::Parser parser;
-    bool ok=false;
+    QJsonParseError jsonErr;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(setupResponse, &jsonErr);
+    bool ok = (jsonErr.error == QJsonParseError::NoError && !jsonDoc.isNull());
     //    setupResponse.remove(0,1);
     //    setupResponse.remove(setupResponse.length()-1, 1);
 
-    QVariantMap res = parser.parse(setupResponse, &ok).toMap();
+    QVariantMap res = jsonDoc.toVariant().toMap();
 
     if(!ok){
         //  qDebug() << "Bad Link Button Response response";
@@ -187,8 +188,7 @@ bool HueController::setupController(int controllerIndex){
     QVariantMap setupParams;
     installationTag.prepend("LinuxMCE-");
     setupParams.insert("devicetype",installationTag);
-    QJson::Serializer serializer;
-    QByteArray dat = serializer.serialize(setupParams);
+    QByteArray dat = QJsonDocument::fromVariant(setupParams).toJson(QJsonDocument::Compact);
     QNetworkAccessManager *setupManager = new QNetworkAccessManager;
     QNetworkRequest setupReq(setupUrl);
     QNetworkReply * setupReply = setupManager->post(setupReq,dat);
@@ -198,12 +198,13 @@ bool HueController::setupController(int controllerIndex){
 
     QByteArray setupResponse = setupReply->readAll();
     qDebug() << "Recieved Response";
-    QJson::Parser parser;
-    bool ok=false;
     setupResponse.remove(0,1);
     setupResponse.remove(setupResponse.length()-1, 1);
 
-    QVariantMap res = parser.parse(setupResponse, &ok).toMap();
+    QJsonParseError jsonErr;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(setupResponse, &jsonErr);
+    bool ok = (jsonErr.error == QJsonParseError::NoError && !jsonDoc.isNull());
+    QVariantMap res = jsonDoc.toVariant().toMap();
 
     if(!ok){
         qDebug() << "Bad response";
@@ -826,9 +827,8 @@ void HueController::downloadConfigResponse(QNetworkReply*){
     qDebug() << " Got DataStore Response " ;
     QNetworkReply* r = qobject_cast<QNetworkReply*>(sender());
     qDebug() << r->size();
-    QJson::Parser parser;
-    bool ok;
-    QVariant p = parser.parse(r->readAll(), &ok);
+    QJsonParseError jsonErr;
+    QVariant p = QJsonDocument::fromJson(r->readAll(), &jsonErr).toVariant();
     qDebug() << p;
 
 }
@@ -945,9 +945,10 @@ bool HueController::downloadControllerConfig(QUrl deviceIp)
     int deviceIndex = index;
     QByteArray rep = rt->readAll();
     qDebug() << rep;
-    QJson::Parser * parser  = new QJson::Parser();
-    bool ok=true;
-    QVariantMap p = parser->parse(rep, &ok).toMap();
+    QJsonParseError jsonErr;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(rep, &jsonErr);
+    bool ok = (jsonErr.error == QJsonParseError::NoError && !jsonDoc.isNull());
+    QVariantMap p = jsonDoc.toVariant().toMap();
 
     if(p.size()==0)
     {
@@ -1066,9 +1067,9 @@ void HueController::checkLightInformation()
     respWait.exec();
     // qDebug() << Q_FUNC_INFO;
    qDebug() << Q_FUNC_INFO <<  QDateTime::currentDateTime() << " processing status " ;
-    QJson::Parser parser;
-    bool ok=false;
-    QVariantMap p = parser.parse(rt->readAll(), &ok).toMap();
+    QJsonParseError jsonErr;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(rt->readAll(), &jsonErr);
+    QVariantMap p = jsonDoc.toVariant().toMap();
     //  qDebug() << p.keys();
     foreach(HueBulb*b, hueBulbs){
 
@@ -1238,8 +1239,7 @@ void HueController::sendCommandMessage()
     }
 
     QNetworkRequest pr(cmdQueue.at(0)->target);
-    QJson::Serializer serializer;
-    QByteArray serialized = serializer.serialize(cmdQueue.at(0)->parameters);
+    QByteArray serialized = QJsonDocument::fromVariant(cmdQueue.at(0)->parameters).toJson(QJsonDocument::Compact);
     LoggerWrapper::GetInstance()->Write(LV_STATUS, "Sending Message:: %s ",cmdQueue.at(0)->target.toString().toStdString().c_str(), cmdQueue.at(0)->parameters.toString().toStdString().c_str());
     QEventLoop respWait;
     QObject::connect(commandManager, SIGNAL(finished(QNetworkReply*)), &respWait, SLOT(quit()));

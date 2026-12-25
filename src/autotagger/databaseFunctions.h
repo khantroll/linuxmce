@@ -13,8 +13,10 @@
 #define DATABASEFUNCTIONS_H
 #include <autotagger.h>
 #include <mysql/mysql.h>
+#if QT_VERSION < QT_VERSION_CHECK(5, 0, 0)
 #include <QMYSQLDriver>
 #include <qsql_mysql.h>
+#endif
 
 
 class databaseFunctions: public QObject

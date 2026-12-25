@@ -19,7 +19,7 @@ Gen_Dev_Files = $(GENDEV)/Advanced_IP_CameraBase.cpp
 sources = Main.cpp Advanced_IP_Camera.cpp $(Gen_Dev_Files)
 #<-dceag-mh-e->
 
-CXXFLAGS += -DWITH_OPENSSL
+CXXFLAGS += -DWITH_OPENSSL -UDEBUG
 CPPFLAGS_SOAP =  -Ionvif -I/usr/share/gsoap -I/usr/share/gsoap/plugin -I/usr/share/gsoap/import -Iopenssl
 CPPFLAGS += -Ionvif -I/usr/share/gsoap -I/usr/share/gsoap/plugin -I/usr/share/gsoap/import -Iopenssl
 LDFLAGS +=
@@ -29,19 +29,19 @@ Gen_Dev_Files +=
 sources += EventMethod.cpp CameraDevice.cpp OnvifDevice.cpp URLAccessDevice.cpp onvif/soapDeviceBindingProxy.cpp onvif/soapPTZBindingProxy.cpp onvif/soapMediaBindingProxy.cpp onvif/soapC.cpp gsoap/duration.cpp gsoap/wsseapi.cpp gsoap/mecevp.cpp gsoap/wsaapi.cpp gsoap/smdevp.cpp
 
 gsoap/duration.cpp:
-	cp /usr/share/gsoap/custom/duration.c gsoap/duration.cpp
+	mkdir -p gsoap && cp /usr/share/gsoap/custom/duration.c gsoap/duration.cpp
 
 gsoap/wsseapi.cpp:
-	cp /usr/share/gsoap/plugin/wsseapi.* gsoap/.
+	mkdir -p gsoap && cp /usr/share/gsoap/plugin/wsseapi.* gsoap/.
 
 gsoap/wsaapi.cpp:
-	cp /usr/share/gsoap/plugin/wsaapi.c gsoap/wsaapi.cpp
+	mkdir -p gsoap && cp /usr/share/gsoap/plugin/wsaapi.c gsoap/wsaapi.cpp
 
 gsoap/mecevp.cpp:
-	cp /usr/share/gsoap/plugin/mecevp.c gsoap/mecevp.cpp
+	mkdir -p gsoap && cp /usr/share/gsoap/plugin/mecevp.c gsoap/mecevp.cpp
 
 gsoap/smdevp.cpp:
-	cp /usr/share/gsoap/plugin/smdevp.c gsoap/smdevp.cpp
+	mkdir -p gsoap && cp /usr/share/gsoap/plugin/smdevp.c gsoap/smdevp.cpp
 
 gsoap/%.o:
 	$(CXX) -c $(CPPFLAGS_SOAP) $(CXXFLAGS) $< -o $@ gsoap/$*.cpp

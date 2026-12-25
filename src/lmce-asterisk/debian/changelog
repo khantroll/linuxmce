@@ -1,4 +1,4 @@
-lmce-asterisk (0+0.3.5-1) unstable; urgency=low
+lmce-asterisk (0+0.3.5-1~focal1) unstable; urgency=low
 
   * update configs for chan_sccp-v4.2
   * add new reload command so phone register on boot

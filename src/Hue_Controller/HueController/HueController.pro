@@ -11,11 +11,9 @@ CONFIG   +=sharedlib
 CONFIG += console
 CONFIG -= app_bundle
 TEMPLATE = app
-INCLUDEPATH += /usr/include/qjson/ \
-    ../../ \
+INCLUDEPATH += ../../ \
     ../../DCE/
 
-LIBS += -lqjson
 DESTDIR=../../bin
 SOURCES += ../Main.cpp \
     ../../PlutoUtils/uuencode.cpp \

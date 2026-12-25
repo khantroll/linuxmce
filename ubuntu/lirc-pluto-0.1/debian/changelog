@@ -1,4 +1,4 @@
-lirc-pluto (0.1.2) unstable; urgency=low
+lirc-pluto (0.1.2~focal1) unstable; urgency=low
 
   * Updated dependencies
 

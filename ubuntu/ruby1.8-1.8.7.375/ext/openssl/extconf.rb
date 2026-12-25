@@ -44,6 +44,11 @@ if $mingw
   have_library("gdi32")
 end
 result = have_header("openssl/ssl.h")
+# OpenSSL 1.1+ removed opaque struct access & CRYPTO_LOCK_*; skip ext/openssl on OpenSSL 1.1+
+if !have_macro("CRYPTO_LOCK_X509_CRL", "openssl/crypto.h")
+  Logging::message "=== OpenSSL 1.1+ detected; skipping legacy ruby1.8 ext/openssl ===\n"
+  exit
+end
 result &&= %w[crypto libeay32].any? {|lib| have_library(lib, "OpenSSL_add_all_digests")}
 result &&= %w[ssl ssleay32].any? {|lib| have_library(lib, "SSL_library_init")}
 if !result

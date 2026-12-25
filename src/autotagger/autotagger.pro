@@ -8,7 +8,7 @@ QT       += core network xml sql
 
 INCLUDEPATH = /usr/include/mysql/ /usr/include/qjson/
 
-LIBS += -lqjson
+lessThan(QT_MAJOR_VERSION, 5): LIBS += -lqjson
 
 TARGET = ../bin/linuxmceTag
 #target.path = /usr/pluto/bin

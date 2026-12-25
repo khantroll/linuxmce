@@ -12,7 +12,23 @@
 #include <autotagger.h>
 #include <film.h>
 #include <QVariant>
+#if QT_VERSION >= QT_VERSION_CHECK(5, 0, 0)
+#include <QJsonDocument>
+#include <QJsonParseError>
+namespace QJson {
+class Parser {
+public:
+    QVariant parse(const QByteArray &json, bool *ok = 0) {
+        QJsonParseError err;
+        QJsonDocument doc = QJsonDocument::fromJson(json, &err);
+        if (ok) *ok = (err.error == QJsonParseError::NoError);
+        return doc.toVariant();
+    }
+};
+}
+#else
 #include <qjson/parser.h>
+#endif
 
 
 film::film(QObject *parent){

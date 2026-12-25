@@ -1,3 +1,7 @@
+%begin %{
+/* SWIG 4.0 emits (rb_gvar_setter_t*)NULL which does not exist in Ruby 1.8 headers */
+typedef void rb_gvar_setter_t;
+%}
 %module Ruby_Generic_Serial_Device
 
 %{

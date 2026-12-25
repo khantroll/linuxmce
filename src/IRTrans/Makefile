@@ -56,7 +56,7 @@ IRTrans.so: $(sources:.cpp=.o) $(Csources:.c=.o) $(ccf-o)
 	./post_make.sh $@
 		
 IRTrans: $(sources:.cpp=.o) $(Csources:.c=.o) $(ccf-o)
-	$(CXX) -o $(MYNAME) $(call cpath,$+) $(LDFLAGS) $(LDLIBS)
+	$(CXX) -no-pie -o $(MYNAME) $(call cpath,$+) $(LDFLAGS) $(LDLIBS)
 	cp $@ ../bin
 	./post_make.sh $@
 

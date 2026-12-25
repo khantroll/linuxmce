@@ -1,4 +1,4 @@
-pthsem (2.0.8-1~lucid2) lucid; urgency=low
+pthsem (2.0.8-1~lucid2~focal1) lucid; urgency=low
 
   * Adjusted for PPA
 

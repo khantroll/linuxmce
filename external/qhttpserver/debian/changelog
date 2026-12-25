@@ -1,4 +1,4 @@
-qhttpserver (0.1.0~lmce1) precise; urgency=medium
+qhttpserver (0.1.0~lmce1~focal1) precise; urgency=medium
 
   * Build for LinuxMCE
 

@@ -543,6 +543,7 @@ int64_t cDvbHdFfDevice::GetSTC(void)
     }
     else
     {
+#ifdef AUDIO_GET_PTS
         if (fd_audio >= 0) {
             uint64_t pts;
             if (ioctl(fd_audio, AUDIO_GET_PTS, &pts) == -1) {
@@ -552,6 +553,7 @@ int64_t cDvbHdFfDevice::GetSTC(void)
             //printf("audio PTS %lld\n", pts);
             return pts;
         }
+#endif
     }
     return -1;
 }

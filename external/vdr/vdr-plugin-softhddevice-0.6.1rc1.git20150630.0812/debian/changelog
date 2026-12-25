@@ -1,4 +1,4 @@
-vdr-plugin-softhddevice (1:0.6.1rc1.git20150630.0812-1lmce0~precise) precise; urgency=medium
+vdr-plugin-softhddevice (1:0.6.1rc1.git20150630.0812-1lmce0~precise~focal1) precise; urgency=medium
 
   * Enable VA-API option
 

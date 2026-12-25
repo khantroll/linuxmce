@@ -1,4 +1,4 @@
-chan-sccp-b (4.2.0-4lmce1) unstable; urgency=medium
+chan-sccp-b (4.2.0-4lmce1~focal1) unstable; urgency=medium
 
   * fix version creation data so pkg builds reliably
 

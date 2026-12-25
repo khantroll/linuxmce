@@ -1,4 +1,4 @@
-vdrnfofs (0.5-3lmce) lucid; urgency=low
+vdrnfofs (0.5-3lmce~focal1) lucid; urgency=low
 
   * Add creation of id3 files along side the mpg files so LinuxMCE reads
     metadata

@@ -1,4 +1,4 @@
-openzwave (1.3.1224-lmce2) unstable; urgency=low
+openzwave (1.3.1224-lmce2-focal1) unstable; urgency=low
 
   * adding upgrade and failed-upgrade as choices for postrm
 

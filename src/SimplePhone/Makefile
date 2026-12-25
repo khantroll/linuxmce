@@ -21,8 +21,16 @@ sources = Main.cpp SimplePhone.cpp $(Gen_Dev_Files)
 
 CXXFLAGS += $(shell pkg-config --cflags glib-2.0 linphone)
 CPPFLAGS += $(shell pkg-config --cflags glib-2.0 linphone) -DHAVE_CONFIG_H -DLINPHONE_CONST=$(LINPHONE_CONST)
+# Ubuntu 20.04 ships liblinphone 3.12, whose linphone.pc leaves Cflags empty and
+# omits -llinphone, while the headers live in /usr/include/linphone.
+ifeq ($(shell pkg-config --cflags linphone),)
+CPPFLAGS += -I/usr/include/linphone
+endif
 LDFLAGS += $(shell pkg-config --libs-only-L glib-2.0 linphone)
 XTRALDLIBS = $(shell pkg-config --libs-only-l glib-2.0 linphone)
+ifeq ($(shell pkg-config --libs-only-l linphone | grep -c -- -llinphone),0)
+XTRALDLIBS += -llinphone
+endif
 
 Gen_Dev_Files +=
 sources += SIP_Thread.cpp

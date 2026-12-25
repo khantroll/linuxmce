@@ -1,4 +1,4 @@
-motion (3.2.12+git20150610-lmce2) unstable; urgency=medium
+motion (3.2.12+git20150610-lmce2~focal1) unstable; urgency=medium
 
   * Fix up bad sysconf directory
 

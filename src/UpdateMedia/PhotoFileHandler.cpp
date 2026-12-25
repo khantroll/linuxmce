@@ -24,6 +24,7 @@ using namespace std;
 #include <fileref.h>
 
 #include <exiv2/image.hpp>
+#include <exiv2/error.hpp>
 #include <exiv2/exif.hpp>
 #include <exiv2/iptc.hpp>
 #include <exiv2/convert.hpp>
@@ -157,7 +158,7 @@ bool PhotoFileHandler::SaveAttributes(PlutoMediaAttributes *pPlutoMediaAttribute
 			} else {
 				LoggerWrapper::GetInstance()->Write(LV_STATUS, "# PhotoFileHandler::SaveAttributes: unable to open file");
 			}
-		} catch (Exiv2::AnyError& e) {
+		} catch (Exiv2::Error& e) {
 			LoggerWrapper::GetInstance()->Write(LV_WARNING, "# PhotoFileHandler::SaveAttributes() Exiv::AnyError: %s",  e.what());
 		}
 	}
@@ -217,7 +218,7 @@ bool PhotoFileHandler::RemoveAttribute(int nTagType, string sValue, PlutoMediaAt
 				image->setIptcData(iptcData);
 				image->writeMetadata();
 			}
-		} catch (Exiv2::AnyError& e) {
+		} catch (Exiv2::Error& e) {
 			LoggerWrapper::GetInstance()->Write(LV_WARNING, "# PhotoFileHandler::RemoveAttributes() Exiv::AnyError: %s",  e.what());
 		}
 	}
@@ -379,7 +380,7 @@ void PhotoFileHandler::getTagsFromFile(string sFilename, multimap<int,string>& m
 				}
 			}
 		}
-	} catch (Exiv2::AnyError& e) {
+	} catch (Exiv2::Error& e) {
 		LoggerWrapper::GetInstance()->Write(LV_WARNING, "# PhotoFileHandler::getTagsFromFile() Exiv::AnyError: %s", e.what());
 	}
 }

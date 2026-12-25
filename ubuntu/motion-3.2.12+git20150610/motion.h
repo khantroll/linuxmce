@@ -19,6 +19,9 @@
 /* Includes */
 #ifdef HAVE_MYSQL
 #include <mysql.h>
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+typedef bool my_bool;
+#endif
 #endif
 
 #ifdef HAVE_SQLITE3
