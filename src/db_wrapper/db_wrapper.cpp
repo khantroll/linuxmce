@@ -508,7 +508,11 @@ void db_wrapper_thread_end()
 #include "db_wrapper.h"
 DB_LINK* db_wrapper_init(DB_LINK *db_link)
 {
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 	DB_LINK *result = mysql_init(db_link);
 	if( result )
 	{

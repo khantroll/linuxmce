@@ -54,7 +54,11 @@ public:
 	DatabaseInfo( string db_host, string db_user, string db_pass, string db_name, int db_port )
 	{
 		// Establishing database connection			  	
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+		bool reconnect = true;
+#else
 		my_bool reconnect = true;
+#endif
 		m_pDB = mysql_init(NULL);
 		mysql_options(m_pDB, MYSQL_OPT_RECONNECT, &reconnect);
 		if ( mysql_real_connect( m_pDB, db_host.c_str(), db_user.c_str(), db_pass.c_str(), db_name.c_str(), db_port, NULL, 0 ) == NULL )

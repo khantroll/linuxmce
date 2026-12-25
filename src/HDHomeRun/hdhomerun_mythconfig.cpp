@@ -625,7 +625,11 @@ static int myth_scan(const char *pID, const char *pTuner)
 
 static int MySqlConnect(char *ip,char *user,char *password,char *database)
 {
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 	if( !g_pMySQL )
 		g_pMySQL = mysql_init(NULL);
 

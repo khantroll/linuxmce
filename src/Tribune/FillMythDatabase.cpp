@@ -412,7 +412,11 @@ void UpdateProgram(string programid){
 int main(int argc, char *argv[]){
 
 	string hosttribune="localhost",usertribune="root",passwdtribune="",dbtribune="pluto_tribune";
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 
 	mysqltribune=mysql_init(NULL);
 	mysql_options(mysqltribune, MYSQL_OPT_RECONNECT, &reconnect);

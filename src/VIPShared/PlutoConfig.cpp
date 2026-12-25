@@ -147,7 +147,11 @@ string PlutoConfig::GetSetting(const char *Token,char *Buffer,char *Default)
 #ifdef USE_MYSQL
 bool PlutoConfig::MysqlConnect(bool bReset)
 {
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 	PLUTO_SAFETY_LOCK(ms,m_MySqlMutex);
 
 	if( bReset )

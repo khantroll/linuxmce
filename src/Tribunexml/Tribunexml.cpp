@@ -669,7 +669,11 @@ int main(int argc, char *argv[]){
 	MYSQL *mysqlmyth,*mysqltribune;
 	MYSQL_RES *mresmyth,*mrestribune;
 	MYSQL_ROW rowmyth,rowtribune;
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 	mysqlmyth=mysql_init(NULL);
 	mysql_options(mysqlmyth, MYSQL_OPT_RECONNECT, &reconnect);
 	mysqltribune=mysql_init(NULL);

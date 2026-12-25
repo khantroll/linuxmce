@@ -83,7 +83,11 @@ int main(int argc, char **argv) {
 	}
 
 	bool isConnected = false;
+#if defined(MYSQL_VERSION_ID) && MYSQL_VERSION_ID >= 80000 && !defined(MARIADB_BASE_VERSION)
+	bool reconnect = true;
+#else
 	my_bool reconnect = true;
+#endif
 	MYSQL mysql;
 	mysql_init(&mysql);
 	mysql_options(&mysql, MYSQL_OPT_RECONNECT, &reconnect);
