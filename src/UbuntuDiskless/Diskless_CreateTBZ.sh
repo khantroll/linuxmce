@@ -493,6 +493,7 @@ MD_Install_Packages () {
 			[[ "xenial" == "$TARGET_RELEASE" ]] && TARGET_KVER_LTS_HES=""
 			[[ "bionic" == "$TARGET_RELEASE" ]] && TARGET_KVER_LTS_HES=""
 			[[ "focal" == "$TARGET_RELEASE" ]] && TARGET_KVER_LTS_HES=""
+			[[ "jammy" == "$TARGET_RELEASE" ]] && TARGET_KVER_LTS_HES=""
 			echo "LTS_HES=$TARGET_KVER_LTS_HES" >> $TEMP_DIR/etc/pluto.conf
 			LC_ALL=C chroot "$TEMP_DIR" apt-get -y install linux-headers-generic"$TARGET_KVER_LTS_HES"
 			VerifyExitCode "Install linux headers package failed"
@@ -852,6 +853,11 @@ for TARGET in "$TARGET_TYPES" ; do
 					;;
 				focal)
 					TARGET_DISTRO_ID=25
+					TARGET_REPO_DISTRO_SRC=24
+					TARGET_REPO_LMCE_SRC=25
+					;;
+				jammy)
+					TARGET_DISTRO_ID=26
 					TARGET_REPO_DISTRO_SRC=24
 					TARGET_REPO_LMCE_SRC=25
 					;;

@@ -13,6 +13,7 @@ GetCurrentDistro() {
 		xenial) CurDistro="23" ;;
 		bionic) CurDistro="24" ;;
 		focal) CurDistro="25" ;;
+		jammy) CurDistro="26" ;;
 		wheezy) CurDistro="19" ;;
 		jessie) CurDistro="22" ;;
 		stretch) : ;;

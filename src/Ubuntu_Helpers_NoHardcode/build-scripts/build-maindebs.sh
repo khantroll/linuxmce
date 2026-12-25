@@ -181,6 +181,23 @@ function build_main_debs() {
 							: ;;
 					esac
 					;;
+				"jammy")
+					Distro_ID="26"
+					RepositorySource=25
+					Main_Version='2.0.0.51.'
+					exclude_list=$exclude_list,673,674 # lmce game player - fails to build
+					exclude_list=$exclude_list,682,683 # mame - fails to build
+					exclude_list=$exclude_list,879,881 # qorbiter android - no sdk/ndk
+					exclude_list=$exclude_list,721,722 # dpms monitor - never work anyways
+					exclude_list=$exclude_list,826,827 # ago-control bridge
+					case "${arch}" in
+						"armhf")
+							exclude_list=$exclude_list,452,453 # IRTrans - no armhf .so
+							: ;;
+						"amd64")
+							: ;;
+					esac
+					;;
 			esac
 			;;
 		"raspbian")
