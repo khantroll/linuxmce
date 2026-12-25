@@ -50,6 +50,11 @@ case "${flavor}" in
                                 RepositorySource=25
 				Main_Version="2.0.0.49."
                                 ;;
+                        "focal")
+                                Distro_ID="25"
+                                RepositorySource=25
+				Main_Version="2.0.0.50."
+                                ;;
                 esac
                 ;;
         "raspbian")

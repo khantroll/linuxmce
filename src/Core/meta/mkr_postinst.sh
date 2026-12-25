@@ -15,7 +15,7 @@ echo "UPDATE user SET Create_view_priv = 'Y', Show_view_priv = 'Y', \
 
 # Raise max char limit on php.ini
 PHP_CONFIG_FILE=
-for cand in /etc/php/7.2/apache2/php.ini /etc/php/7.0/apache2/php.ini /etc/php5/apache2/php.ini; do
+for cand in /etc/php/7.4/apache2/php.ini /etc/php/7.2/apache2/php.ini /etc/php/7.0/apache2/php.ini /etc/php5/apache2/php.ini; do
 	if [[ -e "$cand" ]]; then
 		PHP_CONFIG_FILE="$cand"
 		break

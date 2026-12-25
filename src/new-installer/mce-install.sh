@@ -586,6 +586,9 @@ Setup_Pluto_Conf () {
 		"bionic")
 			PK_DISTRO=24
 			;;
+		"focal")
+			PK_DISTRO=25
+			;;
 	esac
 
 
@@ -847,7 +850,7 @@ VideoDriverSetup () {
 }
 
 addAdditionalTTYStart () {
-	if [[ "$DISTRO" == "xenial" ]] || [[ "$DISTRO" == "bionic" ]]; then
+	if [[ "$DISTRO" == "xenial" ]] || [[ "$DISTRO" == "bionic" ]] || [[ "$DISTRO" == "focal" ]]; then
 		if [[ -f /etc/default/grub ]] && ! grep -q 'net.ifnames=0' /etc/default/grub; then
 			sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 net.ifnames=0 biosdevname=0"/' /etc/default/grub
 			update-grub || true

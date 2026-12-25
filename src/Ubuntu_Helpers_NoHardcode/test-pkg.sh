@@ -45,6 +45,10 @@ case "${flavor}" in
                                 Distro_ID="24"
                                 RepositorySource=25
                                 ;;
+                        "focal")
+                                Distro_ID="25"
+                                RepositorySource=25
+                                ;;
                 esac
                 ;;
         "raspbian")

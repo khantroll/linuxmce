@@ -32,13 +32,23 @@ if ! BlacklistConfFiles "$MyCnf" ;then
 		skip-external-locking
 		innodb-flush-log-at-trx-commit = 2
 		bind-address=0.0.0.0
+		# MySQL 5.7 (16.04) defaults to strict mode with ONLY_FULL_GROUP_BY; LinuxMCE queries were written for the permissive mode of MySQL 5.5 (14.04)
+		sql_mode=""
+		EOF
+
+	if mysqld --version 2>/dev/null | grep -qE 'Ver 8\.'; then
+		cat <<-EOF >> /etc/mysql/conf.d/lmce.cnf
+		default-authentication-plugin=mysql_native_password
+t	skip-log-bin
+		EOF
+	else
+		cat <<-EOF >> /etc/mysql/conf.d/lmce.cnf
 		query_cache_limit=16M
 		query_cache_size=128M
 		# MySQL 5.7 (16.04) turned the cache off by default; LinuxMCE startup makes thousands of small queries
 		query_cache_type=1
-		# MySQL 5.7 (16.04) defaults to strict mode with ONLY_FULL_GROUP_BY; LinuxMCE queries were written for the permissive mode of MySQL 5.5 (14.04)
-		sql_mode=""
 		EOF
+	fi
 
 	# Restart MySQL first so /etc/mysql/conf.d/lmce.cnf (sql_mode="") is active on MySQL 5.7+
 	service mysql restart

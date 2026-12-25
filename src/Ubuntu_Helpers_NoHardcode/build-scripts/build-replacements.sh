@@ -342,6 +342,46 @@ function Build_Replacements_ubuntu_trusty
 	Build_Replacement_Package myth ubuntu/mythtv-0.27.5+fixes.20150921.fbd5ef3
 }
 
+function Build_Replacements_ubuntu_focal
+{
+	mkdir -pv "$replacements_dir"
+
+	#Package: vdr-2.2.0
+	Build_Replacement_Package vdr external/vdr/vdr-2.2.0
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/vdr/vdr-dev_*deb
+
+	#Package: vdr-plugin-svdrpservice is needed by remotetimers
+	Build_Replacement_Package vdr-plugin-svdrpservice external/vdr/vdr-plugin-svdrpservice-1.0.0
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/vdr/svdrpservice-dev_*.deb
+
+	#Package: vdr-remotetimers-1.0.2
+	Build_Replacement_Package vdr-plugin-remotetimers external/vdr/remotetimers-1.0.2
+
+	#Package: vdr-streamdev
+	Build_Replacement_Package vdr-plugin-streamdev external/vdr/vdr-plugin-streamdev-d66c635a80b312e2e7277a8fe10f500b05317acd
+
+	#Package: vdr-xineliboutput
+	Build_Replacement_Package xineliboutput external/vdr/xineliboutput-fd21e7a0936b984e76eb01c308ccc5a811c68918
+	cp ${svn_dir}/${svn_branch_name}/external/vdr/*xine*.deb "${replacements_dir}"
+
+	#Package: vdr-iptv
+	Build_Replacement_Package iptv external/vdr/iptv-2.2.1
+
+	if [[ "$arch" != "armhf" ]]; then
+		Build_Replacement_Package softhddevice external/vdr/vdr-plugin-softhddevice-0.6.1rc1.git20150630.0812
+	fi
+
+	#Package: ruby1.8-1.8.7.375
+	Build_Replacement_Package ruby1.8 ubuntu/ruby1.8-1.8.7.375
+	dpkg -i ${svn_dir}/${svn_branch_name}/ubuntu/ruby*dev*deb ${svn_dir}/${svn_branch_name}/ubuntu/libruby1.8_*deb
+	cp ${svn_dir}/${svn_branch_name}/ubuntu/ri*1.8*.deb "${replacements_dir}"
+
+	# shairport (AirPlay Audio)
+	Build_Replacement_Package shairport ubuntu/shairport-0.05
+
+	# libhupnp / libhupnp-av require Qt4, removed in Ubuntu 20.04 (focal).
+}
+
 function Build_Replacements_ubuntu_bionic
 {
 	mkdir -pv "$replacements_dir"
