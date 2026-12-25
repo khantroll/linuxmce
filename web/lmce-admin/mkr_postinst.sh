@@ -39,6 +39,7 @@ mkdir -p /home/pluto/floorplans
 chmod -R 777 /home/pluto/floorplans
 chown -R www-data.www-data /home/pluto/floorplans
 rm -f /var/www/lmce-admin/floorplans 2>/dev/null
+mkdir -p /usr/pluto/orbiter
 [[ -e /usr/pluto/orbiter/floorplans ]] || ln -sn /home/pluto/floorplans /usr/pluto/orbiter/floorplans
 [[ -e /var/www/lmce-admin/floorplans ]] || ln -sn /usr/pluto/orbiter/floorplans/ /var/www/lmce-admin/
 

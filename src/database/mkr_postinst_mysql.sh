@@ -40,10 +40,13 @@ if ! BlacklistConfFiles "$MyCnf" ;then
 		sql_mode=""
 		EOF
 
+	# Restart MySQL first so /etc/mysql/conf.d/lmce.cnf (sql_mode="") is active on MySQL 5.7+
+	service mysql restart
+
+	Q="CREATE USER IF NOT EXISTS 'root'@'127.0.0.1' IDENTIFIED BY '';"
+	mysql $MYSQL_DB_CRED -e "$Q"
 	Q="GRANT ALL PRIVILEGES ON pluto_main.* to 'root'@'127.0.0.1';"
 	mysql $MYSQL_DB_CRED -e "$Q"
 	Q="FLUSH PRIVILEGES;"
 	mysql $MYSQL_DB_CRED -e "$Q"
-
-	service mysql restart
 fi

@@ -29,13 +29,9 @@ DROP DATABASE IF EXISTS asteriskcdrdb;
 -- Set LinuxMCE user privileges to asterisk databases
 -- Create LinuxMCE user @same time if not exists 
 --
-GRANT ALL PRIVILEGES ON asterisk.* TO asteriskuser@localhost;
-
---
--- Reset LinuxMCE db user password to default if maybe still set to freepbx default
---
-USE mysql;
-UPDATE user SET password=PASSWORD('lmce') WHERE User='asteriskuser';
+CREATE USER IF NOT EXISTS 'asteriskuser'@'localhost' IDENTIFIED BY 'lmce';
+ALTER USER 'asteriskuser'@'localhost' IDENTIFIED BY 'lmce';
+GRANT ALL PRIVILEGES ON asterisk.* TO 'asteriskuser'@'localhost';
 FLUSH PRIVILEGES;
 
 --
