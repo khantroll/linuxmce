@@ -23,7 +23,7 @@ configure: configure-stamp
 configure-stamp:
 	dh_testdir
 	# Add here commands to configure the package.
-	./configure --enable-debug
+	./configure --enable-debug CPPFLAGS="-DAST_MODULE_SELF_SYM=__internal_chan_sccp_self -DASTMM_LIBC=ASTMM_IGNORE"
 	touch configure-stamp
 
 

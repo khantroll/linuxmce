@@ -12,7 +12,9 @@
 
 #include <asterisk.h>
 
+#ifdef ASTERISK_FILE_VERSION
 ASTERISK_FILE_VERSION(__FILE__, "$Revision: 6268 $");
+#endif
 #include <asterisk/channel.h>
 #include <asterisk/bridge.h>
 #include <asterisk/core_unreal.h>

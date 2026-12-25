@@ -1629,7 +1629,9 @@ EXITFUNC:
 		}
 		channel->pbx_callid_created = callid_created;
 	} else if (callid) {
+#ifdef ASTERISK_FILE_VERSION
 		ast_callid_unref(callid);
+#endif
 	}
 	return result_ast_channel;
 }
@@ -2043,7 +2045,7 @@ static int sccp_wrapper_asterisk113_callerid_name(constChannelPtr channel, char 
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_caller(pbx_chan)->id.name.str && strlen(ast_channel_caller(pbx_chan)->id.name.str) > 0) {
-		*cid_name = strdup(ast_channel_caller(pbx_chan)->id.name.str);
+		*cid_name = ast_strdup(ast_channel_caller(pbx_chan)->id.name.str);
 		return 1;
 	}
 
@@ -2060,7 +2062,7 @@ static int sccp_wrapper_asterisk113_callerid_number(constChannelPtr channel, cha
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_caller(pbx_chan)->id.number.str && strlen(ast_channel_caller(pbx_chan)->id.number.str) > 0) {
-		*cid_number = strdup(ast_channel_caller(pbx_chan)->id.number.str);
+		*cid_number = ast_strdup(ast_channel_caller(pbx_chan)->id.number.str);
 		return 1;
 	}
 
@@ -2092,7 +2094,7 @@ static int sccp_wrapper_asterisk113_callerid_ani(constChannelPtr channel, char *
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_caller(pbx_chan)->ani.number.valid && ast_channel_caller(pbx_chan)->ani.number.str && strlen(ast_channel_caller(pbx_chan)->ani.number.str) > 0) {
-		*cid_ani = strdup(ast_channel_caller(pbx_chan)->ani.number.str);
+		*cid_ani = ast_strdup(ast_channel_caller(pbx_chan)->ani.number.str);
 		return 1;
 	}
 
@@ -2109,7 +2111,7 @@ static int sccp_wrapper_asterisk113_callerid_subaddr(constChannelPtr channel, ch
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_caller(pbx_chan)->id.subaddress.valid && ast_channel_caller(pbx_chan)->id.subaddress.str && strlen(ast_channel_caller(pbx_chan)->id.subaddress.str) > 0) {
-		*cid_subaddr = strdup(ast_channel_caller(pbx_chan)->id.subaddress.str);
+		*cid_subaddr = ast_strdup(ast_channel_caller(pbx_chan)->id.subaddress.str);
 		return 1;
 	}
 
@@ -2126,7 +2128,7 @@ static int sccp_wrapper_asterisk113_callerid_dnid(constChannelPtr channel, char 
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_dialed(pbx_chan)->number.str && strlen(ast_channel_dialed(pbx_chan)->number.str) > 0) {
-		*cid_dnid = strdup(ast_channel_dialed(pbx_chan)->number.str);
+		*cid_dnid = ast_strdup(ast_channel_dialed(pbx_chan)->number.str);
 		return 1;
 	}
 
@@ -2143,7 +2145,7 @@ static int sccp_wrapper_asterisk113_callerid_rdnis(constChannelPtr channel, char
 	PBX_CHANNEL_TYPE *pbx_chan = channel->owner;
 
 	if (ast_channel_redirecting(pbx_chan)->from.number.valid && ast_channel_redirecting(pbx_chan)->from.number.str && strlen(ast_channel_redirecting(pbx_chan)->from.number.str) > 0) {
-		*cid_rdnis = strdup(ast_channel_redirecting(pbx_chan)->from.number.str);
+		*cid_rdnis = ast_strdup(ast_channel_redirecting(pbx_chan)->from.number.str);
 		return 1;
 	}
 
@@ -3684,7 +3686,11 @@ static const __attribute__ ((unused))
 struct ast_module_info *ast_module_info = &__mod_info;
 #else
 
+#ifdef ASTERISK_FILE_VERSION
 AST_MODULE_INFO(ASTERISK_GPL_KEY, AST_MODFLAG_LOAD_ORDER, SCCP_VERSIONSTR,.load = load_module,.unload = unload_module,.reload = module_reload,.load_pri = AST_MODPRI_DEFAULT,.nonoptreq = "chan_local");
+#else
+AST_MODULE_INFO(ASTERISK_GPL_KEY, AST_MODFLAG_LOAD_ORDER, SCCP_VERSIONSTR,.load = load_module,.unload = unload_module,.reload = module_reload,.load_pri = AST_MODPRI_DEFAULT);
+#endif
 #endif
 
 PBX_CHANNEL_TYPE *sccp_search_remotepeer_locked(int (*const found_cb) (PBX_CHANNEL_TYPE * c, void *data), void *data)
