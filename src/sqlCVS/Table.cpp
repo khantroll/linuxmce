@@ -2024,7 +2024,20 @@ bool Table::Dump( SerializeableStrings &str )
 		FieldCount++;
 
 		for( size_t s=0;s<6;++s )
-			str.m_vectString.push_back( row[s] ? row[s] : NULL_TOKEN );
+		{
+			string val = row[s] ? row[s] : NULL_TOKEN;
+			if( s == 5 )
+			{
+				size_t dg = val.find("DEFAULT_GENERATED");
+				if( dg != string::npos )
+				{
+					val.erase(dg, 17);
+					while( !val.empty() && val[0] == ' ' ) val.erase(0, 1);
+					while( !val.empty() && val[val.size() - 1] == ' ' ) val.erase(val.size() - 1, 1);
+				}
+			}
+			str.m_vectString.push_back( val );
+		}
 	}
 
 	sSQL.str( "" );

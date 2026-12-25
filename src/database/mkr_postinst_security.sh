@@ -12,10 +12,10 @@ if [ $PROCESS = "install" ]; then
 	
 	/usr/pluto/bin/Debug_LogKernelModules.sh "$0" || :
 	
-	Q="GRANT ALL PRIVILEGES ON pluto_security.* TO 'plutosecurity'@'localhost';"
+	Q="CREATE USER IF NOT EXISTS 'plutosecurity'@'localhost' IDENTIFIED BY ''; GRANT ALL PRIVILEGES ON pluto_security.* TO 'plutosecurity'@'localhost';"
 	mysql $MYSQL_DB_CRED -e "$Q"
 	
-	Q="GRANT ALL PRIVILEGES ON pluto_security.* TO '$MySqlUser'@'127.0.0.1' IDENTIFIED BY '$MySqlPassword';"
+	Q="CREATE USER IF NOT EXISTS '$MySqlUser'@'127.0.0.1' IDENTIFIED BY '$MySqlPassword'; GRANT ALL PRIVILEGES ON pluto_security.* TO '$MySqlUser'@'127.0.0.1';"
 	mysql $MYSQL_DB_CRED -e "$Q"
 	
 	Q="FLUSH PRIVILEGES;"

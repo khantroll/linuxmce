@@ -298,7 +298,7 @@ if [ ! -e /etc/ssl/certs/server.crt ]; then
 cd /tmp
 cat > config <<EOF
 [ req ]
-default_bits           = 1024
+default_bits           = 2048
 default_keyfile        = server.csr
 distinguished_name     = req_distinguished_name
 prompt                 = no
@@ -310,7 +310,7 @@ CN                     = LinuxMCE
 EOF
 
 #create cert encryption key
-openssl genrsa -des3 -passout pass:password -out server.key.enc 1024 
+openssl genrsa -des3 -passout pass:password -out server.key.enc 2048 
 openssl rsa -in server.key.enc -passin pass:password -out server.key
 
 #create cert request

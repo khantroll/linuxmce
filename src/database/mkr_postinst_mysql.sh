@@ -39,7 +39,7 @@ if ! BlacklistConfFiles "$MyCnf" ;then
 	if mysqld --version 2>/dev/null | grep -qE 'Ver 8\.'; then
 		cat <<-EOF >> /etc/mysql/conf.d/lmce.cnf
 		default-authentication-plugin=mysql_native_password
-t	skip-log-bin
+		skip-log-bin
 		EOF
 	else
 		cat <<-EOF >> /etc/mysql/conf.d/lmce.cnf

@@ -930,6 +930,16 @@ void Repository::ImportTable(string sTableName,SerializeableStrings &str,size_t 
 		string sIndex = str.m_vectString[pos++];
 		string sDefault = str.m_vectString[pos++];
 		string sExtra = str.m_vectString[pos++];
+		// MySQL 8.0 DESCRIBE/SHOW COLUMNS emits "DEFAULT_GENERATED" in Extra, which is invalid in CREATE TABLE
+		{
+			size_t dg = sExtra.find("DEFAULT_GENERATED");
+			if (dg != string::npos)
+			{
+				sExtra.erase(dg, 17);
+				while (!sExtra.empty() && sExtra[0] == ' ') sExtra.erase(0, 1);
+				while (!sExtra.empty() && sExtra[sExtra.size() - 1] == ' ') sExtra.erase(sExtra.size() - 1, 1);
+			}
+		}
 
 		// don't add a psc_mod field that has the default set to NULL
 		// a psc_mod defaulting to NULL didn't exist in the original table to begin with
@@ -963,7 +973,7 @@ void Repository::ImportTable(string sTableName,SerializeableStrings &str,size_t 
 			if (sDefault == "CURRENT_TIMESTAMP")
 			{
 				sQuotedDefault = "CURRENT_TIMESTAMP";
-				if( sField=="psc_mod" )
+				if( sField=="psc_mod" && sExtra.find("on update") == string::npos )
 					sQuotedDefault += " on update CURRENT_TIMESTAMP";
 			}
 			else

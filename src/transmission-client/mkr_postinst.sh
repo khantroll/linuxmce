@@ -41,9 +41,9 @@ mysql -e "CREATE DATABASE IF NOT EXISTS $DBName;"
 mysql -e "CREATE TABLE IF NOT EXISTS Torrent_Links (Link_ID int NOT NULL AUTO_INCREMENT, Torrent_Location TEXT NOT NULL, Rar_File VARCHAR(250) NULL, Link_Location TEXT NOT NULL, Link_Name VARCHAR(100), Link_Type VARCHAR(10) NOT NULL, Link_Status VARCHAR(10) NULL, PRIMARY KEY (Link_ID));" $DBName
 
 #Adding the user
-mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'localhost' IDENTIFIED BY '';"
-mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'127.0.0.1' IDENTIFIED BY '';"
-mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'192.168.80.%' IDENTIFIED BY '';"
+mysql -e "CREATE USER IF NOT EXISTS 'transmission'@'localhost' IDENTIFIED BY ''; GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'localhost';"
+mysql -e "CREATE USER IF NOT EXISTS 'transmission'@'127.0.0.1' IDENTIFIED BY ''; GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'127.0.0.1';"
+mysql -e "CREATE USER IF NOT EXISTS 'transmission'@'192.168.80.%' IDENTIFIED BY ''; GRANT SELECT, INSERT, UPDATE, DELETE ON $DBName.* TO 'transmission'@'192.168.80.%';"
 mysql -e "FLUSH PRIVILEGES;"
 
 
