@@ -11,6 +11,11 @@
 
 #include <config.h>
 #include "common.h"
+#if defined(__has_include)
+#if __has_include(<asterisk/mwi.h>)
+#include <asterisk/mwi.h>
+#endif
+#endif
 #include "sccp_mwi.h"
 #include "sccp_device.h"
 #include "sccp_channel.h"

@@ -143,7 +143,7 @@ class dbObject {
 	* Destroys the object
 	*/
 	function destroy() {
-		unset( $this );
+		// unset($this) is a fatal error on PHP 7.1+; nothing to free here
 	}
 	
 	/**

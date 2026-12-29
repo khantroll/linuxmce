@@ -181,7 +181,7 @@ HServerService::HActionInvokes HServerService::createActionInvokes()
             continue;
         }
 
-        QString signature = mm.signature();
+        QString signature = QString::fromLatin1(mm.methodSignature());
         signature = signature.left(signature.indexOf('('));
 
         Q_ASSERT(!retVal.contains(signature));

@@ -308,3 +308,26 @@ if (!function_exists('ereg')) {
 		return $r === null ? false : $r;
 	}
 }
+
+/* ---------------- PHP 8 (Ubuntu 22.04+) removals - LinuxMCE revival, OMB 2026-12-28 ---------------- */
+if (!defined('E_NONE')) define('E_NONE', 0);	/* never a real PHP constant; PHP 7 read it as 0 with a notice */
+if (!function_exists('get_magic_quotes_gpc'))     { function get_magic_quotes_gpc() { return false; } }
+if (!function_exists('get_magic_quotes_runtime')) { function get_magic_quotes_runtime() { return false; } }
+if (!function_exists('set_magic_quotes_runtime')) { function set_magic_quotes_runtime($v) { return false; } }
+if (!function_exists('each')) {
+	function each(&$arr) {
+		$key = key($arr);
+		if ($key === null) return false;
+		$val = current($arr);
+		next($arr);
+		return array(1 => $val, 'value' => $val, 0 => $key, 'key' => $key);
+	}
+}
+if (!function_exists('create_function')) {
+	function create_function($args, $code) {
+		static $n = 0;
+		$name = '_lmce_lambda_' . (++$n);
+		eval('function ' . $name . '(' . $args . ') {' . $code . '}');
+		return $name;
+	}
+}

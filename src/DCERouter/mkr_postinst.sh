@@ -31,8 +31,16 @@ mkdir -p /tftpboot/pxelinux.cfg
 [[ -f /usr/lib/syslinux/modules/bios/ldlinux.c32 ]] && cp /usr/lib/syslinux/modules/bios/ldlinux.c32 /tftpboot || :
 
 # update atftp entry in inet.d
-update-inetd --remove tftp
-update-inetd --group BOOT --add "tftp        dgram   udp wait    nobody /usr/sbin/tcpd /usr/sbin/in.tftpd --tftpd-timeout 300 --retry-timeout 5     --mcast-port 1758 --mcast-addr 239.255.0.0-255 --maxthread 100 --verbose=5 --no-blksize /tftpboot"
+# Ubuntu 22.04+ ships no inetd/update-inetd; atftpd runs as its own service there,
+# so give it the same options via /etc/default/atftpd instead.
+if command -v update-inetd >/dev/null 2>&1; then
+	update-inetd --remove tftp
+	update-inetd --group BOOT --add "tftp        dgram   udp wait    nobody /usr/sbin/tcpd /usr/sbin/in.tftpd --tftpd-timeout 300 --retry-timeout 5     --mcast-port 1758 --mcast-addr 239.255.0.0-255 --maxthread 100 --verbose=5 --no-blksize /tftpboot"
+elif [[ -f /etc/default/atftpd ]]; then
+	sed -i -e "s|^USE_INETD=.*|USE_INETD=false|" -e "s|^OPTIONS=.*|OPTIONS=\"--port 69 --tftpd-timeout 300 --retry-timeout 5 --mcast-port 1758 --mcast-addr 239.255.0.0-255 --maxthread 100 --verbose=5 --no-blksize /tftpboot\"|" /etc/default/atftpd
+	systemctl enable atftpd >/dev/null 2>&1 || :
+	systemctl restart atftpd >/dev/null 2>&1 || :
+fi
 
 bash_flag="# Pluto - bash root prompt"
 bash_prompt="$bash_flag

@@ -198,6 +198,12 @@ sccp_value_changed_t sccp_config_checkButton(void *buttonconfig_head, int index,
 
 #include "sccp_config_entries.hh"
 
+/* LinuxMCE revival (OMB 2026-12-28): Asterisk 18's asterisk.h poisons strtok().
+ * Map it to the reentrant strtok_r() with a per-thread save pointer; same results. */
+static __thread char *lmce_strtok_saveptr;
+#undef strtok
+#define strtok(s, d) strtok_r((s), (d), &lmce_strtok_saveptr)
+
 /*!
  * \brief SCCP Config Option Struct
  */

@@ -134,7 +134,7 @@ function login($output,$dbADO) {
 
 							exec('cat '.$GLOBALS['pluto.conf'].' | grep -v -E "^#|^$" ',$retArray);
 							foreach ($retArray as $comf){
-								parse_str(preg_replace('/ ?= ?/','=',$comf));
+								parse_str(preg_replace('/ ?= ?/','=',$comf), $_lmce_ps); extract($_lmce_ps);
 							}
 							if(isset($remote) && $remote==$_SESSION['password']){
 								// search for an user who can modify installation

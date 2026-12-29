@@ -368,7 +368,7 @@ class ADODB_mysql extends ADOConnection {
 		return $this->_connect($argHostname, $argUsername, $argPassword, $argDatabasename);
 	}
 	
- 	function &MetaColumns($table) 
+ 	function &MetaColumns($table, $upper=true) 
 	{
 	
 		if ($this->metaColumnsSQL) {

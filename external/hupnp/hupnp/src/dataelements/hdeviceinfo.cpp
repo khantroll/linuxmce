@@ -21,6 +21,7 @@
 
 #include "hdeviceinfo.h"
 #include "hdeviceinfo_p.h"
+#include <QtCore/QScopedPointer>
 
 namespace Herqq
 {

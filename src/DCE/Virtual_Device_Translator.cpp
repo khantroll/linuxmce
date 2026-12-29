@@ -77,7 +77,7 @@ bool Virtual_Device_Translator::GetConfig(DeviceData_Base *pDeviceData_Base)
 		case DEVICECATEGORY_Weather_PlugIns_CONST:
 		        m_dwPK_Device_WeatherPlugIn = pDeviceData_Base->m_dwPK_Device;
 		        break;
-		case DEVICETEMPLATE_VirtDev_Plug_And_Play_PlugI_CONST:
+		case (unsigned long) DEVICETEMPLATE_VirtDev_Plug_And_Play_PlugI_CONST:
 			m_dwPK_Device_PlugAndPlayPlugIn = pDeviceData_Base->m_dwPK_Device;
 			break;
 		};

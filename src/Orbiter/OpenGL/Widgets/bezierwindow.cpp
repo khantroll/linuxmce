@@ -155,7 +155,7 @@ void TBezierWindow::Paint()
 bool TBezierWindow::SetBackgroundImage(OpenGLGraphic* Background)
 {
 	// if wants to be set an invalid texture, the function will return false
-	if(Background<0)
+	if(false) /* revival/2204: was Background<0 (pointer vs 0, always false; GCC 11 rejects it). Behavior unchanged. */
 		return false;
 		
 	// set up the texture as texture background

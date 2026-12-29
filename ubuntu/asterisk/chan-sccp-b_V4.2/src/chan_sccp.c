@@ -1,3 +1,5 @@
+char SCCP_VERSIONSTR[300];
+char SCCP_REVISIONSTR[30];
 
 /*!
  * \file        chan_sccp.c
@@ -44,6 +46,12 @@
 #include "sccp_devstate.h"
 #include "revision.h"
 #include <signal.h>
+
+/* LinuxMCE revival (OMB 2026-12-28): Asterisk 18's asterisk.h poisons strtok().
+ * Map it to the reentrant strtok_r() with a per-thread save pointer; same results. */
+static __thread char *lmce_strtok_saveptr;
+#undef strtok
+#define strtok(s, d) strtok_r((s), (d), &lmce_strtok_saveptr)
 
 SCCP_FILE_VERSION(__FILE__, "$Revision: 6265 $");
 

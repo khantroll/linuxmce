@@ -26,10 +26,14 @@ LDFLAGS +=
 XTRALDLIBS = -lcurl -lmysqlclient -lgsoap++ -lgsoapssl++ -lssl -lcrypto
 
 Gen_Dev_Files +=
-sources += EventMethod.cpp CameraDevice.cpp OnvifDevice.cpp URLAccessDevice.cpp onvif/soapDeviceBindingProxy.cpp onvif/soapPTZBindingProxy.cpp onvif/soapMediaBindingProxy.cpp onvif/soapC.cpp gsoap/duration.cpp gsoap/wsseapi.cpp gsoap/mecevp.cpp gsoap/wsaapi.cpp gsoap/smdevp.cpp
+sources += EventMethod.cpp CameraDevice.cpp OnvifDevice.cpp URLAccessDevice.cpp onvif/soapDeviceBindingProxy.cpp onvif/soapPTZBindingProxy.cpp onvif/soapMediaBindingProxy.cpp onvif/soapC.cpp gsoap/duration.cpp gsoap/struct_timeval.cpp gsoap/wsseapi.cpp gsoap/mecevp.cpp gsoap/wsaapi.cpp gsoap/smdevp.cpp
 
 gsoap/duration.cpp:
 	mkdir -p gsoap && cp /usr/share/gsoap/custom/duration.c gsoap/duration.cpp
+
+# revival/2204: gSOAP 2.8.117 wsse/wsu map xsd__dateTime to struct timeval
+gsoap/struct_timeval.cpp:
+	mkdir -p gsoap && cp /usr/share/gsoap/custom/struct_timeval.c gsoap/struct_timeval.cpp
 
 gsoap/wsseapi.cpp:
 	mkdir -p gsoap && cp /usr/share/gsoap/plugin/wsseapi.* gsoap/.
@@ -89,7 +93,9 @@ onvif-get:
 	wsdl2h -P -x -I/usr/share/gsoap/WS -o onvif/onvif.h https://www.onvif.org/ver10/device/wsdl/devicemgmt.wsdl https://www.onvif.org/ver20/ptz/wsdl/ptz.wsdl https://www.onvif.org/ver10/media/wsdl/media.wsdl
 	sed -i '/#import "wsa5\.h"/a#import "wsse.h"' onvif/onvif.h
 
-onvif-gen: onvif-get
+# revival/2204: generate from the onvif.h kept in the tree (offline, reproducible);
+# run "make onvif-get" by hand to refresh onvif.h from onvif.org.
+onvif-gen:
 	soapcpp2 -j -C -I/usr/share/gsoap -I/usr/share/gsoap/import -d onvif -i onvif/onvif.h
 
-onvif: onvif-get onvif-gen
+onvif: onvif-gen

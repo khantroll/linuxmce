@@ -16,7 +16,7 @@ function internet_radio($output,$mediadbADO,$dbADO) {
 	// check pluto.conf
 	exec('cat '.$accessFile.' | grep -v -E "^#|^$" ',$retArray);	
 	foreach ($retArray as $comf){
-		parse_str($comf);
+		parse_str($comf, $_lmce_ps); extract($_lmce_ps);
 	}		
 	
 	#define vars what later will be overwritten

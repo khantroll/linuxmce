@@ -7,7 +7,15 @@ Index: logitechmediaserver-7.8.1/source/vendor/CPAN/buildme.sh
          PERL_518=$PERL_BIN
          ;;
 -    "5.20")
-+    "5.20"|"5.22"|"5.26"|"5.30")
++    "5.20"|"5.22"|"5.26"|"5.30"|"5.34")
          PERL_520=$PERL_BIN
          ;;
      *)
+@@ -422,6 +422,7 @@ function build {
+             # because it takes so damn long on slow platforms
+             if [ ! -f build/lib/libicudata_s.a ]; then
+                 tar zxvf icu4c-4_6-src.tgz
++                sed -i 's/if (position > 0)/if (position != NULL)/g' icu/source/i18n/uspoof.cpp
+                 cd icu/source
+                 if [ $OS = 'Darwin' ]; then
+                     ICUFLAGS="$FLAGS $OSX_ARCH $OSX_FLAGS -DU_USING_ICU_NAMESPACE=0 -DU_CHARSET_IS_UTF8=1" # faster code for native UTF-8 systems

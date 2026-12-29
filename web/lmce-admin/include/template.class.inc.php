@@ -460,7 +460,7 @@ function setTemplateFileType($type) {
   function displayContent(){
   	
 	$GLOBALS['server_end_time']=getmicrotime();			
-	parse_str($_SERVER['QUERY_STRING']);
+	parse_str($_SERVER['QUERY_STRING'], $_lmce_ps); extract($_lmce_ps);
 	if(isset($section) && $GLOBALS['save_loading_time']!=''){
 		$loadingTime=round(($GLOBALS['server_end_time']-$GLOBALS['server_start_time']),3);
 		$loadingTimeToLog=$section."\t".$loadingTime."\t".$_SERVER['QUERY_STRING'];

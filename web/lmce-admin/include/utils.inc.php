@@ -2678,7 +2678,7 @@ function PortForHumans($device,$deviceNames)
 	if (strstr($devname, "ttyS") === $devname)
 	{
 		$devid = substr($devname, 4);
-		if ($devid{0} === "_")
+		if ($devid[0] === "_")
 		{
 			# it's a virtual serial port
 			list($PK_Device, $number) = split("_", substr($devid, 1));
@@ -5429,7 +5429,7 @@ function pickDeviceTemplate($categoryID, $manufacturerID,$returnValue,$defaultAl
 	includeLangFile('deviceTemplatePicker.lang.php');
 
 	$from=@$_REQUEST['from'];
-	parse_str($from);
+	parse_str($from, $_lmce_ps); extract($_lmce_ps);
 
 	if(isset($type) && $type!=''){
 		$restrictToCategory=$categoryID;

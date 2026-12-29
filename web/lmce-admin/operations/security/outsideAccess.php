@@ -12,7 +12,7 @@ function outsideAccess($output,$dbADO) {
 	$accessFile=$GLOBALS['pluto.conf'];
 	exec('cat '.$accessFile.' | grep -v -E "^#|^$" ',$retArray);	
 	foreach ($retArray as $comf){
-		parse_str(preg_replace('/ ?= ?/','=',$comf));
+		parse_str(preg_replace('/ ?= ?/','=',$comf), $_lmce_ps); extract($_lmce_ps);
 	}
 	
 	$out='';

@@ -325,7 +325,7 @@ function socket_failed($flag){
 }
 
 function clean_path(){
-	$path=parse_str($_SERVER['QUERY_STRING']);
+	parse_str($_SERVER['QUERY_STRING'], $_lmce_ps); extract($_lmce_ps);
 	$url="weborbiter.php?userID=".@$userID."&pass=".@$pass."&installationID=".@$installationID."&deviceID=".@$deviceID;
 	
 	return $url;

@@ -361,8 +361,9 @@ function Build_Replacements_ubuntu_jammy
 	Build_Replacement_Package vdr-plugin-streamdev external/vdr/vdr-plugin-streamdev-d66c635a80b312e2e7277a8fe10f500b05317acd
 
 	#Package: vdr-xineliboutput
-	Build_Replacement_Package xineliboutput external/vdr/xineliboutput-fd21e7a0936b984e76eb01c308ccc5a811c68918
-	cp ${svn_dir}/${svn_branch_name}/external/vdr/*xine*.deb "${replacements_dir}"
+	# (jammy: libxine2 1.2.11 removed private xine_stream_t fields; universe ships 2.2.0)
+	#Build_Replacement_Package xineliboutput external/vdr/xineliboutput-fd21e7a0936b984e76eb01c308ccc5a811c68918
+	#cp ${svn_dir}/${svn_branch_name}/external/vdr/*xine*.deb "${replacements_dir}"
 
 	#Package: vdr-iptv
 	Build_Replacement_Package iptv external/vdr/iptv-2.2.1

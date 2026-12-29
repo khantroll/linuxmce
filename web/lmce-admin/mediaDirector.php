@@ -5,7 +5,7 @@ require('include/utils.inc.php');
 // get mythconverg  database settings
 exec('cat /etc/mythtv/mysql.txt | grep -v -E "^#|^$" ',$retArray);
 foreach ($retArray as $dbSetting){
-	parse_str($dbSetting);
+	parse_str($dbSetting, $_lmce_ps); extract($_lmce_ps);
 }
 
 $mdDSN = 'mysql://'.urlencode($DBUserName).':'.urlencode($DBPassword).'@'.$DBHostName.'/'.urlencode($DBName); 

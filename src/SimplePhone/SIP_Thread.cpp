@@ -15,6 +15,15 @@
 /* liblinphone >= 3.7 (Ubuntu 20.04 ships 3.12) marks deprecated API with
    LINPHONE_DEPRECATED and adds a domain argument to the auth callback and
    linphone_auth_info_new(). Its display callbacks take const char *. */
+/* revival/2204: liblinphone 4.x (Ubuntu 22.04 ships 4.4) removed the old
+   inv_recv/bye_recv/show/display_* vtable members. Use the call_state_changed
+   path (LINPHONE_3_6) there; the display callbacks only logged messages. */
+#if defined(__has_include)
+#if __has_include(<linphone/api/c-api.h>)
+#define LINPHONE_4X_API
+#define LINPHONE_3_6
+#endif
+#endif
 #ifdef LINPHONE_DEPRECATED
 #define LINPHONE_312_API
 #undef LINPHONE_CONST
@@ -135,7 +144,9 @@ static void LS_UnregisterWithAsterisk()
 /** Initialize LinphoneCoreVTable variable */
 static void LS_InitVTable()
 {
+#ifndef LINPHONE_4X_API
 	LS_LinphoneCoreVTable.show = (ShowInterfaceCb) stub;
+#endif
 #ifdef LINPHONE_3_6
 	LS_LinphoneCoreVTable.call_state_changed = call_state_changed;
 #else
@@ -143,10 +154,12 @@ static void LS_InitVTable()
 	LS_LinphoneCoreVTable.bye_recv = bye_received;
 #endif
 	LS_LinphoneCoreVTable.auth_info_requested = auth_requested;
+#ifndef LINPHONE_4X_API
 	LS_LinphoneCoreVTable.display_status = (DisplayStatusCb) display_something;
 	LS_LinphoneCoreVTable.display_message = (DisplayMessageCb) display_something;
 	LS_LinphoneCoreVTable.display_warning = (DisplayMessageCb) display_warning;
 	LS_LinphoneCoreVTable.display_url = (DisplayUrlCb) display_url;
+#endif
 #ifndef LINPHONE_3_6
 	LS_LinphoneCoreVTable.display_question = (DisplayQuestionCb) stub;
 #endif

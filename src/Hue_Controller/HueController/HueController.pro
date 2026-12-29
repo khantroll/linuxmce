@@ -10,6 +10,7 @@ INSTALLS = target
 CONFIG   +=sharedlib
 CONFIG += console
 CONFIG -= app_bundle
+QMAKE_CXXFLAGS += -std=gnu++14 -Wno-narrowing
 TEMPLATE = app
 INCLUDEPATH += ../../ \
     ../../DCE/

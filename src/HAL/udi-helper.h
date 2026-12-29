@@ -20,6 +20,9 @@
  *
  **************************************************************************/
 
+/* revival/2204: GLib >= 2.68 includes <type_traits> in C++ mode, which must not sit inside extern "C". */
+#include <glib.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -27,7 +30,6 @@ extern "C" {
 #ifndef UDI_HELPER_H
 #define UDI_HELPER_H
 
-#include <glib.h>
 
 const char *udi_helper_compute_udi (struct udev_device *d);
 const char *udi_helper_compute_parent_udi (struct udev_device *d);

@@ -15,7 +15,7 @@ function firewall($output,$dbADO) {
 	// check if firewall is disabled
 	exec('cat '.$accessFile.' | grep -v -E "^#|^$" ',$retArray);	
 	foreach ($retArray as $comf){
-		parse_str($comf);
+		parse_str($comf, $_lmce_ps); extract($_lmce_ps);
 	}		
 	if(count($retArray)==0){
 		$_GET['error'].='Insuffient rights: pluto.conf file cannot be opened.';
