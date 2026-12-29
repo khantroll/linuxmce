@@ -381,7 +381,12 @@ function Build_Replacements_ubuntu_jammy
 	# shairport (AirPlay Audio)
 	Build_Replacement_Package shairport ubuntu/shairport-0.05
 
-	# libhupnp / libhupnp-av require Qt4, removed in Ubuntu 20.04 (focal).
+	# revival/2204: the tree copy of hupnp/hupnp_av is now ported to Qt5 (Qt 5.15),
+	# so build it with QT_SELECT=5; hupnp_av build-depends on libhupnp-core-dev.
+	QT_SELECT=5 Build_Replacement_Package libhupnp-core external/hupnp/hupnp
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-core*.deb
+	QT_SELECT=5 Build_Replacement_Package libhupnp-av external/hupnp/hupnp_av
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-av-dev*deb ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-av_*deb
 }
 
 function Build_Replacements_ubuntu_focal

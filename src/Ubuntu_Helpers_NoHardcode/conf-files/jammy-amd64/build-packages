@@ -232,3 +232,11 @@ asterisk
 libncurses5
 dh-python
 python3-all
+libola-dev
+gsoap
+libgsoap-dev
+liblo-dev
+libmicrohttpd-dev
+libusb-1.0-0-dev
+libdb-dev
+libgdk-pixbuf2.0-dev
