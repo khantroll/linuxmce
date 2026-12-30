@@ -39,6 +39,11 @@ SQL_DB="pluto_main"
 ###########################################################
 
 Trap_Exit () {
+	# If the script exits before TEMP_DIR is created, an empty TEMP_DIR makes lsof list
+	# every open file, and the kill below would signal every process, including PID 1.
+	if [[ -z "${TEMP_DIR}" || ! -d "${TEMP_DIR}" ]] ; then
+		return 0
+	fi
 	PIDS=$(lsof ${TEMP_DIR} 2>/dev/null | awk '{print $2}' | tail -n+2 | uniq )
 	until [[ -z "${PIDS}" ]] ; do
 		# A process may exit between lsof and kill; that must not abort the build (set -e)
@@ -885,7 +890,12 @@ for TARGET in "$TARGET_TYPES" ; do
 	# install cross arch utilities if target_arch is different from host_arch
 	if [ x"$TARGET_ARCH" != x"$HOST_ARCH" ]; then
 		StatsMessage "Installing cross-arch utilities for $TARGET_RELEASE"
-		apt-get -y install binfmt-support qemu debootstrap qemu-user-static
+		# Ubuntu 24.04 dropped the transitional 'qemu' package; qemu-user-static provides the user-mode emulators.
+		if apt-cache show qemu >/dev/null 2>&1 ; then
+			apt-get -y install binfmt-support qemu debootstrap qemu-user-static
+		else
+			apt-get -y install binfmt-support debootstrap qemu-user-static
+		fi
 	fi
 
 	DEB_CACHE="$TARGET_DISTRO-$TARGET_RELEASE-$TARGET_ARCH"
