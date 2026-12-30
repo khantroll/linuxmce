@@ -6409,7 +6409,7 @@ function menuChildItems($parentNode,$menuItems){
 
 	$menu='';
 
-	if(count(@$menuItems[$parentNode])>0){
+	if(count($menuItems[$parentNode] ?? [])>0){
 		$menu='
 		<ul>';
 		foreach ($menuItems[$parentNode] AS $node){
