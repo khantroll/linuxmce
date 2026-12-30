@@ -683,6 +683,51 @@ if ! BlacklistConfFiles '/etc/default/isc-dhcp-server' ;then
 	fi
 fi
 
+# Ubuntu 22.04/24.04 boot with netplan + systemd-networkd and do not install
+# ifupdown, so /etc/network/interfaces above is never applied and the internal
+# NIC stays down. Write the internal NIC (and external alias) as netplan config
+# for systemd-networkd instead. The external NIC keeps its existing netplan
+# config (cloud-init/installer), which already matches the external settings.
+if [[ -d /etc/netplan ]] && ! command -v ifup >/dev/null 2>&1; then
+	NPFile=/etc/netplan/90-linuxmce.yaml
+	NPIntIf="$IntIf"
+	NPPrefix=0
+	for NPOctet in $(echo "$IntNetmask" | tr '.' ' '); do
+		case "$NPOctet" in
+			255) NPPrefix=$((NPPrefix + 8));;
+			254) NPPrefix=$((NPPrefix + 7));;
+			252) NPPrefix=$((NPPrefix + 6));;
+			248) NPPrefix=$((NPPrefix + 5));;
+			240) NPPrefix=$((NPPrefix + 4));;
+			224) NPPrefix=$((NPPrefix + 3));;
+			192) NPPrefix=$((NPPrefix + 2));;
+			128) NPPrefix=$((NPPrefix + 1));;
+		esac
+	done
+	[[ "$NPPrefix" -eq 0 ]] && NPPrefix=24
+	if [[ -n "$NPIntIf" && -n "$IntIP" && "$IntIf" != br* ]]; then
+		{
+			echo "# Written by LinuxMCE Network_Setup.sh - do not edit"
+			echo "network:"
+			echo "  version: 2"
+			echo "  renderer: networkd"
+			echo "  ethernets:"
+			if [[ "$NPIntIf" == *:* ]]; then
+				# Single NIC: internal address is an alias on the external NIC
+				echo "    ${NPIntIf%%:*}:"
+			else
+				echo "    $NPIntIf:"
+				echo "      dhcp4: false"
+			fi
+			echo "      addresses:"
+			echo "        - $IntIP/$NPPrefix"
+		} >"$NPFile"
+		chmod 600 "$NPFile"
+		echo "Wrote $NPFile: internal $NPIntIf=$IntIP/$NPPrefix"
+		netplan generate && networkctl reload
+		[[ "$NPIntIf" != *:* ]] && networkctl reconfigure "$NPIntIf"
+	fi
+fi
 /usr/pluto/bin/DHCP_config.sh
 /etc/init.d/networking stop
 service networking start
