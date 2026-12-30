@@ -2341,6 +2341,8 @@ error_reporting(E_NONE);
 	 * @param queryID  	this is the queryID returned by ADOConnection->_query()
 	 *
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID) { $this->ADORecordSet($queryID); }
 	function ADORecordSet($queryID) 
 	{
 		$this->_queryID = $queryID;
@@ -3283,6 +3285,8 @@ error_reporting(E_NONE);
 		 * Constructor
 		 *
 		 */
+		// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+		function __construct($fakeid=1) { $this->ADORecordSet_array($fakeid); }
 		function ADORecordSet_array($fakeid=1)
 		{
 		global $ADODB_FETCH_MODE,$ADODB_COMPAT_FETCH;

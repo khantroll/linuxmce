@@ -525,6 +525,8 @@ class ADORecordSet_mysql extends ADORecordSet{
 	var $databaseType = "mysql";
 	var $canSeek = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_mysql($queryID,$mode); }
 	function ADORecordSet_mysql($queryID,$mode=false) 
 	{
 		if ($mode === false) { 
@@ -680,6 +682,8 @@ class ADORecordSet_mysql extends ADORecordSet{
 }
 
 class ADORecordSet_ext_mysql extends ADORecordSet_mysql {	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_ext_mysql($queryID,$mode); }
 	function ADORecordSet_ext_mysql($queryID,$mode=false) 
 	{
 		if ($mode === false) { 

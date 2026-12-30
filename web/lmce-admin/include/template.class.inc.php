@@ -66,6 +66,8 @@
   var $PageTitle = '';
   
   var $dbADO;
+  // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+  function __construct($myDbADO) { $this->Template($myDbADO); }
   function Template($myDbADO) {
   	$this->dbADO=$myDbADO;
   }
