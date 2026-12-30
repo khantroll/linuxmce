@@ -19,6 +19,7 @@ DD_DISTRO_Ubuntu_Xenial_CONST=23
 DD_DISTRO_Ubuntu_Bionic_CONST=24
 DD_DISTRO_Ubuntu_Focal_CONST=25
 DD_DISTRO_Ubuntu_Jammy_CONST=26
+DD_DISTRO_Ubuntu_Noble_CONST=27
 DD_DEVICETEMPLATE_Core=7
 DD_DEVICETEMPLATE_GenericPC_as_MD=28
 DD_DEVICETEMPLATE_GenericPC_as_qMD=2277
@@ -254,7 +255,7 @@ start() {
 		StartService "Starting DHCP Server" "service isc-dhcp-server start" "&"
 		StartService "Starting DNS Server" "service bind9 start" "&"
 
-		if [[ "$PK_Distro" == "$DD_DISTRO_Ubuntu_Xenial_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Bionic_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Focal_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Jammy_CONST" ]] ; then
+		if [[ "$PK_Distro" == "$DD_DISTRO_Ubuntu_Xenial_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Bionic_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Focal_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Jammy_CONST" || "$PK_Distro" == "$DD_DISTRO_Ubuntu_Noble_CONST" ]] ; then
 			while ! systemctl is-active mysql ; do
 				sleep 1
 			done

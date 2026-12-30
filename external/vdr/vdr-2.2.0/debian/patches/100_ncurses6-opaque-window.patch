@@ -1,0 +1,26 @@
+Description: ncurses 6.x makes WINDOW opaque; use getmaxy/getbegy accessors (LinuxMCE revival 24.04)
+
+Index: vdr-2.2.0/PLUGINS/src/skincurses/skincurses.c
+===================================================================
+--- vdr-2.2.0.orig/PLUGINS/src/skincurses/skincurses.c
++++ vdr-2.2.0/PLUGINS/src/skincurses/skincurses.c
+@@ -127,7 +127,7 @@ void cCursesOsd::SaveRegion(int x1, int
+ void cCursesOsd::RestoreRegion(void)
+ {
+   if (savedRegion) {
+-     copywin(savedRegion, window, 0, 0, savedRegion->_begy, savedRegion->_begx, savedRegion->_maxy - savedRegion->_begy, savedRegion->_maxx - savedRegion->_begx, false);
++     copywin(savedRegion, window, 0, 0, getbegy(savedRegion), getbegx(savedRegion), getmaxy(savedRegion) - 1 - getbegy(savedRegion), getmaxx(savedRegion) - 1 - getbegx(savedRegion), false);
+      delwin(savedRegion);
+      savedRegion = NULL;
+      }
+@@ -829,8 +829,8 @@ bool cPluginSkinCurses::Initialize(void)
+   // Initialize any background activities the plugin shall perform.
+   WINDOW *w = initscr();
+   if (w) {
+-     ScOsdWidth  = w->_maxx - w->_begx + 1;
+-     ScOsdHeight = w->_maxy - w->_begy + 1;
++     ScOsdWidth  = getmaxx(w) - getbegx(w);
++     ScOsdHeight = getmaxy(w) - getbegy(w);
+      return true;
+      }
+   return false;

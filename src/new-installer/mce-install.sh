@@ -592,6 +592,9 @@ Setup_Pluto_Conf () {
 		"jammy")
 			PK_DISTRO=26
 			;;
+		"noble")
+			PK_DISTRO=27
+			;;
 	esac
 
 
@@ -853,7 +856,7 @@ VideoDriverSetup () {
 }
 
 addAdditionalTTYStart () {
-	if [[ "$DISTRO" == "xenial" ]] || [[ "$DISTRO" == "bionic" ]] || [[ "$DISTRO" == "focal" ]] || [[ "$DISTRO" == "jammy" ]]; then
+	if [[ "$DISTRO" == "xenial" ]] || [[ "$DISTRO" == "bionic" ]] || [[ "$DISTRO" == "focal" ]] || [[ "$DISTRO" == "jammy" ]] || [[ "$DISTRO" == "noble" ]]; then
 		if [[ -f /etc/default/grub ]] && ! grep -q 'net.ifnames=0' /etc/default/grub; then
 			sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT="\(.*\)"/GRUB_CMDLINE_LINUX_DEFAULT="\1 net.ifnames=0 biosdevname=0"/' /etc/default/grub
 			update-grub || true

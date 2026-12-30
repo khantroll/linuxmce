@@ -48,6 +48,7 @@ DEVICEDATA_DISTRO_Ubuntu_Xenial_CONST=23
 DEVICEDATA_DISTRO_Ubuntu_Bionic_CONST=24
 DEVICEDATA_DISTRO_Ubuntu_Focal_CONST=25
 DEVICEDATA_DISTRO_Ubuntu_Jammy_CONST=26
+DEVICEDATA_DISTRO_Ubuntu_Noble_CONST=27
 
 DEVICETEMPLATE_Generic_PC_as_MD_CONST=28
 
@@ -75,6 +76,8 @@ case "$RELEASE" in
 		release=$DEVICEDATA_DISTRO_Ubuntu_Focal_CONST ;;
 	jammy)
 		release=$DEVICEDATA_DISTRO_Ubuntu_Jammy_CONST ;;
+	noble)
+		release=$DEVICEDATA_DISTRO_Ubuntu_Noble_CONST ;;
 	*)
 		echo "ERR: Unknown release (distro)" ;;
 esac

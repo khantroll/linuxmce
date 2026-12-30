@@ -1,0 +1,13 @@
+Index: logitechmediaserver-7.8.1/source/vendor/CPAN/buildme.sh
+===================================================================
+--- logitechmediaserver-7.8.1.orig/source/vendor/CPAN/buildme.sh
++++ logitechmediaserver-7.8.1/source/vendor/CPAN/buildme.sh
+@@ -1088,6 +1088,8 @@ function build_ffmpeg {
+     # build ffmpeg, enabling only the things libmediascan uses
+     tar jxvf ffmpeg-0.8.4.tar.bz2
+     cd ffmpeg-0.8.4
++    # binutils >= 2.41 rejects shift-count immediates wider than 5 bits; use %cl only
++    sed -i 's/"ic" ((uint8_t)(-s))/"c" ((uint8_t)(-s))/' libavcodec/x86/mathops.h
+     
+     if [ $MACHINE = "padre" ]; then
+         patch -p0 < ../ffmpeg-padre-configure.patch

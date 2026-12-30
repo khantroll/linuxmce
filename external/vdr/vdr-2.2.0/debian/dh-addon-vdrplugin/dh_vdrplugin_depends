@@ -43,6 +43,7 @@ no locale;
 open(my $abiversion_file, "</usr/share/vdr-dev/abi-version") or die "Could not read VDR's ABI version dependency";
 my @abiversion = <$abiversion_file>;
 close($abiversion_file);
+chomp(@abiversion);
 
 verbose_print("Setting vdr:Depends=@abiversion");
 

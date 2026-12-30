@@ -27,6 +27,7 @@
 #define DISTRO_Ubuntu_Bionic_CONST 24
 #define DISTRO_Ubuntu_Focal_CONST 25
 #define DISTRO_Ubuntu_Jammy_CONST 26
+#define DISTRO_Ubuntu_Noble_CONST 27
 
 #define DISTRO_TABLE "Distro"
 #define DISTRO_PK_DISTRO_FIELD "PK_Distro"

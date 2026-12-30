@@ -342,6 +342,12 @@ function Build_Replacements_ubuntu_trusty
 	Build_Replacement_Package myth ubuntu/mythtv-0.27.5+fixes.20150921.fbd5ef3
 }
 
+function Build_Replacements_ubuntu_noble
+{
+	# noble (24.04) starts from the jammy (22.04) replacement set
+	Build_Replacements_ubuntu_jammy
+}
+
 function Build_Replacements_ubuntu_jammy
 {
 	mkdir -pv "$replacements_dir"
@@ -381,7 +387,12 @@ function Build_Replacements_ubuntu_jammy
 	# shairport (AirPlay Audio)
 	Build_Replacement_Package shairport ubuntu/shairport-0.05
 
-	# libhupnp / libhupnp-av require Qt4, removed in Ubuntu 20.04 (focal).
+	# revival/2204: the tree copy of hupnp/hupnp_av is now ported to Qt5 (Qt 5.15),
+	# so build it with QT_SELECT=5; hupnp_av build-depends on libhupnp-core-dev.
+	QT_SELECT=5 Build_Replacement_Package libhupnp-core external/hupnp/hupnp
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-core*.deb
+	QT_SELECT=5 Build_Replacement_Package libhupnp-av external/hupnp/hupnp_av
+	dpkg -i ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-av-dev*deb ${svn_dir}/${svn_branch_name}/external/hupnp/libhupnp-av_*deb
 }
 
 function Build_Replacements_ubuntu_focal

@@ -1706,6 +1706,10 @@ string Makefile = "none:\n"
 	string cmd = string("sed -i '" + sed_cmd + "' " + Dir + "/debian/control");
 	cout << cmd << endl;
 	system(cmd.c_str());
+	// revival/2404: dh-make on Ubuntu 24.04 writes the Depends template on several lines;
+	// fold continuation lines, drop empty entries and ${misc:Depends} (dpkg 1.22 rejects empty deps)
+	cmd = string("python3 /var/lmce-build/MakeRelease-2404/normalize-control.py ") + Dir + "/debian/control";
+	system(cmd.c_str());
 
 //	// handle dh_strip - the old dh_make way
 //	if (isStrippablePackage(pRow_Package_Source->FK_Package_get()))
@@ -2114,6 +2118,10 @@ string Makefile = "none:\n"
 	}
 	string cmd = string("sed -i '" + sed_cmd + "' " + Dir + "/debian/control");
 	cout << cmd << endl;
+	system(cmd.c_str());
+	// revival/2404: dh-make on Ubuntu 24.04 writes the Depends template on several lines;
+	// fold continuation lines, drop empty entries and ${misc:Depends} (dpkg 1.22 rejects empty deps)
+	cmd = string("python3 /var/lmce-build/MakeRelease-2404/normalize-control.py ") + Dir + "/debian/control";
 	system(cmd.c_str());
 
 //	// handle dh_strip - the old dh_make way

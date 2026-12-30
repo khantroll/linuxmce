@@ -26,6 +26,19 @@ CPPFLAGS += $(shell pkg-config --cflags glib-2.0 linphone) -DHAVE_CONFIG_H -DLIN
 ifeq ($(shell pkg-config --cflags linphone),)
 CPPFLAGS += -I/usr/include/linphone
 endif
+# Ubuntu 24.04 ships liblinphone 5.2, whose linphone.pc has Cflags "-DBCTBX_STATIC"
+# (not empty) but still no -I/usr/include/linphone, so also key on the header dir.
+ifneq ($(shell pkg-config --cflags linphone),)
+ifneq ($(wildcard /usr/include/linphone/lpconfig.h),)
+CPPFLAGS += -I/usr/include/linphone
+endif
+endif
+# liblinphone 5.x (noble) no longer declares linphone_proxy_config_new(); 4.4 (jammy) still does.
+ifeq ($(shell grep -qs 'linphone_proxy_config_new' /usr/include/linphone/proxy_config.h && echo yes),)
+ifneq ($(wildcard /usr/include/linphone/proxy_config.h),)
+CPPFLAGS += -DLINPHONE_5X_API
+endif
+endif
 LDFLAGS += $(shell pkg-config --libs-only-L glib-2.0 linphone)
 XTRALDLIBS = $(shell pkg-config --libs-only-l glib-2.0 linphone)
 ifeq ($(shell pkg-config --libs-only-l linphone | grep -c -- -llinphone),0)

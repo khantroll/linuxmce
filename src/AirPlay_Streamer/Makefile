@@ -22,7 +22,8 @@ sources = Main.cpp AirPlay_Streamer.cpp $(Gen_Dev_Files)
 CXXFLAGS += `pkg-config --cflags avahi-client` `pkg-config --cflags glib-2.0` 
 CPPFLAGS +=
 LDFLAGS += `pkg-config --libs avahi-client` `pkg-config --libs glib-2.0`
-XTRALDLIBS = -lmysqlclient -lshairport -lao -lplist -lvlc -lX11 -lXmu
+# libplist-dev on Ubuntu 24.04 no longer ships the libplist.so compat symlink; link via pkg-config (libplist-2.0).
+XTRALDLIBS = -lmysqlclient -lshairport -lao $(shell pkg-config --libs libplist-2.0) -lvlc -lX11 -lXmu
 
 Gen_Dev_Files +=
 sources += AirPlay_Protocol_Factory.cpp \

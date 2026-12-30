@@ -25,6 +25,8 @@ XTRALDLIBS = -lruby1.8 -lSerial -lrt -lMessageTranslation
 
 ifneq (,$(findstring amd64, $(arch))) 
         CPPFLAGS += -I/usr/lib/ruby/1.8/x86_64-linux
+        # SWIG >= 4.1 (noble: 4.2) emits #include <ruby/version.h>; Ruby 1.8 has no ruby/ subdir
+        CPPFLAGS += -I$(ROOT)/Generic_Serial_Device/ruby18-compat
 else
 	ifneq (,$(findstring armhf, $(arch)))
 	        CPPFLAGS += -I/usr/lib/ruby/1.8/arm-linux-eabihf

@@ -85,6 +85,17 @@ static bool LS_DropCall_nolock();
 static void LS_ProcessEvents();
 /* C Object, private methods - implementation */
 /** Register with Asterisk */
+/* revival/2404: liblinphone 5.x (Ubuntu 24.04 ships 5.2) removed
+   linphone_proxy_config_new(), linphone_proxy_config_set_identity() and
+   linphone_core_set_default_proxy(). Proxy configs are now created from the
+   core (linphone_core_create_proxy_config), the identity is set as a
+   LinphoneAddress, and the default is set with
+   linphone_core_set_default_proxy_config(). Detect 5.x by the renamed setter. */
+#ifdef LINPHONE_5X_API
+static string LS_sProxyServer;
+static string LS_sProxyIdentity;
+#endif
+
 static void LS_RegisterWithAsterisk()
 {
 	PLUTO_SAFETY_LOCK(sl, LS_linphone_mutex);
@@ -107,10 +118,35 @@ static void LS_RegisterWithAsterisk()
 	    LoggerWrapper::GetInstance()->Write(LV_CRITICAL,"LS_RegisterWithAsterisk: Sound card set to %s",soundcards[iSoundCardNum+1]);
 	  }
 	
+#ifdef LINPHONE_5X_API
+	if (LS_pLinphoneProxyConfig == NULL && !LS_sProxyServer.empty())
+	{
+		LS_pLinphoneProxyConfig = linphone_core_create_proxy_config(LS_LinphoneCore);
+		if (!LS_pLinphoneProxyConfig)
+		{
+			LoggerWrapper::GetInstance()->Write(LV_CRITICAL, "LS_RegisterWithAsterisk: Failed to initialize proxy");
+			LS_bQuit = true;
+			return;
+		}
+		linphone_proxy_config_set_server_addr(LS_pLinphoneProxyConfig, LS_sProxyServer.c_str());
+		LinphoneAddress *pIdentity = linphone_core_create_address(LS_LinphoneCore, LS_sProxyIdentity.c_str());
+		if (pIdentity)
+		{
+			linphone_proxy_config_set_identity_address(LS_pLinphoneProxyConfig, pIdentity);
+			linphone_address_unref(pIdentity);
+		}
+		linphone_proxy_config_enableregister(LS_pLinphoneProxyConfig, TRUE);
+		linphone_proxy_config_expires(LS_pLinphoneProxyConfig, 600);
+	}
+#endif
 	if (LS_pLinphoneProxyConfig != NULL)
 	{
 		linphone_core_add_proxy_config(LS_LinphoneCore, LS_pLinphoneProxyConfig);
+#ifdef LINPHONE_5X_API
+		linphone_core_set_default_proxy_config(LS_LinphoneCore, LS_pLinphoneProxyConfig);
+#else
 		linphone_core_set_default_proxy(LS_LinphoneCore, LS_pLinphoneProxyConfig);
+#endif
 	}
 	else
 	{
@@ -179,12 +215,20 @@ static void LS_InitProxy()
 	"LS_InitProxy -- Proxy: %s; Extension: %s; Identity: %s",
 	sProxy.c_str(), sExtension.c_str(), sIdentity.c_str());
 
+#ifdef LINPHONE_5X_API
+	/* The core does not exist yet; create the proxy config in
+	   LS_RegisterWithAsterisk() once linphone_core_new() has run. */
+	LS_sProxyServer = sProxy;
+	LS_sProxyIdentity = sIdentity;
+#else
 /* Later releases of linphone contain sipsetup.h - upto intrepid they do not */
 #ifdef sipsetup_h
 	LS_pLinphoneProxyConfig = linphone_proxy_config_new();
 #else
 	LS_pLinphoneProxyConfig = linphone_proxy_config_new(sProxy.c_str());
 #endif
+#endif
+#ifndef LINPHONE_5X_API
 	if (! LS_pLinphoneProxyConfig)
 	{
 		LoggerWrapper::GetInstance()->Write(LV_CRITICAL, "LS_InitProxy: Failed to initialize proxy");
@@ -196,6 +240,7 @@ static void LS_InitProxy()
 	linphone_proxy_config_set_identity(LS_pLinphoneProxyConfig, sIdentity.c_str());
 	linphone_proxy_config_enableregister(LS_pLinphoneProxyConfig, TRUE);
 	linphone_proxy_config_expires(LS_pLinphoneProxyConfig, 600);
+#endif
 	func_exit("LS_InitProxy");
 }
 /** Setup SIP authentication */
