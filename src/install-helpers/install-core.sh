@@ -74,7 +74,10 @@ Nic_Config () {
 	StatsMessage "Starting NIC Discovery and Configuration"
 	# Find out, what nic configuration we have. This is needed for later on to fill the database correctly.
 	# Grab available interface names
-	NICS=$(ip -o link | grep "link/ether" | awk '{ print $2; }' | cut -d':' -f1)
+	# One name per line from ip; join onto one line so the awk field selection below works.
+	NICS=$(ip -o link | grep "link/ether" | awk '{ print $2; }' | cut -d':' -f1 | tr '\n' ' ')
+	# net-tools (route) is not installed on Ubuntu 22.04/24.04; use iproute2 for the default route.
+	DEFROUTE_IF=$(ip -4 route show default 2>/dev/null | awk '{ for (i = 1; i < NF; i++) if ($i == "dev") { print $(i+1); exit } }')
 	NIC_COUNT=$(wc -w <<< $NICS)
 	if  [[ "$NIC_COUNT" > 1 ]]; then
 		Create_Wizard_Data-Double_Nic_Shell > ${mce_wizard_data_shell}
@@ -82,9 +85,9 @@ Nic_Config () {
 		# TODO: Error out and instruct the user to setup a working connection? Or ask them to manually choose?
 		extif=$(awk '{ print $1; }' <<< $NICS)
 		intif=$(awk '{ print $2; }' <<< $NICS)
-		if route -n | grep -q '^0.0.0.0'; then
+		if [[ -n "$DEFROUTE_IF" ]] && grep -qw "$DEFROUTE_IF" <<< "$NICS"; then
 			# We have a default route, use it for finding external interface.
-			extif=`route -n | awk '$1 == "0.0.0.0" { print $8 }'`
+			extif="$DEFROUTE_IF"
 			# Use the first available interface as the internal interface.
 			for interface in $NICS ; do
 				if [ "$interface" != "$extif" ] ; then
@@ -101,9 +104,9 @@ Nic_Config () {
 	else
 		# Only one interface
 		extif="$NICS"
-		if route -n | grep -q '^0.0.0.0'; then
+		if [[ -n "$DEFROUTE_IF" ]] && grep -qw "$DEFROUTE_IF" <<< "$NICS"; then
 			#We have a default route, use it for finding external interface.
-			extif=`route -n | awk '$1 == "0.0.0.0" { print $8 }'`
+			extif="$DEFROUTE_IF"
 		fi
 		Create_Wizard_Data-Single_Nic_Shell > ${mce_wizard_data_shell}
 		echo "Using $extif for single nic install"
