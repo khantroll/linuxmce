@@ -162,6 +162,8 @@ function setup_tftp_boot
 function setup_mysql_access 
 {
 	echo "* Setting up MySQL access for MD #${Moon_DeviceID}"
+	# MySQL 8 no longer creates a missing account from GRANT (ERROR 1410).
+	RunSQL "CREATE USER IF NOT EXISTS '$MySqlUser'@$Moon_IP IDENTIFIED WITH mysql_native_password BY '$MySqlPassword'; CREATE USER IF NOT EXISTS 'eib'@$Moon_IP IDENTIFIED WITH mysql_native_password BY ''"
 	RunSQL "GRANT ALL PRIVILEGES ON *.* TO '$MySqlUser'@$Moon_IP; GRANT ALL PRIVILEGES ON *.* TO 'eib'@$Moon_IP"
 	RunSQL "FLUSH PRIVILEGES"
 }

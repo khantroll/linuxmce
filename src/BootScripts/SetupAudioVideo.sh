@@ -342,7 +342,13 @@ Setup_AsoundConf()
 	Setup_XineConf "$AudioSetting" "$PlaybackCard"
 	Setup_LibVLCConf "$AudioSetting" "$PlaybackCard"
 
-	alsa force-reload
+	if command -v alsa >/dev/null 2>&1; then
+		alsa force-reload
+	elif [[ -x /etc/init.d/alsa-utils ]]; then
+		/etc/init.d/alsa-utils force-reload
+	else
+		alsactl restore || true
+	fi
 
 	if pgrep AVWizard_Run.sh > /dev/null; then 
 		Enable_Audio_Channels
