@@ -37,6 +37,14 @@ function MoveDebs2Repo {
 		cp "${extras_dir}"/*.changes "$local_mirror_dir"
 	fi
 
+	# Ubuntu 24.04: build the AV Wizard skin package from the source graphics if
+	# the original prebuilt package was not supplied.
+	if [ "$(lsb_release -c -s 2>/dev/null)" = "noble" ]; then
+		if ! ls "$local_mirror_dir"/lmce-avwizard-skin-basic_*.deb >/dev/null 2>&1; then
+			python3 "$svn_dir/$svn_branch_name/revival/2404/build-avwizard-skin.py" "$local_mirror_dir"
+		fi
+	fi
+
 	# Generate the Packages files
 	DisplayMessage "Generating Packages / Packages.gz files"
 	pushd "$local_mirror_dir"
