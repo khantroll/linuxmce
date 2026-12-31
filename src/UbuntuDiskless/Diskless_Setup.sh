@@ -182,6 +182,19 @@ function generate_diskless_installer
 	done
 
 	Moon_DistroID=$(RunSQL "SELECT IK_DeviceData FROM Device_DeviceData WHERE FK_Device='$Moon_DeviceID' AND FK_DeviceData='$DEVICEDATA_PK_Distro'")
+	# Diskless MDs boot the Core image. A stale distro id, such as Lucid 18,
+	# makes ConfirmDependencies request package names that noble renamed.
+	# Device 1's distro device data can also be stale (Lucid 18). The Core's
+	# installed distro is PK_Distro in /etc/pluto.conf.
+	Core_DistroID="$PK_Distro"
+	if [[ -z "$Core_DistroID" ]]; then
+		Core_DistroID=$(RunSQL "SELECT IK_DeviceData FROM Device_DeviceData WHERE FK_Device='1' AND FK_DeviceData='$DEVICEDATA_PK_Distro'")
+	fi
+	if [[ -n "$Core_DistroID" && "$Moon_DistroID" != "$Core_DistroID" ]]; then
+		echo "INFO : MD $Moon_DeviceID distro '$Moon_DistroID' differs from Core distro '$Core_DistroID'; using Core distro"
+		Moon_DistroID="$Core_DistroID"
+		RunSQL "UPDATE Device_DeviceData SET IK_DeviceData='$Core_DistroID' WHERE FK_Device='$Moon_DeviceID' AND FK_DeviceData='$DEVICEDATA_PK_Distro'"
+	fi
 
 	## Generate another installer script
 	if [[ ! -f $Moon_RootLocation/usr/pluto/install/activation.sh ]]; then

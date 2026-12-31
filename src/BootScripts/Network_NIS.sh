@@ -8,6 +8,11 @@ if [[ -z "$NIS_Domain" ]]; then
 fi
 echo "Setting NIS, with domain '$NIS_Domain'"
 domainname "$NIS_Domain"
+# Noble has no nis.service. ypserv is disabled by default, and its
+# ExecStartPre is what restores the domain from /etc/defaultdomain.
+if command -v systemctl >/dev/null 2>&1; then
+	systemctl enable ypserv.service >/dev/null 2>&1 || true
+fi
 
 IntNetIP=""
 IntNetmaskClean=$(echo $IntNetmask | cut -d' ' -f1) #remove the adapter name first

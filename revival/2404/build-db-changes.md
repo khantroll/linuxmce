@@ -54,3 +54,11 @@ Distro 27 `Package_Source_Compat` rows repointed:
 | 10503 | 4958 | `php8.3-mysql` |
 
 `psc_dce_tables.last_psc_id` for `Package_Source` set to 4824 where it was lower. Backups: `/tmp/sys42/<db>-pre-noble-deps-20261230.sql` on the build VM and `/tmp/sys42/clean-pluto_main-pre-noble-deps-20261230.sql` on the clean VM.
+
+## 5. MD ConfirmDependencies still requested Lucid package names (2026-12-31)
+
+Rows 4961 (libasound2t64, package 12) and the distro 27 compat row 10018 were already present. Package 15 (SDL ALSA support) on distro 27 already points at libsdl1.2debian (compat row 10126). No new Package_Source row was required.
+
+Device 19 was recorded as PK_Distro 18 (Ubuntu Lucid), and device 1's distro device data is also 18 even though /etc/pluto.conf has PK_Distro = 27. Diskless_Setup.sh generated activation.sh with ConfirmDependencies -o 18, which baked in libasound2 and libsdl1.2debian-all.
+
+Diskless_Setup.sh now uses the Core PK_Distro from /etc/pluto.conf when the MD distro differs, and updates the MD device data. Regenerated activation for device 19 with distro 27 requests libasound2t64 and libsdl1.2debian.
