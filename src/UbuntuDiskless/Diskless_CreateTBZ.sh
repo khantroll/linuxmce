@@ -299,6 +299,11 @@ MD_System_Level_Prep () {
 				deb $TARGET_REPO $TARGET_RELEASE-updates main restricted universe multiverse
 				deb http://security.ubuntu.com/ubuntu/ $TARGET_RELEASE-security main restricted universe multiverse
 				EOF
+				# Ubuntu 24.04 apt rejects the unsigned local core package cache (no Release file).
+				# Trust only that local file repository; Ubuntu mirrors keep signature verification.
+				if [[ "$TARGET_RELEASE" == "noble" ]]; then
+				    sed -i "s|^deb file:/usr/pluto/deb-cache/|deb [trusted=yes] file:/usr/pluto/deb-cache/|" "$TEMP_DIR/etc/apt/sources.list"
+				fi
 			;;
 		"raspbian")
 			StatsMessage "Setting up /etc/apt/sources.list for raspbian"
