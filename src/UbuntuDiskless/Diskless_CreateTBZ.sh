@@ -808,7 +808,18 @@ Create_Diskless_Tar () {
 	tar -cJf "$ARCHIVE_DIR/$DisklessFS" *
 #	tar -czf "$ARCHIVE_DIR/$DisklessFS" *
 	VerifyExitCode "create tar file failed"
-	echo "$PlutoVersion" > "$ARCHIVE_DIR/$DisklessFS.version"
+	# The builder is normally started without PlutoVersion in its environment.
+	ImageVersion="${PlutoVersion:-}"
+	for ImageConf in "$TEMP_DIR/etc/pluto.conf" /etc/pluto.conf; do
+		if [ -z "$ImageVersion" ] && [ -r "$ImageConf" ]; then
+			ImageVersion=$(awk -F= '$1 ~ /^[[:space:]]*PlutoVersion[[:space:]]*$/ { gsub(/[[:space:]]/, "", $2); print $2; exit }' "$ImageConf")
+		fi
+	done
+	if [ -z "$ImageVersion" ]; then
+		echo "Unable to determine the LinuxMCE version for the diskless image" >&2
+		exit 1
+	fi
+	echo "$ImageVersion" > "$ARCHIVE_DIR/$DisklessFS.version"
 	popd >/dev/null
 
 	rm -rf "$TEMP_DIR"
