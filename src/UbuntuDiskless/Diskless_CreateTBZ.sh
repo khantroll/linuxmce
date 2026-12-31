@@ -227,7 +227,12 @@ function do_debootstrap {
 	debootstrap --arch "$TARGET_ARCH" --foreign --no-check-gpg "$release_name" "$temp_dir" "$repository"
 	mkdir -p "${temp_dir}/usr/bin"
 	[[ -f "$qemu_static_bin" ]] && cp "$qemu_static_bin" "${temp_dir}/usr/bin"
-	chroot "$temp_dir" /debootstrap/debootstrap --second-stage
+	# The exit trap removes the chroot; show the debootstrap log when the second stage fails.
+	if ! chroot "$temp_dir" /debootstrap/debootstrap --second-stage; then
+		echo "debootstrap second stage failed; last lines of debootstrap.log:"
+		tail -n 100 "$temp_dir/debootstrap/debootstrap.log" || :
+		exit 1
+	fi
 }
 
 MD_Create_And_Populate_Temp_Dir () {
@@ -443,10 +448,17 @@ MD_Install_Packages () {
 
 	echo "Install/Upgrade service invocation packages sysv-rc and upstart"
 	# Install service invocation utilities
+	if [[ "$TARGET_RELEASE" == "noble" ]]; then
+		# Ubuntu 24.04 uses systemd and no longer ships sysv-rc or upstart.
+		LC_ALL=C chroot $TEMP_DIR apt-get -f -y install init-system-helpers sysvinit-utils screen
+	else
 	LC_ALL=C chroot $TEMP_DIR apt-get -f -y install sysv-rc screen
+	fi
 	case "$TARGET_DISTRO" in
 		"ubuntu")
+			if [[ "$TARGET_RELEASE" != "noble" ]]; then
 			LC_ALL=C chroot $TEMP_DIR apt-get -f -y install upstart
+			fi
 		;;
 	esac
 
@@ -828,6 +840,13 @@ for TARGET in "$TARGET_TYPES" ; do
 			TARGET_DISTRO="ubuntu"
 			TARGET_RELEASE="$HOST_RELEASE"
 			TARGET_ARCH="i386"
+			# Ubuntu 24.04 no longer provides a complete i386 system: kbd/console-tools
+			# and the i386 kernel are gone, and the noble LinuxMCE packages are amd64.
+			# Build amd64 there; Create_Diskless_Tar links PlutoMD-i386.tar.xz to it
+			# for the boot script and the PXE initramfs, which still request that name.
+			if [[ "$HOST_RELEASE" == "noble" && "$HOST_ARCH" == "amd64" ]]; then
+				TARGET_ARCH="amd64"
+			fi
 			TARGET_REPO="http://archive.ubuntu.com/ubuntu/"
 			DBST_ARCHIVE="PlutoMD_Debootstraped.tar.bz2"
 			DisklessFS="PlutoMD-${TARGET_ARCH}.tar.xz"
