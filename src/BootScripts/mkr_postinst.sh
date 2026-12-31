@@ -162,7 +162,7 @@ if [ -d /lib/systemd/system ]; then
 		Wants=mysql.service
 		After=mysql.service
 		[Service]
-		TimeoutStartSec=20min
+		TimeoutStartSec=90min
 		EOT
 	[ -d /run/systemd/system ] && systemctl daemon-reload || :
 fi
