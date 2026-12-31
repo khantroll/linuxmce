@@ -95,6 +95,11 @@ function setup_hosts_file
 	PopulateSection "/etc/hosts" "DiskedMD" "$Content"
 
 	## Export hosts file to other computer
+	if [[ "$(domainname 2>/dev/null)" == "(none)" || -z "$(domainname 2>/dev/null)" ]]; then
+		if [[ -s /etc/defaultdomain ]]; then
+			domainname "$(tr -d '[:space:]' < /etc/defaultdomain)"
+		fi
+	fi
 	echo | /usr/lib/yp/ypinit -m
 
 	echo "---$Content---"

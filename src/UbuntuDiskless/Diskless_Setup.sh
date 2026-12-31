@@ -87,7 +87,7 @@ function setup_tftp_boot
 			BootConf="${BootConf}DEFAULT LinuxMCE\n"
 			BootConf="${BootConf}LABEL LinuxMCE\n"
 			BootConf="${BootConf}KERNEL ${Moon_DeviceID}/$DefaultBootName/vmlinuz\n"
-			BootConf="${BootConf}APPEND initrd=${Moon_DeviceID}/$DefaultBootName/initrd.img ramdisk=10240 rw root=/dev/nfs boot=nfs nfsroot=${IntIP}:/usr/pluto/diskless/${Moon_DeviceID}/$DefaultBootName,intr,nolock,udp,rsize=32768,wsize=32768,retrans=10,timeo=50 net.ifnames=0 biosdevname=0 ${BootParams}\n"
+			BootConf="${BootConf}APPEND initrd=${Moon_DeviceID}/$DefaultBootName/initrd.img ramdisk=10240 rw root=/dev/nfs boot=nfs nfsroot=${IntIP}:/usr/pluto/diskless/${Moon_DeviceID}/$DefaultBootName,intr,nolock,tcp,rsize=32768,wsize=32768,retrans=10,timeo=50 net.ifnames=0 biosdevname=0 ${BootParams}\n"
 			echo -e "$BootConf" > "$Moon_BootConfFile"
 		fi
 
@@ -105,7 +105,7 @@ function setup_tftp_boot
 
 		if [[ -z "$Kernel" || ! -f "$Kernel" || -z "$Initrd" || ! -f "$Initrd" ]]; then
 			echo "WARNING: Missing kernel or initrd file. Cannot set for PXE boot."
-			continue
+			return 1
 		fi
 
 		# Point to the always updated ubuntu softlink at device root.
@@ -140,9 +140,13 @@ function setup_tftp_boot
 				## these are needed because by default they see the kernel running on the core,
 				## which may be different from the one installed on the MD, thus not doing what we want by default
 				chroot /usr/pluto/diskless/"$Moon_DeviceID" depmod "$Kver"
-				chroot /usr/pluto/diskless/"$Moon_DeviceID" update-initramfs -k "$Kver" -u
+				if chroot /usr/pluto/diskless/"$Moon_DeviceID" test -x /usr/sbin/update-initramfs; then
+					chroot /usr/pluto/diskless/"$Moon_DeviceID" update-initramfs -k "$Kver" -u
+				else
+					chroot /usr/pluto/diskless/"$Moon_DeviceID" mkinitramfs -o "/boot/initrd.img-$Kver" "$Kver"
+				fi
 
-				nfsroot="${IntIP}:/usr/pluto/diskless/${Moon_DeviceID},intr,nolock,udp,rsize=32768,wsize=32768,retrans=10,timeo=50"
+				nfsroot="${IntIP}:/usr/pluto/diskless/${Moon_DeviceID},intr,nolock,tcp,rsize=32768,wsize=32768,retrans=10,timeo=50"
 				initrd="initrd=${Moon_DeviceID}/initrd.img ramdisk=10240 rw"
 				;;
 		esac

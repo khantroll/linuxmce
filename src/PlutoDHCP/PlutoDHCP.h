@@ -46,6 +46,7 @@ public:
 	bool ParseIP(string sIPAddress)
 	{
 		m_bBadIP=false;
+		m_IPAddress=0;
 		string::size_type pos=0;
 		unsigned char *pByte = ((unsigned char *) &m_IPAddress) + 3;
 		for(int i=0;i<4;++i)
@@ -67,8 +68,8 @@ public:
     sResult = StringUtils::itos(*pByte);
     return sResult;
   }
-	IPAddress() { m_bBadIP=true; }
-	IPAddress(unsigned long IPAddress) { m_IPAddress=IPAddress; }
+	IPAddress() { m_IPAddress=0; m_bBadIP=true; }
+	IPAddress(unsigned long IPAddress) { m_IPAddress=IPAddress; m_bBadIP=false; }
 	unsigned long AsInt() { return m_IPAddress; }
 	string AsText() 
 	{
