@@ -23,3 +23,34 @@ Applied on `LMCE-build-2404`; not tracked directly in git.
 | 4959 | 437 | `libsqlite3-0` (was `libsqlite0`) | 10465 |
 
 `psc_id` 4817-4821. `pluto-website-admin` and `pluto-asterisk` rebuilt afterwards.
+
+## 4. Noble dependency names for ConfirmDependencies (2026-12-30)
+
+The clean Core logged `01 Error processing package` for NetCat, Apache PHP module, PHP CURL, PHP MySQL, PHP GD, ALSA libraries, libflacX and libsqlite0. The installed `pluto_main` still mapped distro 27 to the jammy names, and netcat, libasound2 and libflac8 have no installable noble package under those names. The php8.3 and libsqlite3-0 rows from section 3 existed only in `pluto_main_build`.
+
+Applied to `pluto_main_build`, `main_sqlcvs_ubuntu`, `pluto_main` and `main_sqlcvs_utf8` on `LMCE-build-2404`, and to `pluto_main` on `LMCE-clean-2404`. Database rows are not tracked in git.
+
+New `Package_Source` rows:
+
+| `PK_Package_Source` | `FK_Package` | Noble package | `psc_id` |
+|---:|---:|---|---:|
+| 4960 | 235 | `netcat-openbsd` | 4822 |
+| 4961 | 12 | `libasound2t64` | 4823 |
+| 4962 | 412 | `libflac12t64` | 4824 |
+
+Rows 4955-4959 (section 3) were copied into the three databases that lacked them, with their existing `psc_id` 4817-4821.
+
+Distro 27 `Package_Source_Compat` rows repointed:
+
+| `PK_Package_Source_Compat` | `FK_Package_Source` now | Package |
+|---:|---:|---|
+| 10018 | 4961 | `libasound2t64` |
+| 10107 | 4960 | `netcat-openbsd` |
+| 10444 | 4962 | `libflac12t64` |
+| 10465 | 4959 | `libsqlite3-0` |
+| 10499 | 4955 | `libapache2-mod-php8.3` |
+| 10500 | 4956 | `php8.3-curl` |
+| 10501 | 4957 | `php8.3-gd` |
+| 10503 | 4958 | `php8.3-mysql` |
+
+`psc_dce_tables.last_psc_id` for `Package_Source` set to 4824 where it was lower. Backups: `/tmp/sys42/<db>-pre-noble-deps-20261230.sql` on the build VM and `/tmp/sys42/clean-pluto_main-pre-noble-deps-20261230.sql` on the clean VM.
