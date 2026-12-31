@@ -28,6 +28,8 @@ class ADODB_oci8po extends ADODB_oci8 {
 	var $metaColumnsSQL = "select lower(cname),coltype,width, SCALE, PRECISION, NULLS, DEFAULTVAL from col where tname='%s' order by colno"; //changed by smondino@users.sourceforge. net
 	var $metaTablesSQL = "select lower(table_name),table_type from cat where table_type in ('TABLE','VIEW')";
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_oci8po(); }
 	function ADODB_oci8po()
 	{
 		$this->_hasOCIFetchStatement = ADODB_PHPVER >= 0x4200;
@@ -78,6 +80,8 @@ class ADORecordset_oci8po extends ADORecordset_oci8 {
 
 	var $databaseType = 'oci8po';
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordset_oci8po($queryID, $mode); }
 	function ADORecordset_oci8po($queryID,$mode=false)
 	{
 		$this->ADORecordset_oci8($queryID,$mode);

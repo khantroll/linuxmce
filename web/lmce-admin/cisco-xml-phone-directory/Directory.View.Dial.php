@@ -38,6 +38,8 @@ class Directory_View_Dial extends Directory_View {
 			
 	}
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($matchingContacts) { $this->Directory_View_Dial($matchingContacts); }
 	function Directory_View_Dial($matchingContacts) {
 
 		$this->matchingContacts = $matchingContacts;

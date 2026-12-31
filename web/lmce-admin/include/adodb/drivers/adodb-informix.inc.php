@@ -26,6 +26,8 @@ class ADODB_informix extends ADODB_informix72 {
 
 class ADORecordset_informix extends ADORecordset_informix72 {
 	var $databaseType = "informix";
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordset_informix($id, $mode); }
 	function ADORecordset_informix($id,$mode=false)
 	{
 		$this->ADORecordset_informix72($id,$mode);

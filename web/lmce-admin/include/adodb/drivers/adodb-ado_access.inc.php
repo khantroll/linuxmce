@@ -27,6 +27,8 @@ class  ADODB_ado_access extends ADODB_ado {
 	var $sysTimeStamp = 'NOW';
 	var $hasTransactions = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_ado_access(); }
 	function ADODB_ado_access()
 	{
 		$this->ADODB_ado();
@@ -41,6 +43,8 @@ class  ADORecordSet_ado_access extends ADORecordSet_ado {
 	
 	var $databaseType = "ado_access";		
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_ado_access($id, $mode); }
 	function ADORecordSet_ado_access($id,$mode=false)
 	{
 		return $this->ADORecordSet_ado($id,$mode);

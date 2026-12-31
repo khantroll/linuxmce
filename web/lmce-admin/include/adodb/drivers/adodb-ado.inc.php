@@ -37,6 +37,8 @@ class ADODB_ado extends ADOConnection {
 	var $poorAffectedRows = true; 
 	var $charPage;
 		
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_ado(); }
 	function ADODB_ado() 
 	{ 	
 		$this->_affectedRows = new VARIANT;
@@ -323,6 +325,8 @@ class ADORecordSet_ado extends ADORecordSet {
 	var $canSeek = true;
   	var $hideErrors = true;
 		  
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_ado($id, $mode); }
 	function ADORecordSet_ado($id,$mode=false)
 	{
 		if ($mode === false) { 

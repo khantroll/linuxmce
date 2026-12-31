@@ -35,6 +35,8 @@ class Directory_View {
 	 * Directory_View - Constructor. Doesn't do much.
 	 *
 	 *************************************************************/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->Directory_View(); }
 	function Directory_View() {
 	
 		// nothin.	

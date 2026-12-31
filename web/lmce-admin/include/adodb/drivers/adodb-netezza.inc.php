@@ -48,6 +48,8 @@ class ADODB_netezza extends ADODB_postgres64 {
 							// http://bugs.php.net/bug.php?id=25404
 
 							
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_netezza(); }
 	function ADODB_netezza() 
 	{
 	
@@ -139,6 +141,8 @@ class ADORecordSet_netezza extends ADORecordSet_postgres64
 	var $databaseType = "netezza";
 	var $canSeek = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_netezza($queryID, $mode); }
 	function ADORecordSet_netezza($queryID,$mode=false) 
 	{
 		if ($mode === false) { 

@@ -31,6 +31,8 @@ class ADODB_odbtp_unicode extends ADODB_odbtp {
 	var $databaseType = "odbtp_unicode";
 	var $_useUnicodeSQL = true;
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_odbtp_unicode(); }
 	function ADODB_odbtp_unicode()
 	{
 		$this->ADODB_odbtp();
@@ -40,6 +42,8 @@ class ADODB_odbtp_unicode extends ADODB_odbtp {
 class ADORecordSet_odbtp_unicode extends ADORecordSet_odbtp {
 	var $databaseType = 'odbtp_unicode';
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_odbtp_unicode($queryID, $mode); }
 	function ADORecordSet_odbtp_unicode($queryID,$mode=false)
 	{
 		$this->ADORecordSet_odbtp($queryID, $mode);

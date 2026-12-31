@@ -104,6 +104,8 @@ class dbObject {
 	/**
 	* NOP
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$parent, $attributes = NULL ) { $this->dbObject($parent, $attributes); }
 	function dbObject( &$parent, $attributes = NULL ) {
 		$this->parent =& $parent;
 	}
@@ -234,6 +236,8 @@ class dbTable extends dbObject {
 	* @param string $prefix DB Object prefix
 	* @param array $attributes Array of table attributes.
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$parent, $attributes = NULL ) { $this->dbTable($parent, $attributes); }
 	function dbTable( &$parent, $attributes = NULL ) {
 		$this->parent =& $parent;
 		$this->name = $this->prefix($attributes['NAME']);
@@ -626,6 +630,8 @@ class dbIndex extends dbObject {
 	*
 	* @internal
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$parent, $attributes = NULL ) { $this->dbIndex($parent, $attributes); }
 	function dbIndex( &$parent, $attributes = NULL ) {
 		$this->parent =& $parent;
 		
@@ -770,6 +776,8 @@ class dbData extends dbObject {
 	*
 	* @internal
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$parent, $attributes = NULL ) { $this->dbData($parent, $attributes); }
 	function dbData( &$parent, $attributes = NULL ) {
 		$this->parent =& $parent;
 	}
@@ -968,6 +976,8 @@ class dbQuerySet extends dbObject {
 	* @param object $parent Parent object
 	* @param array $attributes Attributes
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$parent, $attributes = NULL ) { $this->dbQuerySet($parent, $attributes); }
 	function dbQuerySet( &$parent, $attributes = NULL ) {
 		$this->parent =& $parent;
 			
@@ -1284,6 +1294,8 @@ class adoSchema {
 	*
 	* @param object $db ADOdb database connection object.
 	*/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct( &$db ) { $this->adoSchema($db); }
 	function adoSchema( &$db ) {
 		// Initialize the environment
 		$this->mgq = get_magic_quotes_runtime();

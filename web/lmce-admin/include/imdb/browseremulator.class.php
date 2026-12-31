@@ -35,6 +35,8 @@ class BrowserEmulator {
   var $port;
   var $lastResponse = Array ();
 
+  // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+  function __construct() { $this->BrowserEmulator(); }
   function BrowserEmulator () {
     $this->resetHeaderLines ();
     $this->resetPort ();

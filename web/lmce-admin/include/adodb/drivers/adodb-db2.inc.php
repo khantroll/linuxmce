@@ -104,6 +104,8 @@ class ADODB_DB2 extends ADODB_odbc {
 	var $_bindInputArray = true;
 	 var $hasInsertID = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_DB2(); }
 	function ADODB_DB2()
 	{
 		if (strncmp(PHP_OS,'WIN',3) === 0) $this->curmode = SQL_CUR_USE_ODBC;
@@ -257,6 +259,8 @@ class  ADORecordSet_db2 extends ADORecordSet_odbc {
 	
 	var $databaseType = "db2";		
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_db2($id, $mode); }
 	function ADORecordSet_db2($id,$mode=false)
 	{
 		$this->ADORecordSet_odbc($id,$mode);

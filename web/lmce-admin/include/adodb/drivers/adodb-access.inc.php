@@ -28,6 +28,8 @@ class  ADODB_access extends ADODB_odbc {
 	var $sysTimeStamp = 'NOW';
 	var $hasTransactions = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_access(); }
 	function ADODB_access()
 	{
 	global $ADODB_EXTENSION;
@@ -77,6 +79,8 @@ class  ADORecordSet_access extends ADORecordSet_odbc {
 	
 	var $databaseType = "access";		
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_access($id, $mode); }
 	function ADORecordSet_access($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);

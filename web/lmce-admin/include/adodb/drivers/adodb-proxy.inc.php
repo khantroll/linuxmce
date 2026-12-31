@@ -23,6 +23,8 @@ if (! defined("_ADODB_PROXY_LAYER")) {
 	class ADORecordset_proxy extends ADORecordset_csv {
 	var $databaseType = "proxy";		
 	
+		// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+		function __construct($id,$mode=false) { $this->ADORecordset_proxy($id, $mode); }
 		function ADORecordset_proxy($id,$mode=false) 
 		{
 			$this->ADORecordset($id,$mode);

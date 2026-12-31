@@ -22,6 +22,8 @@ class ADODB_postgres7 extends ADODB_postgres64 {
 	var $ansiOuter = true;
 	var $charSet = true; //set to true for Postgres 7 and above - PG client supports encodings
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_postgres7(); }
 	function ADODB_postgres7() 
 	{
 		$this->ADODB_postgres64();
@@ -167,6 +169,8 @@ class ADORecordSet_postgres7 extends ADORecordSet_postgres64{
 	var $databaseType = "postgres7";
 	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_postgres7($queryID, $mode); }
 	function ADORecordSet_postgres7($queryID,$mode=false) 
 	{
 		$this->ADORecordSet_postgres64($queryID,$mode);
@@ -198,6 +202,8 @@ class ADORecordSet_assoc_postgres7 extends ADORecordSet_postgres64{
 	var $databaseType = "postgres7";
 	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_assoc_postgres7($queryID, $mode); }
 	function ADORecordSet_assoc_postgres7($queryID,$mode=false) 
 	{
 		$this->ADORecordSet_postgres64($queryID,$mode);

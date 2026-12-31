@@ -38,6 +38,8 @@ class Directory_View_Contacts extends Directory_View {
 			
 	}
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($rangeArray) { $this->Directory_View_Contacts($rangeArray); }
 	function Directory_View_Contacts($rangeArray) {
 
 		$this->rangeArray = $rangeArray;

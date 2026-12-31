@@ -20,6 +20,8 @@ include_once(ADODB_DIR."/drivers/adodb-ibase.inc.php");
 class ADODB_borland_ibase extends ADODB_ibase {
 	var $databaseType = "borland_ibase";	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_borland_ibase(); }
 	function ADODB_borland_ibase()
 	{
 		$this->ADODB_ibase();
@@ -83,6 +85,8 @@ class  ADORecordSet_borland_ibase extends ADORecordSet_ibase {
 	
 	var $databaseType = "borland_ibase";		
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_borland_ibase($id, $mode); }
 	function ADORecordSet_borland_ibase($id,$mode=false)
 	{
 		$this->ADORecordSet_ibase($id,$mode);

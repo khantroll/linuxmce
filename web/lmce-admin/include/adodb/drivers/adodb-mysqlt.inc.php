@@ -25,6 +25,8 @@ class ADODB_mysqlt extends ADODB_mysql {
 	var $hasTransactions = true;
 	var $autoRollback = true; // apparently mysql does not autorollback properly 
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_mysqlt(); }
 	function ADODB_mysqlt() 
 	{			
 	global $ADODB_EXTENSION; if ($ADODB_EXTENSION) $this->rsPrefix .= 'ext_';
@@ -64,6 +66,8 @@ class ADODB_mysqlt extends ADODB_mysql {
 class ADORecordSet_mysqlt extends ADORecordSet_mysql{	
 	var $databaseType = "mysqlt";
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_mysqlt($queryID, $mode); }
 	function ADORecordSet_mysqlt($queryID,$mode=false) 
 	{
 		if ($mode === false) { 

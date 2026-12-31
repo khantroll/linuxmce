@@ -104,6 +104,8 @@ class ADODB_mssql extends ADOConnection {
 	var $_bindInputArray = true;
 	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_mssql(); }
 	function ADODB_mssql() 
 	{		
 		$this->_has_mssql_init = (strnatcmp(PHP_VERSION,'4.1.0')>=0);
@@ -662,6 +664,8 @@ class ADORecordset_mssql extends ADORecordSet {
 	var $hasFetchAssoc; // see http://phplens.com/lens/lensforum/msgs.php?id=6083
 	// _mths works only in non-localised system
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordset_mssql($id, $mode); }
 	function ADORecordset_mssql($id,$mode=false)
 	{
 		// freedts check...
@@ -846,6 +850,8 @@ class ADORecordset_mssql extends ADORecordSet {
 
 
 class ADORecordSet_array_mssql extends ADORecordSet_array {
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id=-1,$mode=false) { $this->ADORecordSet_array_mssql($id, $mode); }
 	function ADORecordSet_array_mssql($id=-1,$mode=false) 
 	{
 		$this->ADORecordSet_array($id,$mode);

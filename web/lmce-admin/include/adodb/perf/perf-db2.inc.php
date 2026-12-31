@@ -56,6 +56,8 @@ class perf_db2 extends adodb_perf{
 	);
 
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_db2($conn); }
 	function perf_db2(&$conn)
 	{
 		$this->conn =& $conn;

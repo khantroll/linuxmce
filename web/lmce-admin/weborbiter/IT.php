@@ -407,6 +407,8 @@ class HTML_Template_IT
      * @see      setRoot()
      * @access   public
      */
+    // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+    function __construct($root = '', $options = null) { $this->HTML_Template_IT($root, $options); }
     function HTML_Template_IT($root = '', $options = null)
     {
         if (!is_null($options)) {

@@ -61,6 +61,8 @@ class perf_informix extends adodb_perf{
 	
 	);
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_informix($conn); }
 	function perf_informix(&$conn)
 	{
 		$this->conn =& $conn;

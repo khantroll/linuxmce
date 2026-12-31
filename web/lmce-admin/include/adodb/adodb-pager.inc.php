@@ -55,6 +55,8 @@ class ADODB_Pager {
 	//		if you have multiple on 1 page. 
 	//		$id should be only be [a-z0-9]*
 	//
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$db,$sql,$id = 'adodb', $showPageLinks = false) { $this->ADODB_Pager($db, $sql, $id, $showPageLinks); }
 	function ADODB_Pager(&$db,$sql,$id = 'adodb', $showPageLinks = false)
 	{
 	global $HTTP_SERVER_VARS,$PHP_SELF,$HTTP_SESSION_VARS,$HTTP_GET_VARS;

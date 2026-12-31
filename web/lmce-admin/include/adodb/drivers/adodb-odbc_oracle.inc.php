@@ -31,6 +31,8 @@ class  ADODB_odbc_oracle extends ADODB_odbc {
 	
 	//var $_bindInputArray = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_odbc_oracle(); }
 	function ADODB_odbc_oracle()
 	{
 		$this->ADODB_odbc();
@@ -109,6 +111,8 @@ class  ADORecordSet_odbc_oracle extends ADORecordSet_odbc {
 	
 	var $databaseType = 'odbc_oracle';
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_odbc_oracle($id, $mode); }
 	function ADORecordSet_odbc_oracle($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);

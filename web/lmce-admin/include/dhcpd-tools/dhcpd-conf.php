@@ -4,6 +4,8 @@ class Hosts{
 	var $hosts;
 	var $iterator;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($filename) { $this->Hosts($filename); }
 	function Hosts($filename){
 		$this->iterator = -1;
 		$this->dhcpdHosts = $filename;

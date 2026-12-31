@@ -88,6 +88,8 @@ class ADODB_oci8 extends ADOConnection {
 	
 	// var $ansiOuter = true; // if oracle9
     
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_oci8(); }
 	function ADODB_oci8() 
 	{
 		$this->_hasOCIFetchStatement = ADODB_PHPVER >= 0x4200;
@@ -1042,6 +1044,8 @@ class ADORecordset_oci8 extends ADORecordSet {
 	var $_fieldobjs;
 	//var $_arr = false;
 		
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordset_oci8($queryID, $mode); }
 	function ADORecordset_oci8($queryID,$mode=false)
 	{
 		if ($mode === false) { 
@@ -1266,6 +1270,8 @@ class ADORecordset_oci8 extends ADORecordSet {
 }
 
 class ADORecordSet_ext_oci8 extends ADORecordSet_oci8 {	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_ext_oci8($queryID, $mode); }
 	function ADORecordSet_ext_oci8($queryID,$mode=false) 
 	{
 		if ($mode === false) { 

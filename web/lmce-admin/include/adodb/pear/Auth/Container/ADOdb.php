@@ -69,6 +69,8 @@ class Auth_Container_ADOdb extends Auth_Container
      * @param  string Connection data or DB object
      * @return object Returns an error object if something went wrong
      */
+    // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+    function __construct($dsn) { $this->Auth_Container_ADOdb($dsn); }
     function Auth_Container_ADOdb($dsn)
     {
         $this->_setDefaults();

@@ -56,6 +56,8 @@ if (!defined('ADODB_SYBASE_SQLANYWHERE')){
   	var $databaseType = "sqlanywhere";	
 	var $hasInsertID = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_sqlanywhere(); }
 	function ADODB_sqlanywhere()
 	{
 		$this->ADODB_odbc();
@@ -156,6 +158,8 @@ if (!defined('ADODB_SYBASE_SQLANYWHERE')){
 
   var $databaseType = "sqlanywhere";		
 
+ // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+ function __construct($id,$mode=false) { $this->ADORecordSet_sqlanywhere($id, $mode); }
  function ADORecordSet_sqlanywhere($id,$mode=false)
  {
   $this->ADORecordSet_odbc($id,$mode);

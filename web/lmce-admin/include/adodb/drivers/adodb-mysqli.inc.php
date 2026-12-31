@@ -43,6 +43,8 @@ class ADODB_mysqli extends ADOConnection {
 	var $_bindInputArray = false;
 	var $nameQuote = '`';		/// string to use to quote identifiers and names
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_mysqli(); }
 	function ADODB_mysqli() 
 	{			
 	  if(!extension_loaded("mysqli"))
@@ -622,6 +624,8 @@ class ADORecordSet_mysqli extends ADORecordSet{
 	var $databaseType = "mysqli";
 	var $canSeek = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID, $mode = false) { $this->ADORecordSet_mysqli($queryID, $mode); }
 	function ADORecordSet_mysqli($queryID, $mode = false) 
 	{
 	  if ($mode === false) 

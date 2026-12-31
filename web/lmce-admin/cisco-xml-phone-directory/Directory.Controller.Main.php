@@ -54,6 +54,8 @@ class DirectoryController {
 	 *
 	 * @return	object	DirectoryController Object.
  	 *************************************************************/
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($request) { $this->DirectoryController($request); }
 	function DirectoryController($request) {
 
 		// Find # of contacts, if less than 31, just show them.

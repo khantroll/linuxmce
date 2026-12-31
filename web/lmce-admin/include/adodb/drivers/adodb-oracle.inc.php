@@ -27,6 +27,8 @@ class ADODB_oracle extends ADOConnection {
 	var $sysTimeStamp = 'SYSDATE';
 	var $connectSID = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_oracle(); }
 	function ADODB_oracle() 
 	{
 	}
@@ -197,6 +199,8 @@ class ADORecordset_oracle extends ADORecordSet {
 	var $databaseType = "oracle";
 	var $bind = false;
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordset_oracle($queryID, $mode); }
 	function ADORecordset_oracle($queryID,$mode=false)
 	{
 		

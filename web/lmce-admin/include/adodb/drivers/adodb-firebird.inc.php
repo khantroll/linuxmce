@@ -21,6 +21,8 @@ class ADODB_firebird extends ADODB_ibase {
 	
 	var $sysTimeStamp = "cast('NOW' as timestamp)";
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_firebird(); }
 	function ADODB_firebird()
 	{	
 		$this->ADODB_ibase();
@@ -67,6 +69,8 @@ class  ADORecordSet_firebird extends ADORecordSet_ibase {
 	
 	var $databaseType = "firebird";		
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_firebird($id, $mode); }
 	function ADORecordSet_firebird($id,$mode=false)
 	{
 		$this->ADORecordSet_ibase($id,$mode);

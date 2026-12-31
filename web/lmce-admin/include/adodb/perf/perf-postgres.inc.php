@@ -86,6 +86,8 @@ class perf_postgres extends adodb_perf{
 		false
 	);
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_postgres($conn); }
 	function perf_postgres(&$conn)
 	{
 		$this->conn =& $conn;

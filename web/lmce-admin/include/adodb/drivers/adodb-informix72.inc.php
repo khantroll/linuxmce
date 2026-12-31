@@ -54,6 +54,8 @@ class ADODB_informix72 extends ADOConnection {
 	var $sysTimeStamp = 'CURRENT';
 	var $cursorType = IFX_SCROLL; // IFX_SCROLL or IFX_HOLD or 0
    
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_informix72(); }
 	function ADODB_informix72()
 	{
 		// alternatively, use older method:
@@ -301,6 +303,8 @@ class ADORecordset_informix72 extends ADORecordSet {
 	var $canSeek = true;
 	var $_fieldprops = false;
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordset_informix72($id, $mode); }
 	function ADORecordset_informix72($id,$mode=false)
 	{
 		if ($mode === false) { 

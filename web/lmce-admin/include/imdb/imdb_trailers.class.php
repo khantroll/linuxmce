@@ -37,6 +37,8 @@
 	/** Constructor: Nothing (yet)
 	 * @constructor imdb_trailers
 	 */
+    // PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+    function __construct() { $this->imdb_trailers(); }
     function imdb_trailers(){
       $this->revision = preg_replace('|^.*?(\d+).*$|','$1','$Revision: 357 $');
     }

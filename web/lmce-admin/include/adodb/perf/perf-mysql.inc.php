@@ -81,6 +81,8 @@ class perf_mysql extends adodb_perf{
 		false
 	);
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_mysql($conn); }
 	function perf_mysql(&$conn)
 	{
 		$this->conn =& $conn;

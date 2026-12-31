@@ -32,6 +32,8 @@ class ADODB_csv extends ADOConnection {
 	var $hasTransactions = false;
 	var $_errorNo = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_csv(); }
 	function ADODB_csv() 
 	{		
 	}
@@ -187,6 +189,8 @@ class ADODB_csv extends ADOConnection {
 } // class
 
 class ADORecordset_csv extends ADORecordset {
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordset_csv($id, $mode); }
 	function ADORecordset_csv($id,$mode=false)
 	{
 		$this->ADORecordset($id,$mode);

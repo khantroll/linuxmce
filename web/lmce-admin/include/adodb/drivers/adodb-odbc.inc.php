@@ -39,6 +39,8 @@ class ADODB_odbc extends ADOConnection {
 	var $_lastAffectedRows = 0;
 	var $uCaseTables = true; // for meta* functions, uppercase table names
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_odbc(); }
 	function ADODB_odbc() 
 	{ 	
 		$this->_haserrorfunctions = ADODB_PHPVER >= 0x4050;
@@ -586,6 +588,8 @@ class ADORecordSet_odbc extends ADORecordSet {
 	var $useFetchArray;
 	var $_has_stupid_odbc_fetch_api_change;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_odbc($id, $mode); }
 	function ADORecordSet_odbc($id,$mode=false)
 	{
 		if ($mode === false) {  

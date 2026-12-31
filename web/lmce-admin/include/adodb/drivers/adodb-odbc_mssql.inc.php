@@ -40,6 +40,8 @@ class  ADODB_odbc_mssql extends ADODB_odbc {
 	var $connectStmt = 'SET CONCAT_NULL_YIELDS_NULL OFF'; # When SET CONCAT_NULL_YIELDS_NULL is ON, 
 														  # concatenating a null value with a string yields a NULL result
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_odbc_mssql(); }
 	function ADODB_odbc_mssql()
 	{
 		$this->ADODB_odbc();
@@ -244,6 +246,8 @@ class  ADORecordSet_odbc_mssql extends ADORecordSet_odbc {
 	
 	var $databaseType = 'odbc_mssql';
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_odbc_mssql($id, $mode); }
 	function ADORecordSet_odbc_mssql($id,$mode=false)
 	{
 		return $this->ADORecordSet_odbc($id,$mode);

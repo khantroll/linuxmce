@@ -33,6 +33,8 @@ class ADODB_odbtp extends ADOConnection{
 	var $_useUnicodeSQL = false;
 	var $_canPrepareSP = false;
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_odbtp(); }
 	function ADODB_odbtp()
 	{
 	}
@@ -525,6 +527,8 @@ class ADORecordSet_odbtp extends ADORecordSet {
 	var $databaseType = 'odbtp';
 	var $canSeek = true;
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_odbtp($queryID, $mode); }
 	function ADORecordSet_odbtp($queryID,$mode=false)
 	{
 		if ($mode === false) {

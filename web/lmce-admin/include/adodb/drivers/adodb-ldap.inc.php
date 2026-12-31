@@ -26,6 +26,8 @@ class ADODB_ldap extends ADOConnection {
     var $dn;
 
 
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_ldap(); }
 	function ADODB_ldap() 
 	{		
 
@@ -179,6 +181,8 @@ class ADORecordSet_ldap extends ADORecordSet{
 	var $canSeek = false;
 	var $_entryID; /* keeps track of the entry resource identifier */
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_ldap($queryID, $mode); }
 	function ADORecordSet_ldap($queryID,$mode=false) 
 	{
 		if ($mode === false) { 

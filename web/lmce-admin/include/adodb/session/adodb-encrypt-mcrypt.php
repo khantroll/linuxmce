@@ -69,6 +69,8 @@ class ADODB_Encrypt_MCrypt {
 
 	/**
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($cipher = null, $mode = null, $source = null) { $this->ADODB_Encrypt_MCrypt($cipher, $mode, $source); }
 	function ADODB_Encrypt_MCrypt($cipher = null, $mode = null, $source = null) {
 		if (!$cipher) {
 			$cipher = MCRYPT_RIJNDAEL_256;

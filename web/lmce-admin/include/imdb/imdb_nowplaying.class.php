@@ -30,6 +30,8 @@
 	/** Constructor: Obtain the raw data from IMDB site
 	 * @constructor imdb_nowplaying
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->imdb_nowplaying(); }
 	function imdb_nowplaying(){
 	   $req = new MDB_Request($this->nowplayingpage);
 	   $req->sendRequest();

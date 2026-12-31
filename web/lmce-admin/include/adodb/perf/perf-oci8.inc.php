@@ -162,6 +162,8 @@ having count(*) > 100)",'These are sql statements that should be using bind vari
 	);
 	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_oci8($conn); }
 	function perf_oci8(&$conn)
 	{
 		$savelog = $conn->LogSQL(false);	

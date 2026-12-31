@@ -58,6 +58,9 @@ class Contacts {
 	 *
 	 * @return	mixed	A Contact object, or Pear::Error
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($host = 'localhost', $user = 'root',
+			 $pass = '') { $this->Contacts($host, $user, $pass); }
 	function Contacts($host = 'localhost', $user = 'root',
 			 $pass = '') {	
 

@@ -25,6 +25,8 @@ class Leases{
 	var $leases;
 	var $leaseIterator;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->Leases(); }
 	function Leases(){ 
 		$leaseIterator = -1; // To ensure you don't miss the 0 index
 	}

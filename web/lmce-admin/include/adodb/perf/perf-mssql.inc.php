@@ -65,6 +65,8 @@ class perf_mssql extends adodb_perf{
 	);
 	
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct(&$conn) { $this->perf_mssql($conn); }
 	function perf_mssql(&$conn)
 	{
 		if ($conn->dataProvider == 'odbc') {

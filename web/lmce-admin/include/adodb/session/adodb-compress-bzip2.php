@@ -73,6 +73,8 @@ class ADODB_Compress_Bzip2 {
 
 	/**
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($block_size = null, $work_level = null, $min_length = null) { $this->ADODB_Compress_Bzip2($block_size, $work_level, $min_length); }
 	function ADODB_Compress_Bzip2($block_size = null, $work_level = null, $min_length = null) {
 		if (!is_null($block_size)) {
 			$this->setBlockSize($block_size);

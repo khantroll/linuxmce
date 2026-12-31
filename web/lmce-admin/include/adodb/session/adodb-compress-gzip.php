@@ -56,6 +56,8 @@ class ADODB_Compress_Gzip {
 
 	/**
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($level = null, $min_length = null) { $this->ADODB_Compress_Gzip($level, $min_length); }
 	function ADODB_Compress_Gzip($level = null, $min_length = null) {
 		if (!is_null($level)) {
 			$this->setLevel($level);

@@ -32,6 +32,8 @@ class ADODB_pdo extends ADOConnection {
 	
 	var $stmt = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_pdo(); }
 	function ADODB_pdo() 
 	{
 	}
@@ -180,6 +182,8 @@ class ADOPDOStatement {
 	var $_stmt;
 	var $_connectionID;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($stmt,$connection) { $this->ADOPDOStatement($stmt, $connection); }
 	function ADOPDOStatement($stmt,$connection)
 	{
 		$this->_stmt = $stmt;
@@ -234,6 +238,8 @@ class ADORecordSet_pdo extends ADORecordSet {
 	var $databaseType = "pdo";		
 	var $dataProvider = "pdo";
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($id,$mode=false) { $this->ADORecordSet_pdo($id, $mode); }
 	function ADORecordSet_pdo($id,$mode=false)
 	{
 		if ($mode === false) {  

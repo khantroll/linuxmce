@@ -30,6 +30,8 @@
 	/** Constructor: Get data from the charts page
 	 * @constructor imdb_topcharts
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->imdb_topcharts(); }
 	function imdb_topcharts(){
 	   $req = new MDB_Request($this->chartspage);
 	   $req->sendRequest();

@@ -322,6 +322,8 @@ error_reporting(E_NONE);
 	/**
 	 * Constructor
 	 */
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADOConnection(); }
 	function ADOConnection()			
 	{
 		die('Virtual Class -- cannot instantiate');

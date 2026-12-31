@@ -23,6 +23,8 @@ class ADODB_fbsql extends ADOConnection {
 	var $fmtTimeStamp = "'Y-m-d H:i:s'";
 	var $hasLimit = false;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct() { $this->ADODB_fbsql(); }
 	function ADODB_fbsql() 
 	{			
 	}
@@ -162,6 +164,8 @@ class ADORecordSet_fbsql extends ADORecordSet{
 	var $databaseType = "fbsql";
 	var $canSeek = true;
 	
+	// PHP 8 no longer calls PHP 4 style constructors (method named after the class).
+	function __construct($queryID,$mode=false) { $this->ADORecordSet_fbsql($queryID, $mode); }
 	function ADORecordSet_fbsql($queryID,$mode=false) 
 	{
 		if (!$mode) { 
