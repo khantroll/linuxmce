@@ -252,6 +252,164 @@ MD_Create_And_Populate_Temp_Dir () {
 
 }
 
+# Cores installed directly with apt do not run the media installer, which seeds deb-cache.
+# Fill missing packages from the LinuxMCE APT repository configured on the Core.
+MD_Populate_Debcache_From_APT () {
+	python3 - "/usr/pluto/deb-cache/$DEB_CACHE" "$TARGET_ARCH" <<'LMCE_POPULATE_PY'
+import os, sys, glob, re, shutil, hashlib, tempfile, gzip, lzma
+from urllib.parse import urlsplit, unquote, quote
+from urllib.request import urlopen
+
+dest, arch = sys.argv[1], sys.argv[2]
+lists = '/var/lib/apt/lists'
+
+def sources():
+    files = ['/etc/apt/sources.list'] + sorted(glob.glob('/etc/apt/sources.list.d/*.list'))
+    for f in files:
+        if not os.path.isfile(f):
+            continue
+        for line in open(f, errors='replace'):
+            line = line.split('#', 1)[0].strip()
+            m = re.match(r'^deb\s+(?:\[[^]]*\]\s+)?(\S+)\s+(\S+)(.*)$', line)
+            if m:
+                for comp in (m.group(3).split() or ['']):
+                    yield m.group(1), m.group(2), comp
+    for f in sorted(glob.glob('/etc/apt/sources.list.d/*.sources')):
+        text = open(f, errors='replace').read()
+        for block in re.split(r'\n\s*\n', text):
+            d = {}
+            key = None
+            for line in block.splitlines():
+                if not line.strip() or line.lstrip().startswith('#'):
+                    continue
+                if line[0].isspace() and key:
+                    d[key] += ' ' + line.strip()
+                elif ':' in line:
+                    key, val = line.split(':', 1)
+                    key = key.lower()
+                    d[key] = val.strip()
+            if 'deb' not in d.get('types', '').split():
+                continue
+            if d.get('enabled', 'yes').lower() in ('no', 'false', '0'):
+                continue
+            for u in d.get('uris', '').split():
+                for s in d.get('suites', '').split():
+                    for c in (d.get('components', '').split() or ['']):
+                        yield u, s, c
+
+def list_name(uri, suite, comp, a):
+    # APT removes the scheme and replaces path separators with underscores.
+    u = re.sub(r'^[A-Za-z][A-Za-z0-9+.-]*:', '', uri)
+    u = re.sub(r'^//(?=/)', '', u)
+    if u.startswith('//'):
+        u = u[2:]
+    u = u.rstrip('/')
+    if suite.endswith('/'):
+        path = u + '/' + suite
+    else:
+        path = u + '/dists/' + suite + '/' + comp + '/binary-' + a + '/'
+    path = path + 'Packages'
+    return path.replace('/', '_')
+
+def read_index(name):
+    base = os.path.join(lists, name)
+    for suffix, opener in [('', open), ('.gz', gzip.open), ('.xz', lzma.open)]:
+        p = base + suffix
+        if os.path.isfile(p):
+            with opener(p, 'rt', errors='replace') as f:
+                data = f.read()
+            out = []
+            for block in data.split('\n\n'):
+                d = {}
+                for line in block.splitlines():
+                    if line and not line[0].isspace() and ':' in line:
+                        k, v = line.split(':', 1)
+                        d[k] = v.strip()
+                if 'Package' in d and 'Filename' in d:
+                    out.append(d)
+            return out
+    return []
+
+os.makedirs(dest, exist_ok=True)
+existing = set()
+for p in glob.glob(os.path.join(dest, '*.deb')):
+    existing.add(os.path.basename(p).split('_', 1)[0])
+
+repos = 0
+copied = 0
+skipped = 0
+for uri, suite, comp in sources():
+    # Do not use the diskless cache itself as a source.
+    if uri.startswith('file:') and os.path.realpath('/' + unquote(uri[5:]).lstrip('/')).startswith(os.path.realpath('/usr/pluto/deb-cache')):
+        continue
+    entries = []
+    seen_idx = set()
+    for a in (arch, 'all'):
+        name = list_name(uri, suite, comp, a)
+        if name not in seen_idx:
+            seen_idx.add(name)
+            entries.extend(read_index(name))
+    if not any(e['Package'] in ('lmce-core', 'lmce-md-meta') for e in entries):
+        continue
+    repos += 1
+    host = urlsplit(uri)
+    print('Populating %s from LinuxMCE repository %s %s' % (dest, host._replace(netloc=host.netloc.rsplit('@', 1)[-1]).geturl(), suite), flush=True)
+    for e in entries:
+        pkg = e['Package']
+        if e.get('Architecture') not in (arch, 'all'):
+            continue
+        if pkg.endswith(('-dbg', '-dbgsym')):
+            continue
+        fn = e['Filename']
+        base = os.path.basename(fn)
+        if not base.endswith('.deb') or '..' in fn.split('/'):
+            raise SystemExit('Invalid package filename: ' + fn)
+        if pkg in existing:
+            skipped += 1
+            continue
+        expected = e.get('SHA256', '')
+        if not expected:
+            raise SystemExit('No SHA256 for package ' + pkg)
+
+        # Flat repository filenames are relative to the suite directory.
+        root = uri.rstrip('/') + '/'
+        if suite.endswith('/'):
+            root += suite.lstrip('/')
+        full = root + fn.lstrip('/')
+        fd, tmp = tempfile.mkstemp(prefix='.lmce-', suffix='.tmp', dir=dest)
+        try:
+            h = hashlib.sha256()
+            with os.fdopen(fd, 'wb') as out:
+                p = urlsplit(full)
+                if p.scheme == 'file':
+                    src = open(unquote(p.path), 'rb')
+                elif p.scheme in ('http', 'https'):
+                    src = urlopen(quote(full, safe=':/%?=&@+~;,#$'), timeout=60)
+                else:
+                    raise SystemExit('Unsupported repository URI scheme: ' + p.scheme)
+                with src:
+                    while True:
+                        chunk = src.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        h.update(chunk)
+                        out.write(chunk)
+            if h.hexdigest() != expected or os.path.getsize(tmp) != int(e['Size']):
+                raise SystemExit('Checksum mismatch for package ' + pkg)
+            os.chmod(tmp, 0o644)
+            os.replace(tmp, os.path.join(dest, base))
+            existing.add(pkg)
+            copied += 1
+        finally:
+            if os.path.exists(tmp):
+                os.unlink(tmp)
+
+print('LinuxMCE package cache: %d repositories, %d packages added, %d already present' % (repos, copied, skipped))
+if repos == 0 and not any(p in existing for p in ('lmce-md-meta', 'lmce-core')):
+    raise SystemExit('No LinuxMCE package repository found in the Core APT sources')
+LMCE_POPULATE_PY
+}
+
 MD_System_Level_Prep () {
 	StatsMessage "Preparing the diskless system"
 	## Set up chroot installation environment
@@ -274,6 +432,10 @@ MD_System_Level_Prep () {
 	mkdir -p /usr/pluto/deb-cache/$DEB_CACHE
 	touch /usr/pluto/deb-cache/$DEB_CACHE/Packages
 	# wait for any boot-time indexing, then make sure the index is complete
+	if [[ "$TARGET_RELEASE" == "noble" ]]; then
+		MD_Populate_Debcache_From_APT
+		VerifyExitCode "Populate diskless package cache"
+	fi
 	/usr/pluto/bin/UpdateDebCache.sh /usr/pluto/deb-cache/$DEB_CACHE
 	mkdir -p $TEMP_DIR/usr/pluto/deb-cache/$DEB_CACHE
 	mount --bind /usr/pluto/deb-cache $TEMP_DIR/usr/pluto/deb-cache
