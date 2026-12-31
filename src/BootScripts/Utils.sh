@@ -753,7 +753,13 @@ FindVideoDriver() {
 		*1013)
 			prop_driver="cirrus" ;;
 		*80ee)
-			prop_driver="vboxvideo" ;;
+			# Ubuntu 24.04 dropped vboxvideo_drv. VirtualBox guests use the
+			# kernel DRM driver with X modesetting.
+			if [[ -e /usr/lib/xorg/modules/drivers/vboxvideo_drv.so ]]; then
+				prop_driver="vboxvideo"
+			else
+				prop_driver="modesetting"
+			fi ;;
 		*)
 			prop_driver="fbdev" ;;
 	esac
