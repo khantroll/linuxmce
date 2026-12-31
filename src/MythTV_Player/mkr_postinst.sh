@@ -32,8 +32,15 @@ function addRootUser
 		else
 		    group_line="${group_line},root"
 		fi
+		# Keep mythtv before the compat NIS marker. With "group: compat",
+		# local entries after +::: are ignored and gid 122 has no name.
 		grep -v "^mythtv:" /etc/group > /etc/group.$$
-		echo $group_line >> /etc/group.$$
+		if grep -q '^+:' /etc/group.$$; then
+			awk -v line="$group_line" 'BEGIN{done=0} /^+:/ && !done {print line; done=1} {print}' /etc/group.$$ > /etc/group.$$.ins
+			mv /etc/group.$$.ins /etc/group.$$
+		else
+			echo "$group_line" >> /etc/group.$$
+		fi
 		mv /etc/group.$$ /etc/group
 	fi
 }

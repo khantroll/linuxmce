@@ -77,3 +77,15 @@ Applied to pluto_main on the 24.04 Core. Database rows are not tracked in git. B
 Package 15, SDL ALSA support, already maps distro 27 to libsdl1.2debian (compat row 10126). libsdl1.2debian-all is not requested when ConfirmDependencies uses distro 27.
 
 ConfirmDependencies -o 27 -f -d 19 install on the MD now requests libpng16-16t64, liblinphone11t64, libcec6, and libsdl1.2debian. Those packages are already installed on the MD.
+
+## 7. MD mythtv account and ypbind (2026-12-31)
+
+No database rows changed.
+
+mythtv-common failed on the MD with chown invalid user UNKNOWN:mythtv. The postinst copies the owner of /etc/mythtv/config.xml with stat -c %U:%G and chowns to that name. The Core file is owned by mythtv uid 122. The diskless image created mythtv as uid 112, and uid 122 had no passwd entry, so %U was UNKNOWN. mythtv-fix already tries to align the MD mythtv uid with the Core, but it runs during diskless setup, before mythtv-common creates the user.
+
+Separately, pluto-mythtv-player postinst addRootUser rewrote the mythtv group line to the end of /etc/group, after +:::. With group: compat, local entries after that marker are ignored, so gid 122 had no name. The Core NIS maps do not contain the mythtv user or the mythtv group, so ypbind cannot supply that name.
+
+On the running MD, mythtv is now uid 122 gid 122, local files previously owned by uid 112 were chowned to 122:122, and the mythtv group line is immediately before +:::. getent group mythtv returns mythtv:x:122:root, /home/mythtv shows mythtv:mythtv, and rerunning the mythtv-common postinst exits 0. Source change: addRootUser inserts the mythtv group before the compat marker.
+
+ypbind: the MD is a NIS client (NISCLIENT=true, nsswitch compat, + entries). ypbind was disabled, and pluto_sysadmin-test did not resolve. After enabling and starting ypbind, getent passwd pluto_sysadmin-test returns the NIS account. Orbiter itself started without ypbind, but shared pluto users need it. files.d/nis-client now enables ypbind.service in the diskless image.

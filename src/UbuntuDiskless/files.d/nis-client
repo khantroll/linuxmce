@@ -102,3 +102,12 @@ if [[ "$DisklessBoot" == "1" ]] ;then
 	echo "${IntIP} dcerouter" >>"$FullFilePath"
 fi
 
+
+## Enable the NIS client binder on systemd images.
+## Noble has ypbind.service instead of nis.service. The unit preset is enabled,
+## but the diskless image leaves it disabled. MD nsswitch uses compat and +
+## entries, so pluto users from the Core NIS maps need ypbind.
+if [[ -d "${Parm_RootLocation}/etc/systemd/system" ]] && [[ -e "${Parm_RootLocation}/lib/systemd/system/ypbind.service" || -e "${Parm_RootLocation}/usr/lib/systemd/system/ypbind.service" ]]; then
+	mkdir -p "${Parm_RootLocation}/etc/systemd/system/multi-user.target.wants"
+	ln -sf /lib/systemd/system/ypbind.service "${Parm_RootLocation}/etc/systemd/system/multi-user.target.wants/ypbind.service"
+fi
