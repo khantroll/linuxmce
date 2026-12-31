@@ -891,7 +891,8 @@ for TARGET in "$TARGET_TYPES" ; do
 	if [ x"$TARGET_ARCH" != x"$HOST_ARCH" ]; then
 		StatsMessage "Installing cross-arch utilities for $TARGET_RELEASE"
 		# Ubuntu 24.04 dropped the transitional 'qemu' package; qemu-user-static provides the user-mode emulators.
-		if apt-cache show qemu >/dev/null 2>&1 ; then
+		# 'apt-cache show qemu' still succeeds on noble for the removed package, so check for an install candidate.
+		if apt-cache policy qemu 2>/dev/null | grep -q '^  Candidate: [^(]' ; then
 			apt-get -y install binfmt-support qemu debootstrap qemu-user-static
 		else
 			apt-get -y install binfmt-support debootstrap qemu-user-static
