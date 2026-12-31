@@ -703,7 +703,10 @@ MD_Install_Packages () {
 			#VerifyExitCode "MCE plymouth theme install failed"
 
 	                # upstart fix to prevent waiting on MD boot
-	                sed -i".pbackup" 's/ and static-network-up//g' "$TEMP_DIR/etc/init/rc-sysinit.conf"
+	                # systemd releases no longer have the Upstart rc-sysinit.conf file.
+	                if [ -f "$TEMP_DIR/etc/init/rc-sysinit.conf" ]; then
+		                sed -i".pbackup" 's/ and static-network-up//g' "$TEMP_DIR/etc/init/rc-sysinit.conf"
+	                fi
 			;;
 		"raspbian")
 			#FIXME: why is this required, something missing?
@@ -773,7 +776,9 @@ MD_Cleanup () {
 
 	#Copy the orbiter activation command to the MD's desktop
 	mkdir -p "$TEMP_DIR"/root/Desktop
-	cp -r "$TEMP_DIR"/etc/skel/Desktop/* "$TEMP_DIR"/root/Desktop
+	if compgen -G "$TEMP_DIR/etc/skel/Desktop/*" > /dev/null; then
+		cp -r "$TEMP_DIR"/etc/skel/Desktop/* "$TEMP_DIR"/root/Desktop
+	fi
 
 	#Remove the xorg file(s) from installation, need to start with a fresh slate
 	rm -f "$TEMP_DIR"/etc/X11/xorg.conf*
