@@ -62,3 +62,18 @@ Rows 4961 (libasound2t64, package 12) and the distro 27 compat row 10018 were al
 Device 19 was recorded as PK_Distro 18 (Ubuntu Lucid), and device 1's distro device data is also 18 even though /etc/pluto.conf has PK_Distro = 27. Diskless_Setup.sh generated activation.sh with ConfirmDependencies -o 18, which baked in libasound2 and libsdl1.2debian-all.
 
 Diskless_Setup.sh now uses the Core PK_Distro from /etc/pluto.conf when the MD distro differs, and updates the MD device data. Regenerated activation for device 19 with distro 27 requests libasound2t64 and libsdl1.2debian.
+
+
+## 6. Remaining MD dependency names (2026-12-31)
+
+Applied to pluto_main on the 24.04 Core. Database rows are not tracked in git. Backup of the tables after the change: /tmp/pluto_main-after-md-deps-20261231.sql on the Core.
+
+| PK_Package_Source | FK_Package | Noble package | Distro 27 compat row |
+|---:|---:|---|---:|
+| 4963 | 41 | libpng16-16t64 (was libpng16-16, which has no noble candidate; t64 provides libpng16-16) | 10120 |
+| 4964 | 348 | liblinphone11t64 (was liblinphone5; MD SimplePhone needs liblinphone.so.11) | 10085 |
+| 4965 | 873 | libcec6 (was libcec4) | 10498 |
+
+Package 15, SDL ALSA support, already maps distro 27 to libsdl1.2debian (compat row 10126). libsdl1.2debian-all is not requested when ConfirmDependencies uses distro 27.
+
+ConfirmDependencies -o 27 -f -d 19 install on the MD now requests libpng16-16t64, liblinphone11t64, libcec6, and libsdl1.2debian. Those packages are already installed on the MD.
