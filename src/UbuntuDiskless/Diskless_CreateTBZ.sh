@@ -349,6 +349,12 @@ MD_Seamless_Compatability () {
 			######################
 			#Foxconn NT330i
 			######################
+			# Ubuntu 24.04 base debootstrap no longer includes initramfs-tools or /etc/modules.
+			# Create the module lists now; initramfs-tools is installed with the kernel later.
+			if [[ "$TARGET_RELEASE" == "noble" ]]; then
+				mkdir -p "$TEMP_DIR/etc/initramfs-tools"
+				touch "$TEMP_DIR/etc/modules" "$TEMP_DIR/etc/initramfs-tools/modules"
+			fi
 			StatsMessage "Setting up Foxconn NT330i compatability"
 			if ! grep atl1c $TEMP_DIR/etc/modules >/dev/null; then
 				#White space should not be present in the modules files, you MUST remove for the MD to boot properly
