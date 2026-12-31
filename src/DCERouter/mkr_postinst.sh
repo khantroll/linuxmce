@@ -42,6 +42,17 @@ elif [[ -f /etc/default/atftpd ]]; then
 	systemctl restart atftpd >/dev/null 2>&1 || :
 fi
 
+# Ubuntu 24.04 atftpd 0.8.0-3 is socket-activated on [::]:69. IPv4 PXE clients
+# then fail with "bind: Cannot assign requested address" (Ubuntu bug 2065463).
+# Listen on IPv4 only when the socket unit exists.
+if [[ -f /lib/systemd/system/atftpd.socket || -f /usr/lib/systemd/system/atftpd.socket ]]; then
+	mkdir -p /etc/systemd/system/atftpd.socket.d
+	printf '%s
+' '[Socket]' 'ListenDatagram=' 'ListenDatagram=0.0.0.0:69' > /etc/systemd/system/atftpd.socket.d/ipv4.conf
+	systemctl daemon-reload >/dev/null 2>&1 || :
+	systemctl restart atftpd.socket >/dev/null 2>&1 || :
+fi
+
 bash_flag="# Pluto - bash root prompt"
 bash_prompt="$bash_flag
 if [[ -f /usr/pluto/bin/Config_Ops.sh ]]; then
