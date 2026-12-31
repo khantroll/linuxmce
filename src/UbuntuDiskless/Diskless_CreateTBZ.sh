@@ -164,8 +164,9 @@ TeeMyOutput () {
 	Run()
 	{
 	        eval exec "${OurRedirect[@]}"
-	        $SHELLCMD "$0" "${OrigParms[@]}"
-	        echo $? >"$ExitCodeFile"
+	        RunStatus=0
+	        $SHELLCMD "$0" "${OrigParms[@]}" || RunStatus=$?
+	        echo "$RunStatus" >"$ExitCodeFile"
 	}
 
 	if [[ -z "$Exclude" ]]; then
@@ -781,7 +782,16 @@ MD_Cleanup () {
 	fi
 
 	#Remove the xorg file(s) from installation, need to start with a fresh slate
-	rm -f "$TEMP_DIR"/etc/X11/xorg.conf*
+	# xorg.conf* also matches the xorg.conf.d directory; remove files, and empty that directory.
+	for xorg_conf in "$TEMP_DIR"/etc/X11/xorg.conf*; do
+		if [ -d "$xorg_conf" ] && [ ! -L "$xorg_conf" ]; then
+			find "$xorg_conf" -maxdepth 1 -type f -delete
+			find "$xorg_conf" -maxdepth 1 -type l -delete
+		else
+			rm -f "$xorg_conf"
+		fi
+	done
+	
 
 	#Clean up apt from the installs
 	LC_ALL=C chroot "$TEMP_DIR" apt-get -y clean
