@@ -18,7 +18,20 @@ if [ -z "$KERNEL" ]; then
 fi
 cp /boot/vmlinuz-$KERNEL /tftpboot/default/vmlinuz
 chmod a+r /tftpboot/default/vmlinuz
-mkinitramfs -d /etc/initramfs-tools-interactor/ -o /tftpboot/default/initrd $KERNEL
+InitramfsStatus=0
+if [ "$(lsb_release -c -s 2>/dev/null)" = "noble" ]; then
+	# Ubuntu 24.04 mkinitramfs requires an explicit compression setting, and the
+	# custom interactor configuration does not define COMPRESS.
+	mkinitramfs -d /etc/initramfs-tools-interactor/ -c gzip -o /tftpboot/default/initrd "$KERNEL" || InitramfsStatus=$?
+else
+	mkinitramfs -d /etc/initramfs-tools-interactor/ -o /tftpboot/default/initrd $KERNEL || InitramfsStatus=$?
+fi
+if [ "$InitramfsStatus" -ne 0 ] || [ ! -s /tftpboot/default/initrd ]; then
+	echo "Diskless_BuildDefaultImage.sh: failed to build PXE initramfs" >&2
+	# Allow the next Core boot to detect the incomplete build and retry.
+	rm -f /tftpboot/pxelinux.cfg/default
+	exit 1
+fi
 
 ## Setup the debfault boot file
 mkdir -p /tftpboot/pxelinux.cfg
