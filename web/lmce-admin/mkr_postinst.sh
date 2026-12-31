@@ -86,6 +86,10 @@ mkdir -p /var/log/pluto
 touch /var/log/pluto/webExecLog.log
 chown www-data.www-data /var/log/pluto/webExecLog.log
 
+# lmce-admin login.php writes failed logins to /var/log/lmceweb/auth.log
+mkdir -p /var/log/lmceweb
+chown www-data.www-data /var/log/lmceweb
+
 mkdir -p /home/coverartscan
 chown www-data.www-data /home/coverartscan
 ln -snf /home/coverartscan /var/www/lmce-admin/coverartscan || :
