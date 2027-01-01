@@ -44,6 +44,43 @@ After=remote-fs.target nis.service
 Wants=remote-fs.target
 EOD
 
+# Pre-create mythtv in the MD image with the Core's UID/GID when the image has no mythtv yet.
+# files.d runs before mythtv-common is installed on the MD; its postinst only creates mythtv
+# when getent finds none, so without this the MD gets the next free system UID (for example 112).
+# Entries go before the NIS compat markers (+...), which hide local entries that follow them.
+InsertBeforeCompat() {
+	local File="$1" Line="$2"
+	awk -v l="$Line" 'BEGIN{done=0} /^\+/ && !done {print l; done=1} {print} END{if(!done) print l}' "$File" > "${File}.tmp" && cat "${File}.tmp" > "$File" && rm -f "${File}.tmp"
+}
+CoreMythEntry=$(awk -F: '$1=="mythtv"{print; exit}' /etc/passwd)
+if [[ -n "$CoreMythEntry" && -f "${Parm_RootLocation}/etc/passwd" && -f "${Parm_RootLocation}/etc/group" ]] &&
+	! awk -F: '$1=="mythtv"{found=1} END{exit !found}' "${Parm_RootLocation}/etc/passwd"; then
+	PreUid=$(echo "$CoreMythEntry" | cut -d: -f3)
+	PreGid=$(echo "$CoreMythEntry" | cut -d: -f4)
+	PreHome=$(echo "$CoreMythEntry" | cut -d: -f6)
+	PreShell=$(echo "$CoreMythEntry" | cut -d: -f7)
+	if ! awk -F: -v u="$PreUid" '$3==u{found=1} END{exit !found}' "${Parm_RootLocation}/etc/passwd"; then
+		if ! awk -F: '$1=="mythtv"{found=1} END{exit !found}' "${Parm_RootLocation}/etc/group"; then
+			if awk -F: -v g="$PreGid" '$3==g{found=1} END{exit !found}' "${Parm_RootLocation}/etc/group"; then
+				PreGid=""
+			else
+				InsertBeforeCompat "${Parm_RootLocation}/etc/group" "mythtv:x:${PreGid}:"
+				if [[ -f "${Parm_RootLocation}/etc/gshadow" ]] && ! grep -q '^mythtv:' "${Parm_RootLocation}/etc/gshadow"; then
+					InsertBeforeCompat "${Parm_RootLocation}/etc/gshadow" "mythtv:!::"
+				fi
+			fi
+		else
+			PreGid=$(awk -F: '$1=="mythtv"{print $3; exit}' "${Parm_RootLocation}/etc/group")
+		fi
+		if [[ -n "$PreGid" ]]; then
+			InsertBeforeCompat "${Parm_RootLocation}/etc/passwd" "mythtv:x:${PreUid}:${PreGid}::${PreHome:-/home/mythtv}:${PreShell:-/bin/sh}"
+			if [[ -f "${Parm_RootLocation}/etc/shadow" ]] && ! grep -q '^mythtv:' "${Parm_RootLocation}/etc/shadow"; then
+				InsertBeforeCompat "${Parm_RootLocation}/etc/shadow" "mythtv:*:$(( $(date +%s) / 86400 )):0:99999:7:::"
+			fi
+		fi
+	fi
+fi
+
 # Align MD mythtv UID/GID with the Core so NFSv4 --manage-gids resolves mythtv's Core groups (including public)
 CoreMythUid=$(awk -F: '$1=="mythtv"{print $3; exit}' /etc/passwd)
 CoreMythGid=$(awk -F: '$1=="mythtv"{print $4; exit}' /etc/passwd)
